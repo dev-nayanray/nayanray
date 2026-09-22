@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { FaCode, FaWordpress, FaMobileAlt, FaPaintBrush, FaRocket, FaShieldAlt, FaChartLine, FaArrowRight } from "react-icons/fa";
+import { FaCode, FaWordpress, FaMobileAlt, FaPaintBrush, FaRocket, FaShieldAlt, FaChartLine, FaArrowRight, FaPlug, FaShoppingCart, FaSpider, FaCreditCard, FaTelegram } from "react-icons/fa";
 import { useApi } from "../hooks/useApi";
 import { SkeletonGrid } from "./ui/SkeletonCard";
 
@@ -29,6 +29,11 @@ const Service = () => {
       case 'FaRocket': return <FaRocket className="w-8 h-8" />;
       case 'FaShieldAlt': return <FaShieldAlt className="w-8 h-8" />;
       case 'FaChartLine': return <FaChartLine className="w-8 h-8" />;
+      case 'FaPlug': return <FaPlug className="w-8 h-8" />;
+      case 'FaShoppingCart': return <FaShoppingCart className="w-8 h-8" />;
+      case 'FaSpider': return <FaSpider className="w-8 h-8" />;
+      case 'FaCreditCard': return <FaCreditCard className="w-8 h-8" />;
+      case 'FaTelegram': return <FaTelegram className="w-8 h-8" />;
       default: return <FaCode className="w-8 h-8" />;
     }
   };

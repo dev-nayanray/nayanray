@@ -1,5 +1,4 @@
 import express from "express";
-import crypto from "crypto";
 import Joi from "joi";
 import License from "../models/License.js";
 import { authenticateToken, requireAdmin } from "../middleware/auth.js";
@@ -33,24 +32,13 @@ const deactivateSchema = Joi.object({
 /*  - POST /api/license/create     (admin only — create new license)  */
 /* ------------------------------------------------------------------ */
 
-// Helper: generate a license key in WTM-XXXX-XXXX-XXXX-XXXX format
-function generateLicenseKey() {
-  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // no I,O,0,1 to avoid confusion
-  const segment = (len) =>
-    Array.from({ length: len }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
-  return `WTM-${segment(4)}-${segment(4)}-${segment(4)}-${segment(4)}`;
-}
-
-// Helper: generate a unique activation ID
-function generateActivationId() {
-  return crypto.randomBytes(8).toString("hex");
-}
-
-// Helper: get max activations for a plan
-function getMaxActivations(plan) {
-  const limits = { personal: 1, business: 3, agency: 10 };
-  return limits[plan] || 3;
-}
+// Key/activation helpers shared with the payment route so licenses
+// created at checkout and via the admin panel always match formats.
+import {
+  generateLicenseKey,
+  generateActivationId,
+  getMaxActivations,
+} from "../lib/licenseUtils.js";
 
 /* POST /api/license/activate
  * Called by the premium plugin when the user enters their license key.

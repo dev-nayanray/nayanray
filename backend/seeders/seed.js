@@ -235,40 +235,77 @@ const seedDatabase = async () => {
       console.log("Blog posts already exist, skipping seed");
     }
 
-    // Seed Services
+    // Seed Services — real services offered by Nayan Ray, kept in
+    // sync with the skills/live projects listed on the site.
     const services = [
       {
-        title: "Web Development",
-        description: "Custom web applications built with modern technologies and best practices.",
-        icon: "FaCode",
-        features: ["React/Next.js", "Node.js", "Database Design", "API Development"]
+        title: "WordPress Plugin Development",
+        description: "Custom WordPress plugins built from scratch — admin dashboards, shortcodes, REST API endpoints, WooCommerce extensions, and third-party API integrations.",
+        icon: "FaPlug",
+        features: ["Custom plugins from scratch", "WooCommerce extensions", "REST API integration", "Gutenberg blocks"]
       },
       {
-        title: "Mobile Development",
-        description: "Cross-platform mobile apps for iOS and Android using React Native.",
-        icon: "FaMobile",
-        features: ["React Native", "Native Performance", "App Store Deployment", "Push Notifications"]
+        title: "WordPress Theme Development",
+        description: "Hand-crafted, performance-first WordPress themes with clean code, full Elementor compatibility, and Core Web Vitals scores in the green.",
+        icon: "FaPaintBrush",
+        features: ["Custom theme from scratch", "Elementor & Astra compatible", "Child theme development", "Core Web Vitals optimized"]
       },
       {
-        title: "UI/UX Design",
-        description: "Beautiful and intuitive user interfaces designed for optimal user experience.",
-        icon: "FaPalette",
-        features: ["User Research", "Wireframing", "Prototyping", "Design Systems"]
-      },
-      {
-        title: "E-commerce Solutions",
-        description: "Complete e-commerce platforms with payment integration and inventory management.",
+        title: "WooCommerce & E-commerce",
+        description: "Complete online store builds — product systems, payment gateways (bKash, Nagad, UddoktaPay, Stripe), inventory, and checkout optimization.",
         icon: "FaShoppingCart",
-        features: ["WooCommerce", "Payment Gateway", "Inventory System", "Analytics"]
+        features: ["Full store setup", "bKash / Nagad / Stripe", "HPOS compatible", "Checkout customization"]
+      },
+      {
+        title: "React & Web App Development",
+        description: "Modern single-page applications and dashboards with React, TypeScript, and Tailwind CSS — fast, responsive, and built to scale.",
+        icon: "FaCode",
+        features: ["React + TypeScript", "Interactive dashboards", "Charts & analytics", "API-driven apps"]
+      },
+      {
+        title: "Web Scraping & Automation",
+        description: "Python and PHP scrapers that collect, clean, and auto-publish data — with cron scheduling, dashboards, and polite rate limiting.",
+        icon: "FaSpider",
+        features: ["Python & PHP scrapers", "Auto-post via WP REST API", "Cron scheduling system", "Anti-block strategies"]
+      },
+      {
+        title: "Payment Gateway Integration",
+        description: "Integrate local and global payment methods into any app — bKash, Nagad, UddoktaPay, Stripe, and PayPal, with webhooks and reconciliation.",
+        icon: "FaCreditCard",
+        features: ["bKash & Nagad API", "UddoktaPay", "Stripe & PayPal", "Webhook handling"]
+      },
+      {
+        title: "Telegram Bot Development",
+        description: "Telegram bots for business — store managers, order notifications, customer support bots, and AI-powered assistants.",
+        icon: "FaTelegram",
+        features: ["Store & order bots", "AI customer support", "Webhook auto-setup", "Multi-language bots"]
+      },
+      {
+        title: "Speed & SEO Optimization",
+        description: "Make existing sites fast and findable — caching, image optimization, schema markup, and technical SEO fixes that move rankings.",
+        icon: "FaRocket",
+        features: ["Caching & CDN setup", "Core Web Vitals fixes", "Schema markup", "Technical SEO audit"]
       }
     ];
 
-    if ((await Service.count()) === 0) {
-      await Service.bulkCreate(services);
-      console.log("Services seeded successfully");
-    } else {
-      console.log("Services already exist, skipping seed");
+    // Services are synced (not skipped) so the live site always shows
+    // the real offering — stale seeded rows are removed, missing ones
+    // inserted. Titles edited later via the admin panel are preserved
+    // because we only destroy rows whose title matches an OLD seed title.
+    const knownSeedTitles = [
+      "Web Development", "Mobile Development", "UI/UX Design", "E-commerce Solutions",
+    ];
+    const existingServices = await Service.findAll();
+    const wantedTitles = new Set(services.map((s) => s.title));
+    for (const row of existingServices) {
+      // Only replace rows we know came from a previous seed; admin-created
+      // rows with custom titles are left untouched unless they collide.
+      if (knownSeedTitles.includes(row.title) || wantedTitles.has(row.title)) {
+        await row.destroy();
+      }
     }
+    await Service.bulkCreate(services);
+    console.log("Services synced successfully");
 
     console.log("Database seeded successfully!");
   } catch (error) {

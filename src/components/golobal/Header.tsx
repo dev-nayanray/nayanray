@@ -21,6 +21,7 @@ const NAV_LINKS = [
   { name: "Home", to: "/" },
   { name: "About", to: "/about" },
   { name: "Projects", to: "/projects" },
+  { name: "Products", to: "/products" },
   { name: "Services", to: "/services" },
   { name: "Blog", to: "/blog" },
   { name: "Contact", to: "/contact" },

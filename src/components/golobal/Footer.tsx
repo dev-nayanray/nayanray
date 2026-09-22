@@ -145,6 +145,7 @@ const Footer = () => {
               {[
                 { label: "About", to: "/about" },
                 { label: "Services", to: "/services" },
+                { label: "Products", to: "/products" },
                 { label: "Projects", to: "/projects" },
                 { label: "Blog", to: "/blog" },
                 { label: "Contact", to: "/contact" },
@@ -287,18 +288,17 @@ const Footer = () => {
               </div>
             </motion.div>
 
-            {/* Legal Links — removed dead anchor links. Re-add as real
-                pages when /privacy, /terms etc. are created. */}
+            {/* Legal links — now real pages */}
             <motion.div
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.2 }}
               className="flex items-center gap-6 text-sm text-white/40"
             >
-              <Link to="/contact" className="hover:text-white transition-colors duration-300">
+              <Link to="/privacy" className="hover:text-white transition-colors duration-300">
                 Privacy Policy
               </Link>
-              <Link to="/contact" className="hover:text-white transition-colors duration-300">
+              <Link to="/terms" className="hover:text-white transition-colors duration-300">
                 Terms of Service
               </Link>
               <Link to="/contact" className="hover:text-white transition-colors duration-300">

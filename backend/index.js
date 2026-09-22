@@ -15,6 +15,7 @@ import proposalRoutes from "./routes/proposals.js";
 import authRoutes from "./routes/auth.js";
 import adminRoutes from "./routes/admin.js";
 import licenseRoutes from "./routes/license.js";
+import paymentRoutes, { webhookRouter as paymentWebhookRouter } from "./routes/payment.js";
 import seedDatabase from "./seeders/seed.js";
 
 dotenv.config();
@@ -73,6 +74,9 @@ app.use(
     credentials: true,
   })
 );
+// Stripe webhook needs the RAW request body to verify the signature,
+// so it must be mounted before express.json() parses (and consumes) it.
+app.use("/api/payment", paymentWebhookRouter);
 app.use(express.json());
 // Parse cookies so req.cookies.adminToken is available in auth middleware
 app.use(cookieParser());
@@ -122,6 +126,9 @@ app.use("/api/proposals", proposalRoutes);
 // License API — called by the premium WooCommerce plugin (no auth on
 // activate/deactivate/verify; create/list are behind /api/admin)
 app.use("/api/license", licenseRoutes);
+// Payment API — Stripe checkout (create intent / confirm / config);
+// the webhook half is mounted earlier, before express.json()
+app.use("/api/payment", paymentRoutes);
 
 // Health check
 app.get("/health", (req, res) => {

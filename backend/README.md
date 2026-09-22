@@ -161,6 +161,56 @@ curl -X POST http://localhost:5000/api/contact \
 3. Set the `DATABASE_URL`, `JWT_SECRET`, and `FRONTEND_URL` environment variables on Render.
 4. Update the frontend's `VITE_API_URL` env var (on Vercel) to point at the deployed Render URL, e.g. `https://your-service.onrender.com/api`.
 
+## Payments (Stripe checkout)
+
+The `/api/payment` routes power the frontend checkout with Stripe.
+Until `STRIPE_SECRET_KEY` is set, the frontend stays in demo mode
+(no charge is possible).
+
+### Enable test payments (no real money)
+
+1. Create a free Stripe account and open the
+   [test dashboard API keys page](https://dashboard.stripe.com/test/apikeys).
+2. Copy the **Secret key** (`sk_test_...`) into `backend/.env`:
+
+   ```
+   STRIPE_SECRET_KEY=sk_test_xxx
+   ```
+
+3. Copy the **Publishable key** (`pk_test_...`) into the frontend `.env`:
+
+   ```
+   VITE_STRIPE_PUBLISHABLE_KEY=pk_test_xxx
+   ```
+
+4. Restart both servers. The checkout now renders real Stripe Elements.
+
+### Test cards
+
+| Card | Result |
+| --- | --- |
+| `4242 4242 4242 4242` | Payment succeeds |
+| `4000 0025 0000 3155` | Requires 3D Secure |
+| `4000 0000 0000 0002` | Payment declines |
+
+Use any future expiry date and any CVC.
+
+### Endpoints
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| GET | `/api/payment/config` | Whether payments are enabled, and mode (test/live) |
+| POST | `/api/payment/create-payment-intent` | Create a PaymentIntent (amounts resolved server-side) |
+| POST | `/api/payment/confirm` | Verify payment at Stripe and issue the license key |
+| POST | `/api/payment/webhook` | Optional — needs `STRIPE_WEBHOOK_SECRET`, raw-body verified |
+
+### Going live
+
+Swap both keys for `sk_live_...` / `pk_live_...` from the live dashboard
+and (optionally) configure the webhook endpoint
+(`https://your-backend/api/payment/webhook`) with the events
+`payment_intent.succeeded` and `charge.refunded`.
+
 ## License
 
 ISC

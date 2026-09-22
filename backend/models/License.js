@@ -45,7 +45,13 @@ const License = sequelize.define(
       allowNull: false,
       defaultValue: "business",
       validate: {
-        isIn: [["personal", "business", "agency"]],
+        // Subscription tiers + one-time product slugs sold via checkout
+        isIn: [[
+          "personal", "business", "agency",
+          "wp-audio-player", "learnpress-negative-marking",
+          "wp-best-portfolio-theme", "coupon-deals-kit",
+          "wp-scraping-toolkit", "auto-job-scraper-poster",
+        ]],
       },
     },
     status: {
@@ -85,6 +91,13 @@ const License = sequelize.define(
     expiresOn: {
       type: DataTypes.DATEONLY,
       allowNull: true,
+    },
+    // Stripe PaymentIntent id — ties a license to its payment for
+    // idempotent license creation and refund reconciliation.
+    paymentRef: {
+      type: DataTypes.STRING,
+      allowNull: true,
+      unique: true,
     },
   },
   {

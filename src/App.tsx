@@ -32,6 +32,9 @@ const StartProject = lazy(() => import("./pages/StartProject"));
 const MarkhubsPlugin = lazy(() => import("./pages/MarkhubsPlugin"));
 const MarkhubsDocs = lazy(() => import("./pages/MarkhubsDocs"));
 const PremiumPricing = lazy(() => import("./pages/PremiumPricing"));
+const Products = lazy(() => import("./pages/Products"));
+const Privacy = lazy(() => import("./pages/Privacy"));
+const Terms = lazy(() => import("./pages/Terms"));
 const Checkout = lazy(() => import("./pages/Checkout"));
 const Account = lazy(() => import("./pages/Account"));
 const NotFound = lazy(() => import("./pages/NotFound"));
@@ -95,12 +98,15 @@ function App() {
               <Route path="/about" element={<AboutPage />} />
               <Route path="/projects" element={<ProjectsPage />} />
               <Route path="/projects/:id" element={<SingleProject />} />
+              <Route path="/products" element={<Products />} />
               <Route path="/services" element={<ServicesPage />} />
               <Route path="/services/:id" element={<SingleService />} />
               <Route path="/blog" element={<BlogPage />} />
               <Route path="/blog/:id" element={<SingleBlogPost />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/start-a-project" element={<StartProject />} />
+              <Route path="/privacy" element={<Privacy />} />
+              <Route path="/terms" element={<Terms />} />
               <Route
                 path="/markhubs-store-manager-for-telegram"
                 element={<MarkhubsPlugin />}

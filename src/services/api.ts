@@ -40,4 +40,36 @@ export const submitProposal = async (data: ProposalData) => {
   return response.data;
 };
 
+// Payment API — Stripe checkout (test mode with sk_test/pk_test keys)
+export const getPaymentConfig = async () => {
+  const response = await api.get("/payment/config");
+  return response.data as { enabled: boolean; mode: "test" | "live" };
+};
+
+export const createPaymentIntent = async (data: {
+  item: string;
+  email: string;
+  name: string;
+}) => {
+  const response = await api.post("/payment/create-payment-intent", data);
+  return response.data as {
+    clientSecret: string;
+    amount: number; // cents
+    label: string;
+    paymentIntentId: string;
+  };
+};
+
+export const confirmPayment = async (paymentIntentId: string) => {
+  const response = await api.post("/payment/confirm", {
+    payment_intent_id: paymentIntentId,
+  });
+  return response.data as {
+    licenseKey: string;
+    email: string;
+    plan: string;
+    expiresOn: string;
+  };
+};
+
 export default api;
