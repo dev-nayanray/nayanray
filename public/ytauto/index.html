@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ytauto Studio — make and schedule YouTube videos from your own computer</title>
+<meta name="description" content="ytauto Studio is a desktop app for Windows and Mac that plans, makes, checks and schedules YouTube videos with your own AI keys. 7-day free trial.">
+<link rel="canonical" href="https://nayanray.com/ytauto/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nayanray.com/ytauto/">
+<meta property="og:title" content="ytauto Studio — make and schedule YouTube videos from your own computer">
+<meta property="og:description" content="A desktop app for Windows and Mac that plans, makes, checks and schedules YouTube videos with your own AI keys. 7-day free trial.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon-32x32.png">
+<style>
+  :root { --bg:#0b0d14; --panel:#131725; --line:#232a3d; --text:#e8ebf4; --muted:#9aa3b8; --brand:#8b5cf6; --brand2:#6366f1; --ok:#34d399; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); }
+  a { color:#c4b5fd; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 22px 0; display:flex; align-items:center; gap:12px; }
+  header b { font-size: 18px; }
+  header nav { margin-left:auto; display:flex; gap:18px; font-size:14px; }
+  header nav a { color: var(--muted); text-decoration:none; }
+  .hero { padding: 56px 0 40px; text-align:center; }
+  .hero h1 { font-size: clamp(30px, 5vw, 48px); line-height:1.15; margin: 0 0 16px; }
+  .hero p { color: var(--muted); font-size: 19px; max-width: 680px; margin: 0 auto 28px; }
+  .btn { display:inline-block; padding: 12px 22px; border-radius: 12px; font-weight:600; text-decoration:none; border:0; cursor:pointer; font-size:15px; }
+  .btn-primary { background: linear-gradient(135deg, var(--brand2), var(--brand)); color:#fff; }
+  .btn-ghost { background: transparent; color: var(--text); border:1px solid var(--line); }
+  .btn[aria-disabled="true"] { opacity:.5; pointer-events:none; }
+  .small { font-size: 13px; color: var(--muted); }
+  section { padding: 44px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 28px; margin: 0 0 8px; }
+  .lead { color: var(--muted); margin: 0 0 26px; }
+  .grid { display:grid; gap:16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { background: var(--panel); border:1px solid var(--line); border-radius: 16px; padding: 20px; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .plan { display:flex; flex-direction:column; }
+  .plan.best { border-color: var(--brand); box-shadow: 0 0 0 1px var(--brand) inset; }
+  .price { font-size: 34px; font-weight: 700; margin: 8px 0 2px; }
+  .price span { font-size: 15px; font-weight: 400; color: var(--muted); }
+  .plan ul { padding-left: 18px; color: var(--muted); font-size: 15px; flex:1; }
+  .plan .btn { text-align:center; margin-top: 10px; }
+  .tag { display:inline-block; font-size:12px; padding:2px 8px; border-radius:999px; background:rgba(139,92,246,.15); color:#c4b5fd; }
+  details { background: var(--panel); border:1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
+  summary { cursor:pointer; font-weight:600; }
+  details p { color: var(--muted); margin: 10px 0 0; }
+  footer { padding: 30px 0 50px; color: var(--muted); font-size: 13px; border-top:1px solid var(--line); }
+</style>
+</head>
+<body>
+<!--
+  Lives at https://nayanray.com/ytauto/ (docs/SELLING.md, "Sales page").
+  SELLER: fill in the two FILL IN values in SHOP below (download link and support email).
+  Prices shown here are only text: the real prices are the ones set in the Freemius dashboard, so change both together.
+-->
+<script>
+const SHOP = {
+  productId: "50240",       // Freemius product ID. Empty = buy buttons show "Coming soon".
+  downloadUrl: "",          // FILL IN: the free-trial download (e.g. the public releases page). Empty = the trial
+                            //          button is hidden.
+  supportEmail: "",         // FILL IN: shown in the footer. Empty = no contact line.
+  refundDays: 14,           // must match the refund policy set in Freemius
+  plans: [
+    { name: "Starter",  planId: "89005", cycle: "monthly",  price: "$19", per: "/ month",
+      features: ["1 YouTube channel", "All three studios: main, Meditation, Tutorial", "AI Manager and daily reports", "Updates while subscribed"] },
+    { name: "Pro",      planId: "89005", cycle: "annual",   price: "$49", per: "/ year", best: true,
+      features: ["Up to 3 YouTube channels", "All three studios: main, Meditation, Tutorial", "AI Manager and daily reports", "Updates while subscribed"] },
+    { name: "Lifetime", planId: "89005", cycle: "lifetime", price: "$99", per: "once",
+      features: ["Any number of channels", "All three studios: main, Meditation, Tutorial", "AI Manager and daily reports", "One year of updates"] },
+  ],
+};
+</script>
+
+<div class="wrap">
+  <header>
+    <b>ytauto Studio</b>
+    <nav><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+  </header>
+
+  <div class="hero">
+    <h1>Plan, make and schedule YouTube videos from your own computer</h1>
+    <p>ytauto Studio researches topics, writes scripts, builds the video, scores titles and thumbnails,
+       holds weak videos for your review and schedules the rest on YouTube. It runs on Windows and Mac with your own AI keys.</p>
+    <a class="btn btn-primary" id="tryBtn" href="#pricing">Start the 7-day free trial</a>
+    <a class="btn btn-ghost" href="#pricing">See prices</a>
+    <p class="small" style="margin-top:14px;">No card needed for the trial. Every feature is included.</p>
+  </div>
+
+  <section id="features">
+    <h2>What it does</h2>
+    <p class="lead">Three video studios and an assistant that watches over them.</p>
+    <div class="grid">
+      <div class="card"><h3>Tech and how-to videos</h3><p>Topic research, a script written and checked by Claude, voice-over, matching stock footage, 100 scored title ideas and 10 thumbnail designs per video.</p></div>
+      <div class="card"><h3>Meditation Studio</h3><p>Music-only relaxation videos from 30 minutes to 3 hours, with real 4K footage, gentle 3D camera moves, generated ambient music and chapters.</p></div>
+      <div class="card"><h3>Tutorial Studio</h3><p>Coding lessons in English or Bangla, as classic slides or a two-character cartoon conversation, with subtitles, quizzes and practice pauses.</p></div>
+      <div class="card"><h3>AI Manager</h3><p>Ask questions by text or voice, get a daily brief and weekly report, and approve actions from the dashboard or Telegram.</p></div>
+      <div class="card"><h3>Quality gate</h3><p>Every video is scored for SEO, thumbnail, originality and policy risks. Weak ones wait for your review instead of going live.</p></div>
+      <div class="card"><h3>Learns from your channel</h3><p>Reads your YouTube Analytics and feeds what worked back into the next video's title, hook and thumbnail.</p></div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <h2>Pricing</h2>
+    <p class="lead">Start with a 7-day free trial. Buy when you're happy; your key arrives by email and goes on the app's Licence page.</p>
+    <div class="grid" id="plans"></div>
+    <p class="small" style="margin-top:14px;">Payments, taxes and invoices are handled by Freemius, our reseller.
+      AI costs are separate and paid to the AI provider with your own key (see FAQ).</p>
+  </section>
+
+  <section id="faq">
+    <h2>Questions</h2>
+    <details><summary>What do I need besides the app?</summary>
+      <p>A Windows 10/11 or Mac computer, a Claude (Anthropic) API key, a free Pexels key, and a free Google Cloud project for the YouTube login. The app's Getting started checklist walks you through each one.</p></details>
+    <details><summary>What do the AI keys cost?</summary>
+      <p>You pay Anthropic directly for what you use. One full tech video costs about $0.37 in Claude usage in our own measurements; a meditation video costs a few cents. The app shows your real spend and lets you set a monthly limit.</p></details>
+    <details><summary>Will my videos be monetized?</summary>
+      <p>That is YouTube's decision. YouTube doesn't monetize mass-produced or template-made videos, so ytauto Studio is built as a studio you guide: it varies every video, checks originality and holds weak videos for your review. Plan to watch what goes out.</p></details>
+    <details><summary>How many computers can I use?</summary>
+      <p>Each licence key works on a set number of computers. To move it, press "Remove licence from this computer" on the Licence page, then enter the key on the new one.</p></details>
+    <details><summary>Does it work offline?</summary>
+      <p>Making videos needs the internet (AI, footage and YouTube). The licence is checked online every few days and keeps working for two weeks without a connection.</p></details>
+    <details><summary>Refunds</summary>
+      <p id="refundText">If ytauto Studio isn't right for you, ask for a refund within 14 days of buying.</p></details>
+  </section>
+
+  <footer>
+    <div>ytauto Studio by <a href="https://nayanray.com/">Nayan Ray</a><span id="contact"></span></div>
+    <div style="margin-top:6px;">YouTube is a trademark of Google LLC. ytauto Studio is not made or endorsed by Google.</div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  const wrap = document.getElementById("plans");
+  const open = !!SHOP.productId;
+  SHOP.plans.forEach(function (p) {
+    const div = document.createElement("div");
+    div.className = "card plan" + (p.best ? " best" : "");
+    const url = open && p.planId
+      ? "https://checkout.freemius.com/product/" + encodeURIComponent(SHOP.productId) + "/plan/" +
+        encodeURIComponent(p.planId) + "/?billing_cycle=" + encodeURIComponent(p.cycle)
+      : null;
+    div.innerHTML =
+      (p.best ? '<span class="tag">Most popular</span>' : "") +
+      "<h3></h3><div class=\"price\"></div><ul></ul>" +
+      '<a class="btn ' + (p.best ? "btn-primary" : "btn-ghost") + '"></a>';
+    div.querySelector("h3").textContent = p.name;
+    const price = div.querySelector(".price");
+    price.textContent = p.price + " ";
+    const per = document.createElement("span"); per.textContent = p.per; price.appendChild(per);
+    const ul = div.querySelector("ul");
+    p.features.forEach(function (f) { const li = document.createElement("li"); li.textContent = f; ul.appendChild(li); });
+    const a = div.querySelector("a");
+    if (url) { a.href = url; a.textContent = "Buy " + p.name; a.target = "_blank"; a.rel = "noopener"; }
+    else { a.textContent = "Coming soon"; a.setAttribute("aria-disabled", "true"); }
+    wrap.appendChild(div);
+  });
+  const t = document.getElementById("tryBtn");
+  if (SHOP.downloadUrl) {
+    t.href = SHOP.downloadUrl; t.target = "_blank"; t.rel = "noopener";
+  } else {
+    t.style.display = "none";                      // no download yet: only "See prices" shows
+  }
+  document.getElementById("refundText").textContent =
+    "If ytauto Studio isn't right for you, ask for a refund within " + SHOP.refundDays + " days of buying.";
+  const c = document.getElementById("contact");
+  if (SHOP.supportEmail) {
+    const a = document.createElement("a"); a.href = "mailto:" + SHOP.supportEmail; a.textContent = SHOP.supportEmail;
+    c.textContent = " · "; c.appendChild(a);
+  }
+})();
+</script>
+</body>
+</html>
