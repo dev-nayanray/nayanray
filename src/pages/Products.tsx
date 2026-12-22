@@ -5,7 +5,7 @@ import {
   FaCheck, FaArrowRight, FaExternalLinkAlt, FaRobot, FaTelegram,
   FaGraduationCap, FaHeadphones, FaPaintBrush, FaTags, FaSpider,
   FaCode, FaCoins, FaUsers, FaStore, FaShieldAlt, FaBolt, FaHeadset,
-  FaSyncAlt, FaBookOpen, FaDownload, FaLaptopCode,
+  FaSyncAlt, FaBookOpen, FaDownload, FaLaptopCode, FaYoutube,
 } from "react-icons/fa";
 import { useSeo } from "../hooks/useSeo";
 import {
@@ -20,7 +20,7 @@ import { PROFILE } from "../data/profile";
 /* ------------------------------------------------------------------ */
 const ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   FaRobot, FaTelegram, FaGraduationCap, FaHeadphones, FaPaintBrush,
-  FaTags, FaSpider, FaCode, FaCoins, FaUsers,
+  FaTags, FaSpider, FaCode, FaCoins, FaUsers, FaYoutube,
 };
 
 type Filter = "all" | ProductCategory;

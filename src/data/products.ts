@@ -44,6 +44,36 @@ export const CATEGORY_META: Record<
 };
 
 export const PRODUCTS: Product[] = [
+  /* ------------------------- Desktop apps --------------------------- */
+  {
+    id: "ytauto-studio",
+    name: "ytauto Studio",
+    tagline: "Make and schedule YouTube videos from your own computer",
+    description:
+      "A desktop app for Windows and Mac that researches topics, writes scripts, builds the video, scores titles and thumbnails, holds weak videos for review and schedules the rest on YouTube, using your own AI keys. 7-day free trial.",
+    category: "saas",
+    status: "live",
+    price: "From $19/mo",
+    checkoutPrice: 19,
+    link: "/ytauto/",
+    external: true,
+    icon: "FaYoutube",
+    gradient: "from-red-500 to-rose-600",
+    features: [
+      "Tech, Meditation & Tutorial studios",
+      "AI Manager with daily reports",
+      "Quality gate before upload",
+      "Windows & Mac · 7-day free trial",
+    ],
+    stats: [
+      { label: "Studios", value: "3" },
+      { label: "Free trial", value: "7 days" },
+      { label: "Lifetime", value: "$99" },
+    ],
+    badge: "New",
+    featured: true,
+  },
+
   /* ----------------------------- Plugins ---------------------------- */
   {
     id: "markhubs-store-manager-for-telegram",
