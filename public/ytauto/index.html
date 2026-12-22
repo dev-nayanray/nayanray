@@ -6,6 +6,7 @@
 <title>ytauto Studio — make and schedule YouTube videos from your own computer</title>
 <meta name="description" content="ytauto Studio is a desktop app for Windows and Mac that plans, makes, checks and schedules YouTube videos with your own AI keys. 7-day free trial.">
 <link rel="canonical" href="https://nayanray.com/ytauto/">
+<meta name="theme-color" content="#07080f">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nayanray.com/ytauto/">
 <meta property="og:title" content="ytauto Studio — make and schedule YouTube videos from your own computer">
@@ -18,167 +19,895 @@
 <meta name="twitter:image" content="https://nayanray.com/ytauto/og.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/ytauto/favicon-32.png">
 <link rel="apple-touch-icon" href="/ytauto/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#0b0d14; --panel:#131725; --line:#232a3d; --text:#e8ebf4; --muted:#9aa3b8; --brand:#8b5cf6; --brand2:#6366f1; --ok:#34d399; }
-  * { box-sizing: border-box; }
-  body { margin:0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); }
-  a { color:#c4b5fd; }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-  header { padding: 22px 0; display:flex; align-items:center; gap:12px; }
-  header b { font-size: 18px; }
-  header img { width: 36px; height: 36px; display: block; }
-  header nav { margin-left:auto; display:flex; gap:18px; font-size:14px; }
-  header nav a { color: var(--muted); text-decoration:none; }
-  .hero { padding: 56px 0 40px; text-align:center; }
-  .hero h1 { font-size: clamp(30px, 5vw, 48px); line-height:1.15; margin: 0 0 16px; }
-  .hero p { color: var(--muted); font-size: 19px; max-width: 680px; margin: 0 auto 28px; }
-  .btn { display:inline-block; padding: 12px 22px; border-radius: 12px; font-weight:600; text-decoration:none; border:0; cursor:pointer; font-size:15px; }
-  .btn-primary { background: linear-gradient(135deg, var(--brand2), var(--brand)); color:#fff; }
-  .btn-ghost { background: transparent; color: var(--text); border:1px solid var(--line); }
-  .btn[aria-disabled="true"] { opacity:.5; pointer-events:none; }
-  .small { font-size: 13px; color: var(--muted); }
-  section { padding: 44px 0; border-top: 1px solid var(--line); }
-  h2 { font-size: 28px; margin: 0 0 8px; }
-  .lead { color: var(--muted); margin: 0 0 26px; }
-  .grid { display:grid; gap:16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-  .card { background: var(--panel); border:1px solid var(--line); border-radius: 16px; padding: 20px; }
-  .card h3 { margin: 0 0 6px; font-size: 17px; }
-  .card p { margin: 0; color: var(--muted); font-size: 15px; }
-  .plan { display:flex; flex-direction:column; }
-  .plan.best { border-color: var(--brand); box-shadow: 0 0 0 1px var(--brand) inset; }
-  .price { font-size: 34px; font-weight: 700; margin: 8px 0 2px; }
-  .price span { font-size: 15px; font-weight: 400; color: var(--muted); }
-  .plan ul { padding-left: 18px; color: var(--muted); font-size: 15px; flex:1; }
-  .plan .btn { text-align:center; margin-top: 10px; }
-  .tag { display:inline-block; font-size:12px; padding:2px 8px; border-radius:999px; background:rgba(139,92,246,.15); color:#c4b5fd; }
-  details { background: var(--panel); border:1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
-  summary { cursor:pointer; font-weight:600; }
-  details p { color: var(--muted); margin: 10px 0 0; }
-  footer { padding: 30px 0 50px; color: var(--muted); font-size: 13px; border-top:1px solid var(--line); }
+:root{
+  --bg:#07080f; --bg2:#0b0d18; --panel:#10131f; --panel2:#151929; --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
+  --text:#eef0f7; --muted:#a3aac0; --dim:#6f7790;
+  --pink:#f72fb0; --violet:#8b5cf6; --blue:#3d6bff; --ok:#34d399; --warn:#fbbf24; --red:#ef4444;
+  --grad:linear-gradient(110deg,var(--pink),var(--violet) 50%,var(--blue));
+  --radius:18px; --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:#c9b8ff}
+img,video,svg{display:block;max-width:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.skip{position:absolute;left:-9999px;top:10px;z-index:100;background:var(--violet);color:#fff;padding:10px 16px;border-radius:10px}
+.skip:focus{left:12px}
+:focus-visible{outline:2px solid #c9b8ff;outline-offset:3px;border-radius:8px}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#d6c9ff;padding:6px 12px;border:1px solid var(--line2);border-radius:999px;background:rgba(139,92,246,.08)}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(52,211,153,.15)}
+h1,h2,h3{letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(28px,4vw,44px);line-height:1.12;font-weight:800}
+.lead{color:var(--muted);font-size:18px;max-width:640px;margin:14px 0 0}
+.center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
+section{padding:110px 0;position:relative}
+.sec-head{margin-bottom:52px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:14px;font-weight:600;font-size:15px;text-decoration:none;border:0;cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s var(--ease),background .2s;font-family:inherit;white-space:nowrap}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 10px 30px -10px rgba(247,47,176,.55)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 40px -12px rgba(139,92,246,.7)}
+.btn-ghost{background:rgba(255,255,255,.04);color:var(--text);border:1px solid var(--line2)}
+.btn-ghost:hover{background:rgba(255,255,255,.08);transform:translateY(-2px)}
+.btn[aria-disabled="true"]{opacity:.5;pointer-events:none}
+.btn svg{width:18px;height:18px}
+
+/* header */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
+.top.solid{background:rgba(7,8,15,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:70px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:700;font-size:17px}
+.brand img{width:34px;height:34px}
+.top nav{margin-left:auto;display:flex;align-items:center;gap:26px}
+.top nav a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500}
+.top nav a:hover{color:var(--text)}
+.top .btn{padding:10px 16px;font-size:14px}
+@media(max-width:820px){.top nav a.hide-m{display:none}.top nav{gap:16px}}
+
+/* hero */
+.hero{padding:150px 0 70px;overflow:hidden}
+.glow{position:absolute;pointer-events:none;filter:blur(80px);opacity:.55;border-radius:50%}
+.glow.g1{width:520px;height:520px;background:#7c3aed;top:-120px;right:-80px;animation:drift 16s ease-in-out infinite alternate}
+.glow.g2{width:420px;height:420px;background:#db2777;top:200px;left:-160px;opacity:.35;animation:drift 20s ease-in-out infinite alternate-reverse}
+.glow.g3{width:380px;height:380px;background:#2563eb;top:360px;right:20%;opacity:.3;animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(60px,40px) scale(1.1)}}
+.hero-grid{display:grid;grid-template-columns:1fr 1.12fr;gap:54px;align-items:center;position:relative}
+.hero h1{font-size:clamp(38px,5.6vw,64px);line-height:1.04;font-weight:800;margin:22px 0 20px}
+.hero p.sub{font-size:19px;color:var(--muted);margin:0 0 30px;max-width:540px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin:30px 0 0;padding:0;list-style:none;color:var(--muted);font-size:14px}
+.facts li{display:flex;align-items:center;gap:8px}
+.facts svg{width:18px;height:18px;color:var(--ok)}
+.note{font-size:13px;color:var(--dim);margin-top:14px}
+@media(max-width:960px){.hero-grid{grid-template-columns:1fr}.hero{padding-top:120px}}
+
+/* app window mockup */
+.window{background:linear-gradient(180deg,#121628,#0c0f1c);border:1px solid var(--line2);border-radius:16px;box-shadow:0 40px 120px -30px rgba(124,58,237,.45),0 0 0 1px rgba(255,255,255,.02) inset;overflow:hidden;position:relative}
+.win-bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+.win-bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.win-bar i:nth-child(2){background:#febc2e}.win-bar i:nth-child(3){background:#28c840}
+.win-bar span{margin-left:10px;font-size:12px;color:var(--dim)}
+.win-body{display:grid;grid-template-columns:150px 1fr;min-height:360px}
+.side{border-right:1px solid var(--line);padding:14px 10px;display:flex;flex-direction:column;gap:3px}
+.side b{display:flex;align-items:center;gap:8px;font-size:12px;margin:0 6px 10px}
+.side b img{width:20px;height:20px}
+.side span{font-size:12px;color:var(--dim);padding:6px 8px;border-radius:8px}
+.side span.on{background:rgba(139,92,246,.16);color:#e2d9ff}
+.main{padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.run-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.run-head small{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.run-head div{font-size:14px;font-weight:600}
+.live{font-size:11px;color:var(--ok);display:flex;align-items:center;gap:6px}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.stages{display:flex;flex-direction:column;gap:7px}
+.stage{display:grid;grid-template-columns:20px 1fr 70px;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.stage .dot{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line2);display:grid;place-items:center}
+.stage .bar{height:6px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden}
+.stage .bar i{display:block;height:100%;width:0;background:var(--grad);border-radius:99px}
+.stage em{font-style:normal;font-size:11px;color:var(--dim);text-align:right}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mini div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:10px;padding:9px 10px}
+.mini small{display:block;font-size:10.5px;color:var(--dim)}
+.mini strong{font-size:16px}
+.thumbmock{height:70px;border-radius:10px;background:linear-gradient(120deg,#1d4ed8,#7c3aed 55%,#db2777);position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:8px 10px;font-weight:800;font-size:13px;line-height:1.1;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.thumbmock::after{content:"";position:absolute;right:10px;top:10px;width:34px;height:24px;border-radius:7px;background:rgba(255,255,255,.9);clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.thumbmock::before{content:"";position:absolute;right:22px;top:16px;z-index:1;border-left:10px solid #7c3aed;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.caption{font-size:12px;color:var(--dim);margin-top:12px;text-align:center}
+/* stage loop: 12s cycle, each of 6 stages owns 2s */
+.run .stage:nth-child(1) .bar i{animation:fill 12s infinite 0s}
+.run .stage:nth-child(2) .bar i{animation:fill2 12s infinite}
+.run .stage:nth-child(3) .bar i{animation:fill3 12s infinite}
+.run .stage:nth-child(4) .bar i{animation:fill4 12s infinite}
+.run .stage:nth-child(5) .bar i{animation:fill5 12s infinite}
+.run .stage:nth-child(6) .bar i{animation:fill6 12s infinite}
+@keyframes fill {0%{width:0}14%,92%{width:100%}100%{width:0}}
+@keyframes fill2{0%,14%{width:0}28%,92%{width:100%}100%{width:0}}
+@keyframes fill3{0%,28%{width:0}43%,92%{width:100%}100%{width:0}}
+@keyframes fill4{0%,43%{width:0}57%,92%{width:100%}100%{width:0}}
+@keyframes fill5{0%,57%{width:0}71%,92%{width:100%}100%{width:0}}
+@keyframes fill6{0%,71%{width:0}85%,92%{width:100%}100%{width:0}}
+.hero-media{position:relative}
+.hero-media video,.hero-media .shot{width:100%;display:block}
+.float{position:absolute;background:rgba(16,19,31,.92);border:1px solid var(--line2);border-radius:14px;padding:10px 14px;font-size:12.5px;box-shadow:0 20px 50px -20px rgba(0,0,0,.8);backdrop-filter:blur(8px);display:flex;align-items:center;gap:10px;animation:bob 6s ease-in-out infinite}
+.float b{display:block;font-size:13px}
+.float small{color:var(--dim)}
+.float .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(52,211,153,.14);color:var(--ok)}
+.float.f1{left:-26px;bottom:46px}
+.float.f2{right:-18px;top:70px;animation-delay:-3s}
+.float.f2 .ic{background:rgba(139,92,246,.18);color:#c9b8ff}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@media(max-width:600px){.win-body{grid-template-columns:1fr}.side{display:none}.float{display:none}}
+
+/* proof strip */
+.samples{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.sample{display:block;text-decoration:none;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .25s var(--ease),border-color .25s}
+.sample:hover{transform:translateY(-4px);border-color:var(--line2)}
+.sample img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.sample div{padding:12px 14px;font-size:14px;font-weight:600}
+.sample small{display:block;color:var(--dim);font-weight:500;font-size:12px;margin-top:2px}
+
+/* steps */
+.steps{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:10px}
+.steps-line{position:absolute;left:10%;right:10%;top:31px;height:2px;background:var(--line)}
+.steps-line i{display:block;height:100%;width:100%;background:var(--grad);transform-origin:left;transform:scaleX(0);transition:transform 2.6s var(--ease)}
+.steps.go .steps-line i{transform:scaleX(1)}
+.step{position:relative;text-align:center;padding:0 6px}
+.step .num{width:62px;height:62px;margin:0 auto 18px;border-radius:18px;display:grid;place-items:center;background:var(--panel);border:1px solid var(--line2);font-weight:800;font-size:20px;color:var(--dim);transition:all .5s var(--ease);position:relative;z-index:1}
+.steps.go .step .num{color:#fff;background:linear-gradient(145deg,#2a1650,#16112d);border-color:rgba(139,92,246,.6);box-shadow:0 0 0 6px rgba(139,92,246,.08),0 10px 30px -10px rgba(139,92,246,.7)}
+.steps.go .step:nth-child(2) .num{transition-delay:.1s}.steps.go .step:nth-child(3) .num{transition-delay:.6s}.steps.go .step:nth-child(4) .num{transition-delay:1.1s}.steps.go .step:nth-child(5) .num{transition-delay:1.6s}.steps.go .step:nth-child(6) .num{transition-delay:2.1s}
+.step h3{font-size:17px;margin-bottom:6px}
+.step p{font-size:14px;color:var(--muted);margin:0}
+@media(max-width:860px){.steps{grid-template-columns:1fr;gap:26px}.steps-line{left:30px;right:auto;top:30px;bottom:30px;width:2px;height:auto}.steps-line i{transform-origin:top;transform:scaleY(0)}.steps.go .steps-line i{transform:scaleY(1)}.step{display:grid;grid-template-columns:62px 1fr;gap:18px;text-align:left;align-items:start}.step .num{margin:0}}
+
+/* tabs */
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:30px}
+.tab{font:inherit;font-size:15px;font-weight:600;color:var(--muted);background:rgba(255,255,255,.03);border:1px solid var(--line);padding:11px 18px;border-radius:999px;cursor:pointer;transition:all .25s}
+.tab:hover{color:var(--text)}
+.tab[aria-selected="true"]{color:#fff;background:linear-gradient(145deg,rgba(247,47,176,.18),rgba(61,107,255,.18));border-color:rgba(139,92,246,.55)}
+.panel{display:grid;grid-template-columns:1.1fr 1fr;gap:44px;align-items:center;animation:fadein .45s var(--ease)}
+.panel[hidden]{display:none}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}}
+.panel h3{font-size:28px;margin-bottom:10px}
+.panel p{color:var(--muted);margin:0 0 18px}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.checks li{display:flex;gap:12px;align-items:flex-start;color:#d9ddea}
+.checks svg{flex:none;width:22px;height:22px;color:var(--ok);margin-top:1px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(139,92,246,.14);color:#d6c9ff;margin-bottom:14px}
+@media(max-width:900px){.panel{grid-template-columns:1fr}}
+.stage-box{border-radius:16px;overflow:hidden;border:1px solid var(--line2);background:var(--panel);aspect-ratio:16/10;position:relative}
+.stage-box img{width:100%;height:100%;object-fit:cover}
+/* tech mock */
+.tech{padding:18px;display:flex;flex-direction:column;gap:10px;height:100%}
+.tech .thumbmock{height:auto;flex:1;font-size:clamp(16px,2.2vw,24px);padding:16px}
+.tech .thumbmock::after{width:56px;height:40px;right:16px;top:16px}.tech .thumbmock::before{right:36px;top:27px;border-left-width:16px;border-top-width:9px;border-bottom-width:9px}
+.trow{display:grid;grid-template-columns:1fr 90px 34px;gap:10px;align-items:center;font-size:12.5px;color:var(--muted)}
+.trow .bar{height:6px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden}
+.trow .bar i{display:block;height:100%;background:var(--grad)}
+.trow b{color:var(--text);text-align:right}
+.trow.win{color:var(--text)}
+/* meditation mock */
+.med{height:100%;background:linear-gradient(180deg,#0b1030 0%,#1b1550 45%,#3b1d5e 70%,#0d2240 100%);position:relative;overflow:hidden}
+.med .moon{position:absolute;width:70px;height:70px;border-radius:50%;background:#fff1d0;box-shadow:0 0 60px 10px rgba(255,236,190,.35);top:16%;right:18%}
+.med .star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;animation:twinkle 4s infinite}
+@keyframes twinkle{50%{opacity:.2}}
+.med .wave{position:absolute;left:-10%;width:120%;height:60px;border-radius:50%;border-top:3px solid rgba(210,240,255,.5);animation:sway 7s ease-in-out infinite alternate}
+.med .w1{bottom:22%}.med .w2{bottom:13%;opacity:.7;animation-delay:-2s}.med .w3{bottom:4%;opacity:.45;animation-delay:-4s}
+@keyframes sway{to{transform:translateX(5%)}}
+.med .meta{position:absolute;left:16px;bottom:16px;display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.15);color:#fff;backdrop-filter:blur(6px)}
+/* tutorial mock */
+.tut{height:100%;display:grid;grid-template-columns:1.25fr 1fr;gap:12px;padding:16px;background:#0e1222}
+.code{background:#0a0d18;border:1px solid var(--line);border-radius:12px;padding:14px;font:12.5px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#c8d0e6;overflow:hidden}
+.code .k{color:#f472b6}.code .f{color:#93c5fd}.code .s{color:#86efac}.code .c{color:#6b7591}
+.talk{display:flex;flex-direction:column;gap:10px;justify-content:center}
+.bubble{border-radius:14px;padding:10px 12px;font-size:12.5px;line-height:1.45}
+.bubble b{display:block;font-size:11px;margin-bottom:2px}
+.bubble.m{background:rgba(139,92,246,.18);border:1px solid rgba(139,92,246,.35)}
+.bubble.l{background:rgba(61,107,255,.14);border:1px solid rgba(61,107,255,.3);margin-left:14px}
+.quiz{background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.3);border-radius:12px;padding:10px 12px;font-size:12px}
+.quiz b{color:var(--ok)}
+@media(max-width:600px){.tut{grid-template-columns:1fr}.tut .code{display:none}}
+
+/* quality */
+.q-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.counters{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.counter{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px 18px;text-align:center}
+.counter strong{display:block;font-size:clamp(36px,5vw,52px);font-weight:800;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.counter span{display:block;color:var(--muted);font-size:14px;margin-top:8px}
+.gate{background:var(--panel);border:1px solid var(--line2);border-radius:var(--radius);padding:22px}
+.gate h3{font-size:16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.gate h3 small{color:var(--dim);font-weight:500;font-size:12px}
+.gate ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.gate li{display:flex;align-items:center;gap:12px;font-size:14.5px;color:var(--muted);opacity:.35;transition:opacity .4s,color .4s}
+.gate li .tick{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line2);display:grid;place-items:center;transition:all .4s}
+.gate li .tick svg{width:13px;height:13px;opacity:0;transition:opacity .3s;color:#06130d}
+.gate li.done{opacity:1;color:var(--text)}
+.gate li.done .tick{background:var(--ok);border-color:var(--ok)}
+.gate li.done .tick svg{opacity:1}
+.verdict{margin-top:16px;padding:12px 14px;border-radius:12px;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.3);font-size:14px;font-weight:600;color:#bff5df;opacity:0;transform:translateY(6px);transition:all .5s var(--ease)}
+.verdict.show{opacity:1;transform:none}
+.gate .alt{font-size:13px;color:var(--dim);margin:12px 0 0}
+@media(max-width:900px){.q-grid{grid-template-columns:1fr}}
+
+/* manager */
+.m-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+.chat{background:var(--panel);border:1px solid var(--line2);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:12px}
+.chat .who{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.chat .who .av{width:36px;height:36px;border-radius:12px;background:var(--grad);display:grid;place-items:center;font-weight:800}
+.chat .who small{display:block;color:var(--dim);font-size:12px}
+.msg{max-width:88%;padding:11px 14px;border-radius:14px;font-size:14px;line-height:1.5}
+.msg.u{align-self:flex-end;background:rgba(61,107,255,.2);border:1px solid rgba(61,107,255,.3)}
+.msg.a{background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.msg ul{margin:6px 0 0;padding-left:18px;color:var(--muted)}
+.tg{background:#17212b;border:1px solid #2b3a4a;border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:12px}
+.tg .head{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.tg .head i{width:30px;height:30px;border-radius:50%;background:#2aabee;display:grid;place-items:center}
+.tg .head svg{width:16px;height:16px;color:#fff}
+.tg .card{background:#182533;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5;border:1px solid #243444}
+.tg .btns{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tg .btns span{background:#2b5278;border-radius:8px;padding:8px;text-align:center;font-size:13px;font-weight:600}
+.tg .cmds{display:flex;flex-wrap:wrap;gap:6px}
+.tg .cmds code{font-size:12px;background:#0e1621;border:1px solid #243444;padding:4px 8px;border-radius:7px;color:#8ecbff}
+.points{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+@media(max-width:900px){.m-grid,.points{grid-template-columns:1fr}}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cards.three{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
+.card:hover{transform:translateY(-4px);border-color:var(--line2);box-shadow:0 20px 50px -30px rgba(139,92,246,.6)}
+.card .ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;margin-bottom:16px;background:linear-gradient(145deg,rgba(247,47,176,.16),rgba(61,107,255,.16));border:1px solid rgba(139,92,246,.3);color:#e2d9ff}
+.card .ic svg{width:22px;height:22px}
+.card h3{font-size:18px;margin-bottom:6px}
+.card p{color:var(--muted);margin:0;font-size:15px}
+@media(max-width:960px){.cards,.cards.three{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.cards,.cards.three{grid-template-columns:1fr}}
+
+/* loop */
+.loop-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.loop{position:relative;aspect-ratio:1;max-width:420px;margin:0 auto;width:100%}
+.loop svg{width:100%;height:100%}
+.loop .orbit{transform-origin:200px 200px;animation:spin 10s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loop text{fill:var(--text);font:600 13px Inter,system-ui,sans-serif}
+.loop text.s{fill:var(--dim);font-weight:500;font-size:11px}
+@media(max-width:900px){.loop-grid{grid-template-columns:1fr}}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;position:relative;transition:transform .3s var(--ease)}
+.plan:hover{transform:translateY(-4px)}
+.plan.best{background:linear-gradient(var(--panel2),var(--panel2)) padding-box,var(--grad) border-box;border:1.5px solid transparent;box-shadow:0 30px 80px -40px rgba(139,92,246,.8)}
+.plan .badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--grad);color:#fff;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.plan h3{font-size:19px}
+.plan .who{color:var(--dim);font-size:14px;margin:4px 0 16px}
+.plan .price{font-size:46px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.plan .price span{font-size:15px;font-weight:500;color:var(--muted);letter-spacing:0}
+.plan .per{color:var(--dim);font-size:13px;min-height:20px;margin:8px 0 18px}
+.plan ul{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:10px;flex:1}
+.plan li{display:flex;gap:10px;font-size:14.5px;color:#d9ddea}
+.plan li svg{flex:none;width:18px;height:18px;color:var(--ok);margin-top:3px}
+.plan .btn{width:100%}
+.price-notes{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin-top:28px;color:var(--muted);font-size:14px}
+.price-notes span{display:flex;align-items:center;gap:8px}
+.price-notes svg{width:17px;height:17px;color:#c9b8ff}
+@media(max-width:900px){.plans{grid-template-columns:1fr;max-width:460px;margin:0 auto}}
+
+/* faq */
+.faq{max-width:820px;margin:0 auto;display:grid;gap:10px}
+.faq details{background:var(--panel);border:1px solid var(--line);border-radius:14px;transition:border-color .25s}
+.faq details[open]{border-color:var(--line2)}
+.faq summary{list-style:none;cursor:pointer;padding:18px 22px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";width:10px;height:10px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .25s;flex:none;margin-top:-4px}
+.faq details[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.faq details p{margin:0;padding:0 22px 20px;color:var(--muted)}
+
+/* closing */
+.closing{text-align:center;padding:90px 30px;border-radius:28px;border:1px solid var(--line2);background:radial-gradient(600px 300px at 50% 0%,rgba(139,92,246,.28),transparent),radial-gradient(500px 260px at 20% 100%,rgba(247,47,176,.16),transparent),var(--bg2);position:relative;overflow:hidden}
+.closing img{width:72px;height:72px;margin:0 auto 22px}
+.closing h2{max-width:720px;margin:0 auto}
+.closing .cta-row{justify-content:center;margin-top:30px}
+footer{padding:50px 0 60px;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between;border-top:1px solid var(--line);padding-top:30px}
+footer a{color:var(--muted)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+.no-js .rv{opacity:1;transform:none}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  .run .stage .bar i{width:100%}
+  .steps .steps-line i{transform:none}
+}
 </style>
 </head>
-<body>
+<body class="no-js">
 <!--
   Lives at https://nayanray.com/ytauto/ (docs/SELLING.md, "Sales page").
-  SELLER: fill in the two FILL IN values in SHOP below (download link and support email).
+  SELLER: fill in SHOP below. Anything left empty stays hidden on the page, so nothing half-finished shows.
   Prices shown here are only text: the real prices are the ones set in the Freemius dashboard, so change both together.
 -->
 <script>
+document.body.classList.remove("no-js");
 const SHOP = {
   productId: "50240",       // Freemius product ID. Empty = buy buttons show "Coming soon".
-  downloadUrl: "",          // FILL IN: the free-trial download (e.g. the public releases page). Empty = the trial
-                            //          button is hidden.
-  supportEmail: "",         // FILL IN: shown in the footer. Empty = no contact line.
+  downloadUrl: "",          // the free-trial download. Empty = every "Start free trial" button is hidden.
+  supportEmail: "",         // shown in the footer and FAQ. Empty = no contact line.
+  demoVideoUrl: "",         // a 60-90 s demo (e.g. a YouTube link). Empty = the "Watch the demo" button is hidden.
+  heroVideo: "",            // an MP4 loop of the app (muted). Shown in the hero window instead of the drawn pipeline.
+  heroImage: "",            // or a dashboard screenshot (PNG/WebP), used when there is no heroVideo.
+  shots: { tech: "", meditation: "", tutorial: "" },   // screenshots per studio tab; empty = the drawn preview.
+  samples: [                // real videos made with ytauto: { title, url, thumb, studio }. Empty = the strip is hidden.
+  ],
   refundDays: 14,           // must match the refund policy set in Freemius
   plans: [
     { name: "Starter",  planId: "89005", cycle: "monthly",  price: "$19", per: "/ month",
-      features: ["1 YouTube channel", "All three studios: main, Meditation, Tutorial", "AI Manager and daily reports", "Updates while subscribed"] },
+      who: "One channel, paid monthly", note: "Cancel any time",
+      features: ["1 YouTube channel", "All three studios: Tech, Meditation, Tutorial", "AI Manager and daily reports", "Updates while subscribed"] },
     { name: "Pro",      planId: "89005", cycle: "annual",   price: "$49", per: "/ year", best: true,
-      features: ["Up to 3 YouTube channels", "All three studios: main, Meditation, Tutorial", "AI Manager and daily reports", "Updates while subscribed"] },
+      who: "Up to three channels", note: "About $4 a month",
+      features: ["Up to 3 YouTube channels", "All three studios: Tech, Meditation, Tutorial", "AI Manager and daily reports", "Updates while subscribed"] },
     { name: "Lifetime", planId: "89005", cycle: "lifetime", price: "$99", per: "once",
-      features: ["Any number of channels", "All three studios: main, Meditation, Tutorial", "AI Manager and daily reports", "One year of updates"] },
+      who: "Pay once, keep it", note: "One payment, no renewal",
+      features: ["Any number of channels", "All three studios: Tech, Meditation, Tutorial", "AI Manager and daily reports", "One year of updates"] },
   ],
 };
 </script>
 
-<div class="wrap">
-  <header>
-    <img src="/ytauto/logo-128.webp" alt="" width="36" height="36">
-    <b>ytauto Studio</b>
-    <nav><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
-  </header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 9.2-9.2M17 6l3 3M14 9l2 2"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z"/><circle cx="16" cy="14.5" r="1.2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></symbol>
+  <symbol id="i-tv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></symbol>
+  <symbol id="i-refund" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.5 2.6 10.8c-1 .4-1 1.3-.1 1.6l4.8 1.5 1.8 5.6c.2.7.6.8 1.1.3l2.7-2.5 5 3.7c.9.5 1.5.2 1.8-.8l3.3-15.4c.3-1.3-.5-1.9-1.5-1.3z"/></symbol>
+</svg>
 
-  <div class="hero">
-    <h1>Plan, make and schedule YouTube videos from your own computer</h1>
-    <p>ytauto Studio researches topics, writes scripts, builds the video, scores titles and thumbnails,
-       holds weak videos for your review and schedules the rest on YouTube. It runs on Windows and Mac with your own AI keys.</p>
-    <a class="btn btn-primary" id="tryBtn" href="#pricing">Start the 7-day free trial</a>
-    <a class="btn btn-ghost" href="#pricing">See prices</a>
-    <p class="small" style="margin-top:14px;">No card needed for the trial. Every feature is included.</p>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#main"><img src="/ytauto/logo-128.webp" alt="" width="34" height="34">ytauto Studio</a>
+    <nav aria-label="Page">
+      <a class="hide-m" href="#how">How it works</a>
+      <a class="hide-m" href="#studios">Studios</a>
+      <a href="#pricing">Pricing</a>
+      <a class="hide-m" href="#faq">FAQ</a>
+      <a class="btn btn-primary" data-trial href="#pricing">Start free trial</a>
+      <a class="btn btn-primary" data-notrial href="#pricing">See plans</a>
+    </nav>
   </div>
+</header>
 
-  <section id="features">
-    <h2>What it does</h2>
-    <p class="lead">Three video studios and an assistant that watches over them.</p>
-    <div class="grid">
-      <div class="card"><h3>Tech and how-to videos</h3><p>Topic research, a script written and checked by Claude, voice-over, matching stock footage, 100 scored title ideas and 10 thumbnail designs per video.</p></div>
-      <div class="card"><h3>Meditation Studio</h3><p>Music-only relaxation videos from 30 minutes to 3 hours, with real 4K footage, gentle 3D camera moves, generated ambient music and chapters.</p></div>
-      <div class="card"><h3>Tutorial Studio</h3><p>Coding lessons in English or Bangla, as classic slides or a two-character cartoon conversation, with subtitles, quizzes and practice pauses.</p></div>
-      <div class="card"><h3>AI Manager</h3><p>Ask questions by text or voice, get a daily brief and weekly report, and approve actions from the dashboard or Telegram.</p></div>
-      <div class="card"><h3>Quality gate</h3><p>Every video is scored for SEO, thumbnail, originality and policy risks. Weak ones wait for your review instead of going live.</p></div>
-      <div class="card"><h3>Learns from your channel</h3><p>Reads your YouTube Analytics and feeds what worked back into the next video's title, hook and thumbnail.</p></div>
+<main id="main">
+
+<!-- 1. HERO -->
+<section class="hero" aria-labelledby="h-hero">
+  <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow rv"><i></i>Desktop app for Windows and Mac</span>
+      <h1 id="h-hero" class="rv d1">Your YouTube studio that <span class="grad-text">plans, makes and checks</span> every video</h1>
+      <p class="sub rv d2">ytauto Studio researches the topic, writes and voices the script, builds the video, scores titles and thumbnails, and schedules it on YouTube. Weak videos wait for your review instead of going live. It runs on your own computer with your own AI keys.</p>
+      <div class="cta-row rv d3">
+        <a class="btn btn-primary" data-trial href="#pricing"><svg><use href="#i-down"/></svg>Start 7-day free trial</a>
+        <a class="btn btn-primary" data-notrial href="#pricing">See plans and prices<svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost" data-demo href="#how"><svg><use href="#i-play"/></svg>Watch the demo</a>
+        <a class="btn btn-ghost" data-nodemo href="#how">How it works</a>
+      </div>
+      <p class="note rv d3" data-trial>No card needed for the trial. Every feature is included.</p>
+      <ul class="facts rv d3">
+        <li><svg><use href="#i-check"/></svg>3 studios in one app</li>
+        <li><svg><use href="#i-check"/></svg>Runs on your computer</li>
+        <li><svg><use href="#i-check"/></svg>Every video checked before upload</li>
+      </ul>
     </div>
-  </section>
 
-  <section id="pricing">
-    <h2>Pricing</h2>
-    <p class="lead">Start with a 7-day free trial. Buy when you're happy; your key arrives by email and goes on the app's Licence page.</p>
-    <div class="grid" id="plans"></div>
-    <p class="small" style="margin-top:14px;">Payments, taxes and invoices are handled by Freemius, our reseller.
-      AI costs are separate and paid to the AI provider with your own key (see FAQ).</p>
-  </section>
+    <div class="hero-media rv d2">
+      <div class="window" id="heroWindow">
+        <div class="win-bar"><i></i><i></i><i></i><span>ytauto Studio — Pipeline</span></div>
+        <div class="win-body" id="heroMock">
+          <div class="side" aria-hidden="true">
+            <b><img src="/ytauto/logo-128.webp" alt="" width="20" height="20">ytauto</b>
+            <span>Overview</span><span class="on">Pipeline</span><span>Videos</span><span>Review Queue</span><span>AI Manager</span><span>Meditation</span><span>Tutorial</span><span>Costs</span>
+          </div>
+          <div class="main">
+            <div class="run-head"><div><small>Now making</small><div>5 free tools that speed up video editing</div></div><span class="live">Running</span></div>
+            <div class="stages run" role="img" aria-label="Pipeline stages: research, script and voice, footage and assembly, titles and thumbnail, quality gate, schedule">
+              <div class="stage"><span class="dot"></span><span>Research topic</span><span class="bar"><i></i></span></div>
+              <div class="stage"><span class="dot"></span><span>Script and voice-over</span><span class="bar"><i></i></span></div>
+              <div class="stage"><span class="dot"></span><span>Footage and assembly</span><span class="bar"><i></i></span></div>
+              <div class="stage"><span class="dot"></span><span>Titles and thumbnail</span><span class="bar"><i></i></span></div>
+              <div class="stage"><span class="dot"></span><span>Quality gate</span><span class="bar"><i></i></span></div>
+              <div class="stage"><span class="dot"></span><span>Schedule on YouTube</span><span class="bar"><i></i></span></div>
+            </div>
+            <div class="mini" aria-hidden="true">
+              <div><small>Titles scored</small><strong>100</strong></div>
+              <div><small>Hooks scored</small><strong>25</strong></div>
+              <div><small>Thumbnails</small><strong>10</strong></div>
+            </div>
+            <div class="thumbmock" aria-hidden="true">5 FREE TOOLS<br>EDIT 2× FASTER</div>
+          </div>
+        </div>
+      </div>
+      <div class="float f1" aria-hidden="true"><span class="ic"><svg width="16" height="16"><use href="#i-check"/></svg></span><span><b>Quality gate passed</b><small>Scheduled for 6:00 PM</small></span></div>
+      <div class="float f2" aria-hidden="true"><span class="ic"><svg width="16" height="16"><use href="#i-chip"/></svg></span><span><b>Best of 100 titles</b><small>picked and saved</small></span></div>
+      <p class="caption" id="heroCaption">Illustration of the pipeline view. The topic and numbers are examples.</p>
+    </div>
+  </div>
+</section>
 
-  <section id="faq">
-    <h2>Questions</h2>
-    <details><summary>What do I need besides the app?</summary>
-      <p>A Windows 10/11 or Mac computer, a Claude (Anthropic) API key, a free Pexels key, and a free Google Cloud project for the YouTube login. The app's Getting started checklist walks you through each one.</p></details>
-    <details><summary>What do the AI keys cost?</summary>
-      <p>You pay Anthropic directly for what you use. One full tech video costs about $0.37 in Claude usage in our own measurements; a meditation video costs a few cents. The app shows your real spend and lets you set a monthly limit.</p></details>
-    <details><summary>Will my videos be monetized?</summary>
-      <p>That is YouTube's decision. YouTube doesn't monetize mass-produced or template-made videos, so ytauto Studio is built as a studio you guide: it varies every video, checks originality and holds weak videos for your review. Plan to watch what goes out.</p></details>
-    <details><summary>How many computers can I use?</summary>
-      <p>Each licence key works on a set number of computers. To move it, press "Remove licence from this computer" on the Licence page, then enter the key on the new one.</p></details>
-    <details><summary>Does it work offline?</summary>
-      <p>Making videos needs the internet (AI, footage and YouTube). The licence is checked online every few days and keeps working for two weeks without a connection.</p></details>
-    <details><summary>Refunds</summary>
-      <p id="refundText">If ytauto Studio isn't right for you, ask for a refund within 14 days of buying.</p></details>
-  </section>
+<!-- 2. MADE WITH YTAUTO (only when SHOP.samples has videos) -->
+<section id="made" hidden aria-labelledby="h-made" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head center"><h2 id="h-made" class="rv">Made with ytauto Studio</h2><p class="lead rv d1">Real videos from real channels, made and scheduled by the app.</p></div>
+    <div class="samples" id="sampleGrid"></div>
+  </div>
+</section>
 
-  <footer>
+<!-- 3. HOW IT WORKS -->
+<section id="how" aria-labelledby="h-how">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow rv">How it works</span>
+      <h2 id="h-how" class="rv d1" style="margin-top:16px">From idea to scheduled video, <span class="grad-text">in five steps</span></h2>
+      <p class="lead rv d2">Start a run from the dashboard, or let the daily schedule do it. You can watch every stage live.</p>
+    </div>
+    <div class="steps" id="steps">
+      <div class="steps-line" aria-hidden="true"><i></i></div>
+      <div class="step"><div class="num">1</div><div><h3>Pick a topic</h3><p>Ideas are scored on 11 factors, including competition and past results, before one is chosen.</p></div></div>
+      <div class="step"><div class="num">2</div><div><h3>Write and voice</h3><p>Claude outlines, drafts and fact-checks the script, then a natural voice reads it.</p></div></div>
+      <div class="step"><div class="num">3</div><div><h3>Build the video</h3><p>Each scene gets its own matching stock clip, cut to length and assembled with FFmpeg.</p></div></div>
+      <div class="step"><div class="num">4</div><div><h3>Check quality</h3><p>Title, hook, thumbnail, originality and coverage are scored. Weak videos wait for you.</p></div></div>
+      <div class="step"><div class="num">5</div><div><h3>Schedule</h3><p>The video goes up in your channel's own time slots, with title, description and tags filled in.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. STUDIOS -->
+<section id="studios" aria-labelledby="h-studios" style="background:linear-gradient(180deg,transparent,rgba(139,92,246,.05),transparent)">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow rv">Three studios</span>
+      <h2 id="h-studios" class="rv d1" style="margin-top:16px">One app, three kinds of channel</h2>
+      <p class="lead rv d2">Each studio has its own pipeline, settings and YouTube channel, so they never get in each other's way.</p>
+    </div>
+    <div class="tabs rv" role="tablist" aria-label="Studios">
+      <button class="tab" role="tab" id="t-tech" aria-controls="p-tech" aria-selected="true">Tech and how-to</button>
+      <button class="tab" role="tab" id="t-med" aria-controls="p-med" aria-selected="false" tabindex="-1">Meditation</button>
+      <button class="tab" role="tab" id="t-tut" aria-controls="p-tut" aria-selected="false" tabindex="-1">Tutorial</button>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-tech" aria-labelledby="t-tech" tabindex="0">
+      <div class="stage-box" data-shot="tech">
+        <div class="tech" aria-hidden="true">
+          <div class="thumbmock">STOP EDITING<br>BY HAND</div>
+          <div class="trow win"><span>Stop editing by hand: 5 free AI tools</span><span class="bar"><i style="width:94%"></i></span><b>94</b></div>
+          <div class="trow"><span>5 free AI tools that edit for you</span><span class="bar"><i style="width:88%"></i></span><b>88</b></div>
+          <div class="trow"><span>I tried 5 AI video editors</span><span class="bar"><i style="width:81%"></i></span><b>81</b></div>
+        </div>
+      </div>
+      <div>
+        <span class="tag">Tech, AI and how-to channels</span>
+        <h3>A finished explainer video, not a first draft</h3>
+        <p>For faceless channels that teach tools, tips and how-tos.</p>
+        <ul class="checks">
+          <li><svg><use href="#i-circle"/></svg>Topic research with an 11-factor score before anything is made</li>
+          <li><svg><use href="#i-circle"/></svg>Script written, retention-checked and fact-checked by Claude, then voiced</li>
+          <li><svg><use href="#i-circle"/></svg>A different stock clip for every scene, never one clip looped</li>
+          <li><svg><use href="#i-circle"/></svg>100 titles, 25 hooks and 10 thumbnails made and scored; the best one ships</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-med" aria-labelledby="t-med" tabindex="0" hidden>
+      <div class="stage-box" data-shot="meditation">
+        <div class="med" aria-hidden="true" id="medScene">
+          <div class="moon"></div>
+          <div class="wave w1"></div><div class="wave w2"></div><div class="wave w3"></div>
+          <div class="meta"><span class="chip">90 min</span><span class="chip">Music only</span><span class="chip">4K</span><span class="chip">Chapters</span></div>
+        </div>
+      </div>
+      <div>
+        <span class="tag">Sleep, relaxation and focus channels</span>
+        <h3>Long, calm videos that are different every time</h3>
+        <p>Music-only meditation videos, planned by Claude so no two are alike.</p>
+        <ul class="checks">
+          <li><svg><use href="#i-circle"/></svg>30 minutes to 3 hours, from real 4K footage and 8 painted motion scenes</li>
+          <li><svg><use href="#i-circle"/></svg>A generated ambient soundtrack with rain, ocean, bowls and binaural tones</li>
+          <li><svg><use href="#i-circle"/></svg>Every clip checked for beauty and repeats across earlier videos</li>
+          <li><svg><use href="#i-circle"/></svg>SEO scored out of 100; anything under 90 waits for your review</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-tut" aria-labelledby="t-tut" tabindex="0" hidden>
+      <div class="stage-box" data-shot="tutorial">
+        <div class="tut" aria-hidden="true">
+          <div class="code"><span class="c"># Lesson 3: lists</span><br><span class="f">fruits</span> = [<span class="s">"mango"</span>, <span class="s">"banana"</span>]<br><span class="f">fruits</span>.<span class="k">append</span>(<span class="s">"lychee"</span>)<br><span class="k">print</span>(<span class="f">fruits</span>)<br><br><span class="c"># ['mango', 'banana', 'lychee']</span></div>
+          <div class="talk">
+            <div class="bubble m"><b>Rafi, mentor</b>append adds one item to the end of the list.</div>
+            <div class="bubble l"><b>Maya, learner</b>So the list grows by one each time?</div>
+            <div class="quiz"><b>Quiz:</b> what does len(fruits) print now?</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <span class="tag">Coding and teaching channels</span>
+        <h3>Coding lessons in English or Bangla</h3>
+        <p>Classic slides, or a two-character cartoon conversation between a mentor and a learner.</p>
+        <ul class="checks">
+          <li><svg><use href="#i-circle"/></svg>Lesson planned from intro to recap, with real code on screen</li>
+          <li><svg><use href="#i-circle"/></svg>Mentor Rafi and learner Maya talk the idea through</li>
+          <li><svg><use href="#i-circle"/></svg>Quizzes with a pause before the answer, and practice tasks</li>
+          <li><svg><use href="#i-circle"/></svg>Narration and on-screen text in English or Bangla</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. QUALITY -->
+<section id="quality" aria-labelledby="h-q">
+  <div class="wrap q-grid">
+    <div>
+      <span class="eyebrow rv">Quality first</span>
+      <h2 id="h-q" class="rv d1" style="margin-top:16px">Nothing ships as a <span class="grad-text">first draft</span></h2>
+      <p class="lead rv d2">Every title, hook and thumbnail is one of many. Each option is scored, the best one is used, and the rest are kept so the app can learn from them.</p>
+      <div class="counters rv d2" style="margin-top:34px" id="counters">
+        <div class="counter"><strong data-to="100">100</strong><span>titles per video</span></div>
+        <div class="counter"><strong data-to="25">25</strong><span>opening hooks</span></div>
+        <div class="counter"><strong data-to="10">10</strong><span>thumbnail designs</span></div>
+      </div>
+    </div>
+    <div class="gate rv d2" id="gate">
+      <h3>Quality gate <small>runs before every upload</small></h3>
+      <ul>
+        <li><span class="tick"><svg><use href="#i-check"/></svg></span>Topic score</li>
+        <li><span class="tick"><svg><use href="#i-check"/></svg></span>Title score</li>
+        <li><span class="tick"><svg><use href="#i-check"/></svg></span>Hook score</li>
+        <li><span class="tick"><svg><use href="#i-check"/></svg></span>Thumbnail score</li>
+        <li><span class="tick"><svg><use href="#i-check"/></svg></span>Script is original, not a repeat</li>
+        <li><span class="tick"><svg><use href="#i-check"/></svg></span>Footage covers every scene</li>
+        <li><span class="tick"><svg><use href="#i-check"/></svg></span>Expected click rate and watch time</li>
+      </ul>
+      <div class="verdict" id="verdict">All checks passed: scheduled for upload</div>
+      <p class="alt">If any check fails, the video waits in your Review Queue and on Telegram for a one-tap approve or reject.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6. AI MANAGER -->
+<section id="manager" aria-labelledby="h-m" style="background:linear-gradient(180deg,transparent,rgba(61,107,255,.05),transparent)">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow rv">AI Manager</span>
+      <h2 id="h-m" class="rv d1" style="margin-top:16px">Meet Rafi, your <span class="grad-text">studio manager</span></h2>
+      <p class="lead rv d2">Rafi watches every channel and pipeline, answers questions and does routine work. Anything that changes what gets published waits for your yes.</p>
+    </div>
+    <div class="m-grid">
+      <div class="chat rv" aria-label="Example conversation with the AI Manager">
+        <div class="who"><span class="av" aria-hidden="true">R</span><div><b>Rafi</b><small>AI Manager · dashboard</small></div></div>
+        <div class="msg u">How are my channels doing today?</div>
+        <div class="msg a">Here's your brief:
+          <ul><li>1 tech video scheduled for 6:00 PM</li><li>1 meditation video waiting for review: low thumbnail score</li><li>AI spend is within this month's budget</li></ul></div>
+        <div class="msg u">Make a new thumbnail for the meditation video.</div>
+        <div class="msg a">Done. I've sent it to you for approval.</div>
+      </div>
+      <div class="tg rv d1" aria-label="Example approval on Telegram">
+        <div class="head"><i><svg><use href="#i-send"/></svg></i>ytauto on Telegram</div>
+        <div class="card">Approval needed: upload "Rainy cabin night, 90 minutes of sleep music" to the meditation channel at 9:00 PM?</div>
+        <div class="btns" aria-hidden="true"><span>✅ Approve</span><span>✖ Deny</span></div>
+        <div class="cmds" aria-label="Telegram commands"><code>/brief</code><code>/report</code><code>/health</code><code>/approvals</code></div>
+      </div>
+    </div>
+    <div class="points">
+      <div class="card rv"><h3>Daily brief and weekly report</h3><p>Every morning at 8 and every Monday, on the dashboard and on Telegram.</p></div>
+      <div class="card rv d1"><h3>You choose how much it does</h3><p>Four levels, from watch and report only, to running the actions you tick.</p></div>
+      <div class="card rv d2"><h3>Some doors stay shut</h3><p>Rafi can't delete videos, disconnect channels or change your keys. Every action is logged.</p></div>
+    </div>
+    <p class="caption">Examples of what Rafi says. Your brief reflects your own channels.</p>
+  </div>
+</section>
+
+<!-- 7. LEARNS -->
+<section id="learns" aria-labelledby="h-l">
+  <div class="wrap loop-grid">
+    <div class="loop rv" role="img" aria-label="A loop: publish, read analytics, find what worked, use it in the next video">
+      <svg viewBox="0 0 400 400">
+        <defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#f72fb0"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#3d6bff"/></linearGradient></defs>
+        <circle cx="200" cy="200" r="140" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="2"/>
+        <circle cx="200" cy="200" r="140" fill="none" stroke="url(#lg)" stroke-width="2" stroke-dasharray="6 10" opacity=".6"/>
+        <g class="orbit"><circle cx="200" cy="60" r="7" fill="#fff"/><circle cx="200" cy="60" r="14" fill="#8b5cf6" opacity=".35"/></g>
+        <g><circle cx="200" cy="60" r="34" fill="#10131f" stroke="url(#lg)" stroke-width="1.5"/><text x="200" y="64" text-anchor="middle">Publish</text></g>
+        <g><circle cx="340" cy="200" r="34" fill="#10131f" stroke="url(#lg)" stroke-width="1.5"/><text x="340" y="198" text-anchor="middle">Read</text><text x="340" y="213" text-anchor="middle" class="s">analytics</text></g>
+        <g><circle cx="200" cy="340" r="34" fill="#10131f" stroke="url(#lg)" stroke-width="1.5"/><text x="200" y="338" text-anchor="middle">Find what</text><text x="200" y="353" text-anchor="middle" class="s">worked</text></g>
+        <g><circle cx="60" cy="200" r="34" fill="#10131f" stroke="url(#lg)" stroke-width="1.5"/><text x="60" y="198" text-anchor="middle">Next</text><text x="60" y="213" text-anchor="middle" class="s">video</text></g>
+        <image href="/ytauto/logo-128.webp" x="160" y="160" width="80" height="80"/>
+      </svg>
+    </div>
+    <div>
+      <span class="eyebrow rv">Gets better with every video</span>
+      <h2 id="h-l" class="rv d1" style="margin-top:16px">It learns from <span class="grad-text">your own channel</span></h2>
+      <p class="lead rv d2">ytauto Studio reads your YouTube Analytics and feeds what worked straight into the next video.</p>
+      <ul class="checks rv d2" style="margin-top:26px">
+        <li><svg><use href="#i-circle"/></svg>Click rate, watch time, the full retention curve and traffic sources, per video</li>
+        <li><svg><use href="#i-circle"/></svg>Finds which title styles, hooks and thumbnails beat your channel's own average</li>
+        <li><svg><use href="#i-circle"/></svg>Now and then ships the runner-up, to check its own scores against real results</li>
+        <li><svg><use href="#i-circle"/></svg>Tracks the channels you pick and spots their breakout videos</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 8. YOUR COMPUTER -->
+<section id="yours" aria-labelledby="h-y">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow rv">Yours, not a cloud service</span>
+      <h2 id="h-y" class="rv d1" style="margin-top:16px">Runs on your computer, on your terms</h2>
+    </div>
+    <div class="cards">
+      <div class="card rv"><div class="ic"><svg><use href="#i-lock"/></svg></div><h3>Your files stay with you</h3><p>Videos, scripts and settings live on your own Windows or Mac computer.</p></div>
+      <div class="card rv d1"><div class="ic"><svg><use href="#i-key"/></svg></div><h3>Your own AI keys</h3><p>You pay Anthropic directly for what you use, with no markup from us.</p></div>
+      <div class="card rv d2"><div class="ic"><svg><use href="#i-wallet"/></svg></div><h3>A budget it can't pass</h3><p>Set a monthly limit. The app stops making videos when it's reached and tells you.</p></div>
+      <div class="card rv d3"><div class="ic"><svg><use href="#i-shield"/></svg></div><h3>About $0.37 a video</h3><p>Claude usage for one full tech video, measured on the author's setup. Meditation videos cost a few cents.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. WHO -->
+<section id="who" aria-labelledby="h-w" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head center"><h2 id="h-w" class="rv">Made for creators who want steady uploads</h2></div>
+    <div class="cards three">
+      <div class="card rv"><div class="ic"><svg><use href="#i-tv"/></svg></div><h3>Tech and how-to channels</h3><p>Explain tools, apps and tips on a regular schedule, without editing every video by hand.</p></div>
+      <div class="card rv d1"><div class="ic"><svg><use href="#i-moon"/></svg></div><h3>Sleep and meditation channels</h3><p>Publish long, calm, music-only videos that look and sound different every time.</p></div>
+      <div class="card rv d2"><div class="ic"><svg><use href="#i-cap"/></svg></div><h3>Teachers and coders</h3><p>Turn lessons into clear videos in English or Bangla, with quizzes and practice.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. PRICING -->
+<section id="pricing" aria-labelledby="h-p">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow rv">Pricing</span>
+      <h2 id="h-p" class="rv d1" style="margin-top:16px">Simple plans. <span class="grad-text">Every feature included.</span></h2>
+      <p class="lead rv d2" id="pricingLead">Your licence key arrives by email right after you buy, and goes on the app's Licence page.</p>
+    </div>
+    <div class="plans" id="plans"></div>
+    <div class="price-notes">
+      <span><svg><use href="#i-refund"/></svg><span id="refundNote">14-day refund</span></span>
+      <span><svg><use href="#i-key"/></svg>AI costs are separate, paid to the AI provider</span>
+      <span><svg><use href="#i-shield"/></svg>Payments, taxes and invoices by Freemius</span>
+    </div>
+  </div>
+</section>
+
+<!-- 11. FAQ -->
+<section id="faq" aria-labelledby="h-f" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head center"><h2 id="h-f" class="rv">Questions</h2></div>
+    <div class="faq">
+      <details><summary>What do I need besides the app?</summary><p>A Windows 10/11 or Mac computer, a Claude (Anthropic) API key, a free Pexels key, and a free Google Cloud project for the YouTube login. Telegram is optional. The app's Getting started checklist walks you through each one.</p></details>
+      <details><summary>Where do I get the keys?</summary><p>The Claude key comes from Anthropic's console, the Pexels key from pexels.com, and the YouTube login from a Google Cloud project with the YouTube Data API turned on. The Getting started checklist shows each step inside the app.</p></details>
+      <details><summary>What do the AI keys cost?</summary><p>You pay Anthropic directly for what you use. One full tech video costs about $0.37 in Claude usage in the author's own measurements; a meditation video costs a few cents. The app shows your real spend and stops at the monthly limit you set.</p></details>
+      <details><summary>Which computers does it run on?</summary><p>Windows 10 and 11, and Mac computers with Apple Silicon or Intel chips.</p></details>
+      <details><summary>What happens when the trial ends?</summary><p>Making and uploading new videos stops until you enter a licence key. Your videos, settings and channel logins stay, and the dashboard keeps working so you can see everything and add a key.</p></details>
+      <details><summary>Will my videos be monetized?</summary><p>That is YouTube's decision. YouTube doesn't monetize mass-produced or template-made videos, so ytauto Studio is built as a studio you guide: it varies every video, checks originality and holds weak videos for your review. Plan to watch what goes out.</p></details>
+      <details><summary>How many computers can I use?</summary><p>Each licence key works on a set number of computers. To move it, press "Remove licence from this computer" on the Licence page, then enter the key on the new one.</p></details>
+      <details><summary>Does it work offline?</summary><p>Making videos needs the internet (AI, footage and YouTube). The licence is checked online every few days and keeps working for two weeks without a connection.</p></details>
+      <details><summary>Is ytauto Studio made by YouTube or Google?</summary><p>No. It's an independent app by Nayan Ray that uploads to YouTube through YouTube's official API, with your permission.</p></details>
+      <details><summary>Refunds</summary><p id="refundText">If ytauto Studio isn't right for you, ask for a refund within 14 days of buying.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 12. CLOSING -->
+<section aria-labelledby="h-c" style="padding-top:20px">
+  <div class="wrap">
+    <div class="closing rv">
+      <img src="/ytauto/logo-256.webp" alt="" width="72" height="72">
+      <h2 id="h-c">Give your channel its own <span class="grad-text">video studio</span></h2>
+      <p class="lead" style="margin:16px auto 0">Plan, make, check and schedule, from your own computer.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" data-trial href="#pricing"><svg><use href="#i-down"/></svg>Start 7-day free trial</a>
+        <a class="btn btn-primary" data-notrial href="#pricing">Choose a plan<svg><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
     <div>ytauto Studio by <a href="https://nayanray.com/">Nayan Ray</a><span id="contact"></span></div>
-    <div style="margin-top:6px;">YouTube is a trademark of Google LLC. ytauto Studio is not made or endorsed by Google.</div>
-  </footer>
-</div>
+    <div>YouTube is a trademark of Google LLC. ytauto Studio is not made or endorsed by Google.</div>
+  </div>
+</footer>
 
 <script>
 (function () {
-  const wrap = document.getElementById("plans");
-  const open = !!SHOP.productId;
-  SHOP.plans.forEach(function (p) {
-    const div = document.createElement("div");
-    div.className = "card plan" + (p.best ? " best" : "");
-    const url = open && p.planId
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function show(sel, on) { $$(sel).forEach(function (el) { el.hidden = !on; el.style.display = on ? "" : "none"; }); }
+  function ext(a) { a.target = "_blank"; a.rel = "noopener"; }
+
+  /* buttons that depend on what the seller filled in */
+  var hasTrial = !!SHOP.downloadUrl, hasDemo = !!SHOP.demoVideoUrl;
+  show("[data-trial]", hasTrial); show("[data-notrial]", !hasTrial);
+  show("[data-demo]", hasDemo); show("[data-nodemo]", !hasDemo);
+  if (hasTrial) $$("a[data-trial]").forEach(function (a) { a.href = SHOP.downloadUrl; ext(a); });
+  if (hasDemo) $$("a[data-demo]").forEach(function (a) { a.href = SHOP.demoVideoUrl; ext(a); });
+  if (hasTrial) $("#pricingLead").textContent = "Try everything free for 7 days. Buy when you're happy: your licence key arrives by email and goes on the app's Licence page.";
+
+  /* hero media: a real video or screenshot replaces the drawn pipeline */
+  var heroMock = $("#heroMock");
+  if (SHOP.heroVideo || SHOP.heroImage) {
+    var m;
+    if (SHOP.heroVideo) {
+      m = document.createElement("video");
+      m.src = SHOP.heroVideo; m.muted = true; m.loop = true; m.playsInline = true; m.setAttribute("playsinline", "");
+      if (SHOP.heroImage) m.poster = SHOP.heroImage;
+      if (!reduce) m.autoplay = true;
+      m.setAttribute("aria-label", "ytauto Studio making a video");
+    } else {
+      m = document.createElement("img");
+      m.src = SHOP.heroImage; m.alt = "The ytauto Studio dashboard";
+    }
+    m.className = "shot";
+    heroMock.replaceWith(m);
+    $("#heroCaption").remove();
+    $$(".float").forEach(function (f) { f.remove(); });
+  }
+
+  /* studio screenshots */
+  $$("[data-shot]").forEach(function (box) {
+    var src = SHOP.shots && SHOP.shots[box.getAttribute("data-shot")];
+    if (!src) return;
+    var img = document.createElement("img");
+    img.src = src; img.loading = "lazy";
+    img.alt = "ytauto Studio " + box.getAttribute("data-shot") + " studio";
+    box.innerHTML = ""; box.appendChild(img);
+  });
+
+  /* stars in the meditation preview */
+  var med = $("#medScene");
+  if (med) for (var i = 0; i < 40; i++) {
+    var s = document.createElement("i"); s.className = "star";
+    s.style.left = (Math.random() * 100) + "%"; s.style.top = (Math.random() * 55) + "%";
+    s.style.animationDelay = (-Math.random() * 4) + "s"; s.style.opacity = .3 + Math.random() * .7;
+    med.appendChild(s);
+  }
+
+  /* real sample videos */
+  if (SHOP.samples && SHOP.samples.length) {
+    var grid = $("#sampleGrid");
+    SHOP.samples.forEach(function (v) {
+      var a = document.createElement("a"); a.className = "sample rv"; a.href = v.url; ext(a);
+      if (v.thumb) { var im = document.createElement("img"); im.src = v.thumb; im.alt = ""; im.loading = "lazy"; a.appendChild(im); }
+      var d = document.createElement("div"); d.textContent = v.title;
+      if (v.studio) { var sm = document.createElement("small"); sm.textContent = v.studio; d.appendChild(sm); }
+      a.appendChild(d); grid.appendChild(a);
+    });
+    $("#made").hidden = false;
+  }
+
+  /* pricing cards */
+  var wrap = $("#plans"), open = !!SHOP.productId;
+  SHOP.plans.forEach(function (p, idx) {
+    var div = document.createElement("div");
+    div.className = "plan rv" + (idx ? " d" + idx : "") + (p.best ? " best" : "");
+    var url = open && p.planId
       ? "https://checkout.freemius.com/product/" + encodeURIComponent(SHOP.productId) + "/plan/" +
         encodeURIComponent(p.planId) + "/?billing_cycle=" + encodeURIComponent(p.cycle)
       : null;
-    div.innerHTML =
-      (p.best ? '<span class="tag">Most popular</span>' : "") +
-      "<h3></h3><div class=\"price\"></div><ul></ul>" +
-      '<a class="btn ' + (p.best ? "btn-primary" : "btn-ghost") + '"></a>';
-    div.querySelector("h3").textContent = p.name;
-    const price = div.querySelector(".price");
-    price.textContent = p.price + " ";
-    const per = document.createElement("span"); per.textContent = p.per; price.appendChild(per);
-    const ul = div.querySelector("ul");
-    p.features.forEach(function (f) { const li = document.createElement("li"); li.textContent = f; ul.appendChild(li); });
-    const a = div.querySelector("a");
-    if (url) { a.href = url; a.textContent = "Buy " + p.name; a.target = "_blank"; a.rel = "noopener"; }
+    div.innerHTML = (p.best ? '<span class="badge">Best value</span>' : "") +
+      '<h3></h3><div class="who"></div><div class="price"></div><div class="per"></div><ul></ul><a class="btn"></a>';
+    $("h3", div).textContent = p.name;
+    $(".who", div).textContent = p.who || "";
+    var price = $(".price", div); price.textContent = p.price + " ";
+    var per = document.createElement("span"); per.textContent = p.per; price.appendChild(per);
+    $(".per", div).textContent = p.note || "";
+    var ul = $("ul", div);
+    p.features.forEach(function (f) {
+      var li = document.createElement("li");
+      li.innerHTML = '<svg><use href="#i-check"/></svg><span></span>';
+      $("span", li).textContent = f; ul.appendChild(li);
+    });
+    var a = $("a", div);
+    a.className = "btn " + (p.best ? "btn-primary" : "btn-ghost");
+    if (url) { a.href = url; a.textContent = "Buy " + p.name; ext(a); }
     else { a.textContent = "Coming soon"; a.setAttribute("aria-disabled", "true"); }
     wrap.appendChild(div);
   });
-  const t = document.getElementById("tryBtn");
-  if (SHOP.downloadUrl) {
-    t.href = SHOP.downloadUrl; t.target = "_blank"; t.rel = "noopener";
-  } else {
-    t.style.display = "none";                      // no download yet: only "See prices" shows
-  }
-  document.getElementById("refundText").textContent =
-    "If ytauto Studio isn't right for you, ask for a refund within " + SHOP.refundDays + " days of buying.";
-  const c = document.getElementById("contact");
+  $("#refundText").textContent = "If ytauto Studio isn't right for you, ask for a refund within " + SHOP.refundDays + " days of buying.";
+  $("#refundNote").textContent = SHOP.refundDays + "-day refund";
   if (SHOP.supportEmail) {
-    const a = document.createElement("a"); a.href = "mailto:" + SHOP.supportEmail; a.textContent = SHOP.supportEmail;
-    c.textContent = " · "; c.appendChild(a);
+    var c = $("#contact"), ml = document.createElement("a");
+    ml.href = "mailto:" + SHOP.supportEmail; ml.textContent = SHOP.supportEmail;
+    c.textContent = " · Support: "; c.appendChild(ml);
   }
+
+  /* header turns solid after scrolling */
+  var top = $("#top");
+  function onScroll() { top.classList.toggle("solid", window.scrollY > 20); }
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  /* studio tabs (arrow keys move between them) */
+  var tabs = $$('[role="tab"]');
+  function pick(t, focus) {
+    tabs.forEach(function (x) {
+      var on = x === t;
+      x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
+    });
+    if (focus) t.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { pick(t); });
+    t.addEventListener("keydown", function (e) {
+      var n = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (e.key === "Home") { e.preventDefault(); pick(tabs[0], true); }
+      if (e.key === "End") { e.preventDefault(); pick(tabs[tabs.length - 1], true); }
+      if (n) { e.preventDefault(); pick(tabs[(i + n + tabs.length) % tabs.length], true); }
+    });
+  });
+
+  /* motion: reveal, steps, counters, quality gate */
+  function count(el) {
+    var to = +el.getAttribute("data-to"), t0 = null;
+    function f(t) { if (!t0) t0 = t; var p = Math.min((t - t0) / 1400, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); }
+    el.textContent = "0"; requestAnimationFrame(f);
+  }
+  function gate() {
+    var items = $$("#gate li");
+    items.forEach(function (li, i) { setTimeout(function () { li.classList.add("done"); }, 250 + i * 320); });
+    setTimeout(function () { $("#verdict").classList.add("show"); }, 250 + items.length * 320);
+  }
+  if (reduce || !("IntersectionObserver" in window)) {
+    $$(".rv").forEach(function (el) { el.classList.add("in"); });
+    $("#steps").classList.add("go");
+    $$("#gate li").forEach(function (li) { li.classList.add("done"); });
+    $("#verdict").classList.add("show");
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var el = e.target; io.unobserve(el);
+      if (el.id === "steps") el.classList.add("go");
+      else if (el.id === "counters") { el.classList.add("in"); $$("[data-to]", el).forEach(count); }
+      else if (el.id === "gate") { el.classList.add("in"); gate(); }
+      else el.classList.add("in");
+    });
+  }, { threshold: 0.18, rootMargin: "0px 0px -40px 0px" });
+  $$(".rv").forEach(function (el) { io.observe(el); });
+  io.observe($("#steps"));
 })();
 </script>
 </body>
