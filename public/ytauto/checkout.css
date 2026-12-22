@@ -1,0 +1,8 @@
+/* ytauto Studio colours for the Freemius checkout.
+   SELLER: in the Freemius Developer Dashboard open Plans → Customization and paste
+   https://nayanray.com/ytauto/checkout.css into "Custom Checkout CSS file".
+   Freemius reads its colours from these documented :root variables. */
+:root {
+  --fs-ds-theme-primary-accent-color: #7c3aed;
+  --fs-ds-theme-primary-accent-color-hover: #6d28d9;
+}

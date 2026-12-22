@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install ytauto Studio on Windows or Mac: step-by-step guide</title>
+<meta name="description" content="Install ytauto Studio on Windows 10/11 or Mac, start your 7-day free trial, add your AI keys, connect YouTube and make your first video. A step-by-step guide.">
+<link rel="canonical" href="https://nayanray.com/ytauto/install/">
+<meta name="theme-color" content="#07080f">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nayan Ray">
+<meta property="og:url" content="https://nayanray.com/ytauto/install/">
+<meta property="og:title" content="Install ytauto Studio on Windows or Mac">
+<meta property="og:description" content="Download, install, activate and make your first video with ytauto Studio, step by step.">
+<meta property="og:image" content="https://nayanray.com/ytauto/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Install ytauto Studio on Windows or Mac">
+<meta name="twitter:description" content="Download, install, activate and make your first video with ytauto Studio, step by step.">
+<meta name="twitter:image" content="https://nayanray.com/ytauto/og.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/ytauto/favicon-32.png">
+<link rel="apple-touch-icon" href="/ytauto/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ytauto/assets/docs.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "HowTo",
+      "name": "Install ytauto Studio and make your first video",
+      "description": "Install ytauto Studio on Windows or Mac, activate it, add your AI keys, connect YouTube and make a first video.",
+      "image": "https://nayanray.com/ytauto/og.png",
+      "tool": [{"@type": "HowToTool", "name": "A Windows 10/11 or Mac computer"}],
+      "supply": [
+        {"@type": "HowToSupply", "name": "Anthropic (Claude) API key"},
+        {"@type": "HowToSupply", "name": "Pexels API key"},
+        {"@type": "HowToSupply", "name": "Google Cloud OAuth client for YouTube"}
+      ],
+      "step": [
+        {"@type": "HowToStep", "name": "Check your computer", "url": "https://nayanray.com/ytauto/install/#check", "text": "Use Windows 10 or 11 (64-bit), or a Mac with an Apple or Intel chip, with an internet connection."},
+        {"@type": "HowToStep", "name": "Download the app", "url": "https://nayanray.com/ytauto/install/#download", "text": "Download the installer for your computer."},
+        {"@type": "HowToStep", "name": "Install", "url": "https://nayanray.com/ytauto/install/#install", "text": "Run the Windows installer, or drag the app to Applications on a Mac."},
+        {"@type": "HowToStep", "name": "Start the trial or activate your licence", "url": "https://nayanray.com/ytauto/install/#licence", "text": "The 7-day trial starts by itself. Paste your licence key on the Licence page and press Activate."},
+        {"@type": "HowToStep", "name": "Add your API keys", "url": "https://nayanray.com/ytauto/install/#keys", "text": "In Settings, add your Anthropic and Pexels keys."},
+        {"@type": "HowToStep", "name": "Connect YouTube", "url": "https://nayanray.com/ytauto/install/#youtube", "text": "Create a Desktop app OAuth client in Google Cloud, add client_secrets.json and sign in."},
+        {"@type": "HowToStep", "name": "Make your first video", "url": "https://nayanray.com/ytauto/install/#first-video", "text": "Start a dry run first, then a real run, and set a daily schedule."}
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Nayan Ray", "item": "https://nayanray.com/"},
+        {"@type": "ListItem", "position": 2, "name": "ytauto Studio", "item": "https://nayanray.com/ytauto/"},
+        {"@type": "ListItem", "position": 3, "name": "Installation guide", "item": "https://nayanray.com/ytauto/install/"}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/ytauto/"><img src="/ytauto/logo-128.webp" alt="" width="32" height="32">ytauto Studio</a>
+    <nav aria-label="Main">
+      <a class="hide-m" href="/ytauto/">Overview</a>
+      <a href="/ytauto/install/" aria-current="page">Install</a>
+      <a href="/ytauto/docs/">Docs</a>
+      <a class="btn btn-primary" href="/ytauto/#pricing">Pricing</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-hero">
+    <div class="glow"></div><div class="glow b"></div>
+    <div class="wrap">
+      <ol class="crumbs"><li><a href="/">Nayan Ray</a></li><li><a href="/ytauto/">ytauto Studio</a></li><li>Installation guide</li></ol>
+      <h1>Install <span class="grad-text">ytauto Studio</span></h1>
+      <p>From download to your first video, step by step. Python, FFmpeg and every library come inside the app, so there's nothing else to install.</p>
+      <div class="chips"><span class="chip">Windows 10 / 11</span><span class="chip">Mac: Apple or Intel chip</span><span class="chip">7-day free trial</span></div>
+    </div>
+  </div>
+
+  <div class="wrap layout">
+    <aside class="toc" aria-label="On this page">
+      <b>On this page</b>
+      <ol>
+        <li><a href="#check">1. Check your computer</a></li>
+        <li><a href="#download">2. Download</a></li>
+        <li><a href="#install">3. Install</a></li>
+        <li><a href="#licence">4. Trial and licence</a></li>
+        <li><a href="#keys">5. Add your API keys</a></li>
+        <li><a href="#youtube">6. Connect YouTube</a></li>
+        <li><a href="#first-video">7. Make your first video</a></li>
+        <li><a href="#schedule">8. Keep it running</a></li>
+        <li><a href="#move">Moving from the Python version</a></li>
+        <li><a href="#update">Update or uninstall</a></li>
+        <li><a href="#problems">If something goes wrong</a></li>
+      </ol>
+    </aside>
+
+    <article class="content">
+      <section id="check" class="rv">
+        <h2><span class="n">1</span>Check your computer</h2>
+        <div class="scroll"><table>
+          <thead><tr><th>You need</th><th>Details</th></tr></thead>
+          <tbody>
+            <tr><td>A computer</td><td>Windows 10 or 11 (64-bit), or a Mac with an Apple chip (M1 to M4) or an Intel chip</td></tr>
+            <tr><td>Internet</td><td>For AI, stock footage and YouTube uploads</td></tr>
+            <tr><td>Anthropic (Claude) API key</td><td>Required. You pay Anthropic for what you use.</td></tr>
+            <tr><td>Pexels API key</td><td>Required for real stock footage. Free.</td></tr>
+            <tr><td>Google account with your channel</td><td>For the YouTube login, set up in step 6</td></tr>
+            <tr><td>ElevenLabs, Pixabay, Telegram</td><td>Optional: AI music, more footage, and phone alerts</td></tr>
+          </tbody>
+        </table></div>
+        <p>Not sure which Mac you have? Open the Apple menu and choose <strong>About This Mac</strong>. "Chip: Apple M…" means an Apple chip; "Processor: Intel…" means Intel.</p>
+      </section>
+
+      <section id="download" class="rv">
+        <h2><span class="n">2</span>Download</h2>
+        <p>Pick the file for your computer:</p>
+        <div class="scroll"><table>
+          <thead><tr><th>Your computer</th><th>File</th></tr></thead>
+          <tbody>
+            <tr><td>Windows 10 / 11</td><td><code>ytauto-Studio-&lt;version&gt;-windows-setup.exe</code></td></tr>
+            <tr><td>Windows, without installing</td><td><code>ytauto-Studio-&lt;version&gt;-windows-portable.zip</code></td></tr>
+            <tr><td>Mac with Apple chip</td><td><code>ytauto-Studio-&lt;version&gt;-mac-apple-silicon.dmg</code></td></tr>
+            <tr><td>Mac with Intel chip</td><td><code>ytauto-Studio-&lt;version&gt;-mac-intel.dmg</code></td></tr>
+          </tbody>
+        </table></div>
+        <div class="dl" data-download-wrap>
+          <a class="btn btn-primary" data-download href="#">Download ytauto Studio</a>
+        </div>
+        <div class="note" data-nodownload><p><b>Downloads open soon.</b> The download button appears here as soon as the first release is out.</p></div>
+      </section>
+
+      <section id="install" class="rv">
+        <h2><span class="n">3</span>Install</h2>
+        <div class="os-tabs" role="tablist" aria-label="Your computer">
+          <button role="tab" id="t-win" aria-controls="p-win" aria-selected="true">Windows</button>
+          <button role="tab" id="t-mac" aria-controls="p-mac" aria-selected="false" tabindex="-1">Mac</button>
+        </div>
+        <div class="os-panel" role="tabpanel" id="p-win" aria-labelledby="t-win">
+          <ol class="steps">
+            <li>Double-click <code>…-windows-setup.exe</code>.</li>
+            <li>If Windows says <strong>"Windows protected your PC"</strong>, click <strong>More info</strong>, then <strong>Run anyway</strong>. This shows because the app isn't code-signed yet.</li>
+            <li>Click <strong>Next</strong> through the installer. No admin password is needed. Tick <strong>Start ytauto Studio when I sign in to Windows</strong> if you want the daily schedule to run on its own.</li>
+            <li>Click <strong>Finish</strong>. ytauto Studio opens in its own window. The first start can take up to a minute.</li>
+          </ol>
+          <div class="tip"><p><b>Portable zip instead:</b> right-click the zip, choose <strong>Extract All</strong>, open the folder and double-click <code>ytauto Studio.exe</code>.</p></div>
+        </div>
+        <div class="os-panel" role="tabpanel" id="p-mac" aria-labelledby="t-mac" hidden>
+          <ol class="steps">
+            <li>Double-click the <code>.dmg</code> file.</li>
+            <li>Drag <strong>ytauto Studio</strong> onto the <strong>Applications</strong> folder.</li>
+            <li>Open Applications, right-click <strong>ytauto Studio</strong>, choose <strong>Open</strong>, then <strong>Open</strong> again. You need this only the first time, because the app isn't notarized by Apple yet. On macOS 15 or newer without an Open button: <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>.</li>
+            <li>If macOS says the app <strong>"is damaged and can't be opened"</strong>, open Terminal, paste this line, press Enter, then open the app again:</li>
+          </ol>
+          <div class="codebox"><pre><code>xattr -dr com.apple.quarantine "/Applications/ytauto Studio.app"</code></pre></div>
+        </div>
+      </section>
+
+      <section id="licence" class="rv">
+        <h2><span class="n">4</span>Trial and licence</h2>
+        <p>Your <strong>7-day free trial</strong> starts the first time you open the app, with every feature included. No card is needed.</p>
+        <ol class="steps">
+          <li>After you buy, your licence key arrives by email from Freemius, the store that handles payments.</li>
+          <li>In the app, open <strong>Licence</strong> in the sidebar.</li>
+          <li>Paste the key into <strong>Licence key</strong> and press <strong>Activate</strong>. You'll see "Activated. Thank you!"</li>
+        </ol>
+        <p>Activation needs the internet once. After that the licence is checked online every few days and keeps working for two weeks without a connection.</p>
+        <div class="note"><p><b>Moving to another computer?</b> Press <strong>Remove licence from this computer</strong> on the Licence page first, then activate the same key on the new one.</p></div>
+        <p>When the trial ends without a key, the app still opens and shows your videos and settings, but it can't make or upload new videos until a key is entered.</p>
+      </section>
+
+      <section id="keys" class="rv">
+        <h2><span class="n">5</span>Add your API keys</h2>
+        <p>The <strong>Getting started</strong> card on the Overview page shows what's still to do. Open <strong>Settings → API keys</strong> and add:</p>
+        <div class="scroll"><table>
+          <thead><tr><th>Key</th><th>Needed?</th><th>Where to get it</th></tr></thead>
+          <tbody>
+            <tr><td>Anthropic</td><td>Required</td><td><a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a></td></tr>
+            <tr><td>Pexels</td><td>Required for real footage</td><td><a href="https://www.pexels.com/api/" target="_blank" rel="noopener">pexels.com/api</a> (free)</td></tr>
+            <tr><td>ElevenLabs</td><td>Optional, AI music</td><td>Your ElevenLabs account</td></tr>
+            <tr><td>Pixabay</td><td>Optional, more footage</td><td>Your Pixabay account</td></tr>
+          </tbody>
+        </table></div>
+        <p>AI costs go to the AI provider, not to ytauto. In the author's measurements one full tech video costs about $0.37 in Claude usage, and a meditation video a few cents. Set a monthly budget in Settings and the app stops at that limit.</p>
+      </section>
+
+      <section id="youtube" class="rv">
+        <h2><span class="n">6</span>Connect YouTube</h2>
+        <p>ytauto Studio uploads through YouTube's official API with your own Google login. You create the login once in Google Cloud:</p>
+        <ol class="steps">
+          <li>Open <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">Google Cloud Console</a> and create or pick a project.</li>
+          <li><strong>APIs &amp; Services → Library</strong>: turn on <strong>YouTube Data API v3</strong>.</li>
+          <li><strong>APIs &amp; Services → Credentials → Create credentials → OAuth client ID</strong>, with application type <strong>Desktop app</strong>.</li>
+          <li>Download the JSON file. This is your <code>client_secrets.json</code>.</li>
+          <li><strong>OAuth consent screen</strong>: keep it in <strong>Testing</strong> and add your Google account under <strong>Test users</strong>.</li>
+          <li>In ytauto Studio, open <strong>Account → Connect YouTube</strong>, add the file, sign in, and assign each channel (main and meditation).</li>
+        </ol>
+        <div class="warn"><p><b>Custom thumbnails</b> need a phone-verified channel. Verify it at <a href="https://www.youtube.com/verify" target="_blank" rel="noopener">youtube.com/verify</a>; without it, videos still upload with YouTube's own thumbnail.</p></div>
+      </section>
+
+      <section id="first-video" class="rv">
+        <h2><span class="n">7</span>Make your first video</h2>
+        <h3>Tech and how-to video</h3>
+        <ol class="steps">
+          <li>Open <strong>Pipeline</strong>.</li>
+          <li>Set <strong>Videos to generate</strong> to 1 and tick <strong>Dry run (skip upload)</strong> for a safe first test.</li>
+          <li>Press <strong>Start Pipeline</strong> and watch each stage. The finished video waits on your computer.</li>
+          <li>Happy with it? Run again without the dry run to upload on your channel's schedule.</li>
+        </ol>
+        <h3>Meditation video</h3>
+        <p>Open <strong>Meditation</strong> and press <strong>Generate video</strong>. You can type your own theme and set the length (30 minutes to 3 hours). Painting the scenes takes about 8 to 15 minutes on a desktop computer.</p>
+        <h3>Coding lesson</h3>
+        <p>Open <strong>Tutorial</strong>, choose the topic, language (English or Bangla) and style, then press <strong>Generate</strong>.</p>
+        <div class="tip"><p>If a video doesn't pass the quality gate, it waits in the <strong>Review Queue</strong> instead of going live. Approve it to upload anyway, or reject it.</p></div>
+      </section>
+
+      <section id="schedule" class="rv">
+        <h2><span class="n">8</span>Keep it running</h2>
+        <p>Open <strong>Schedule</strong>, add daily runs, switch the schedule on and press <strong>Save</strong>. The <strong>Always running</strong> card has two switches:</p>
+        <ul>
+          <li><strong>Keep this computer awake</strong> (on by default): the computer doesn't sleep while ytauto is open. The screen can still turn off.</li>
+          <li><strong>Start ytauto with the computer</strong>: a restart won't stop your schedule.</li>
+        </ul>
+        <p>The schedule runs only while the app is open. On Windows, closing the window keeps ytauto in the tray near the clock; right-click the tray icon and choose <strong>Quit ytauto</strong> to stop it. On a Mac, choose <strong>Cancel</strong> when you close the window to keep it running in the Dock.</p>
+        <p>Windows wakes up for the next scheduled run. A Mac stays asleep until you wake it, and a MacBook sleeps when its lid is closed. A video that was cut off continues the next time ytauto opens.</p>
+      </section>
+
+      <section id="move" class="rv">
+        <h2>Moving from the Python version</h2>
+        <p>Copy these from your old ytauto folder into the app's folder, then restart the app:</p>
+        <ul>
+          <li><code>.env</code> and <code>client_secrets.json</code></li>
+          <li><code>token.json</code> and <code>token_meditation.json</code></li>
+          <li>the <code>tokens</code> and <code>data</code> folders</li>
+          <li>all <code>*_settings.json</code> files</li>
+        </ul>
+        <p>The app's folder: on Windows press <kbd>Win</kbd>+<kbd>R</kbd> and type <code>%LOCALAPPDATA%\ytauto Studio</code>; on a Mac press <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd> in Finder and type <code>~/Library/Application Support/ytauto Studio</code>.</p>
+      </section>
+
+      <section id="update" class="rv">
+        <h2>Update or uninstall</h2>
+        <ul>
+          <li><strong>Update:</strong> install the new version over the old one. Your settings, keys, logins and videos are kept.</li>
+          <li><strong>Uninstall on Windows:</strong> Settings → Apps → <strong>ytauto Studio</strong> → Uninstall.</li>
+          <li><strong>Uninstall on Mac:</strong> drag the app from Applications to the Trash.</li>
+        </ul>
+        <p>Uninstalling keeps your data folder. Delete that folder yourself to remove everything.</p>
+      </section>
+
+      <section id="problems" class="rv">
+        <h2>If something goes wrong</h2>
+        <details class="q"><summary>"ytauto Studio could not start"</summary><div><p>Another copy is probably running. Quit it from the tray (Windows) or the Dock (Mac) and open the app again. The full error is in <code>data/desktop_error.log</code> and <code>data/app.log</code> in the app's folder.</p></div></details>
+        <details class="q"><summary>Port already in use</summary><div><p>The app uses port 8000, or the next free port from 8001 to 8020 when another program holds 8000. Nothing to do.</p></div></details>
+        <details class="q"><summary>Videos have no burned-in captions</summary><div><p>That's expected: the desktop app leaves out the Whisper caption model to stay small. YouTube adds its own automatic captions.</p></div></details>
+        <details class="q"><summary>Thumbnail upload fails with error 403</summary><div><p>Your channel needs phone verification at <a href="https://www.youtube.com/verify" target="_blank" rel="noopener">youtube.com/verify</a>. The video still uploads.</p></div></details>
+        <p>More answers are in the <a href="/ytauto/docs/#troubleshooting">documentation</a>.</p>
+        <p data-support>Still stuck? Email <a class="mail" href="#">support</a>.</p>
+      </section>
+
+      <div class="next">
+        <a class="btn btn-ghost" href="/ytauto/">← ytauto Studio overview</a>
+        <a class="btn btn-primary" href="/ytauto/docs/">Read the documentation →</a>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>ytauto Studio by <a href="https://nayanray.com/">Nayan Ray</a> · YouTube is a trademark of Google LLC. ytauto Studio is not made or endorsed by Google.</div>
+    <nav aria-label="Footer"><a href="/ytauto/">Overview</a><a href="/ytauto/install/">Install</a><a href="/ytauto/docs/">Docs</a><a href="/ytauto/#pricing">Pricing</a></nav>
+  </div>
+</footer>
+<script src="/ytauto/assets/config.js"></script>
+<script src="/ytauto/assets/docs.js"></script>
+</body>
+</html>

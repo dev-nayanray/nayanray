@@ -3,22 +3,143 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ytauto Studio — make and schedule YouTube videos from your own computer</title>
-<meta name="description" content="ytauto Studio is a desktop app for Windows and Mac that plans, makes, checks and schedules YouTube videos with your own AI keys. 7-day free trial.">
+<title>ytauto Studio: AI YouTube video maker for Windows and Mac</title>
+<meta name="description" content="ytauto Studio is a desktop app that researches, scripts, voices, builds, checks and schedules YouTube videos on your own computer. Tech, meditation and coding studios. 7-day free trial.">
+<meta name="author" content="Nayan Ray">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://nayanray.com/ytauto/">
 <meta name="theme-color" content="#07080f">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Nayan Ray">
+<meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://nayanray.com/ytauto/">
-<meta property="og:title" content="ytauto Studio — make and schedule YouTube videos from your own computer">
+<meta property="og:title" content="ytauto Studio: your YouTube studio that plans, makes and checks every video">
 <meta property="og:description" content="A desktop app for Windows and Mac that plans, makes, checks and schedules YouTube videos with your own AI keys. 7-day free trial.">
 <meta property="og:image" content="https://nayanray.com/ytauto/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ytauto Studio logo">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ytauto Studio: AI YouTube video maker for Windows and Mac">
+<meta name="twitter:description" content="Research, script, voice, build, check and schedule YouTube videos from your own computer. 7-day free trial.">
 <meta name="twitter:image" content="https://nayanray.com/ytauto/og.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/ytauto/favicon-32.png">
 <link rel="apple-touch-icon" href="/ytauto/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://nayanray.com/ytauto/#app",
+      "name": "ytauto Studio",
+      "url": "https://nayanray.com/ytauto/",
+      "image": "https://nayanray.com/ytauto/logo-512.png",
+      "screenshot": "https://nayanray.com/ytauto/og.png",
+      "description": "A desktop app that researches, scripts, voices, builds, checks and schedules YouTube videos on your own computer, with tech, meditation and coding-lesson studios and an AI manager.",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Windows 10, Windows 11, macOS",
+      "author": {"@type": "Person", "name": "Nayan Ray", "url": "https://nayanray.com/"},
+      "offers": [
+        {"@type": "Offer", "name": "Starter (monthly)", "price": "19.00", "priceCurrency": "USD", "url": "https://nayanray.com/ytauto/#pricing"},
+        {"@type": "Offer", "name": "Pro (yearly)", "price": "49.00", "priceCurrency": "USD", "url": "https://nayanray.com/ytauto/#pricing"},
+        {"@type": "Offer", "name": "Lifetime", "price": "99.00", "priceCurrency": "USD", "url": "https://nayanray.com/ytauto/#pricing"}
+      ],
+      "softwareHelp": {"@type": "CreativeWork", "url": "https://nayanray.com/ytauto/docs/"},
+      "installUrl": "https://nayanray.com/ytauto/install/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Nayan Ray", "item": "https://nayanray.com/"},
+        {"@type": "ListItem", "position": 2, "name": "ytauto Studio", "item": "https://nayanray.com/ytauto/"}
+      ]
+    },
+    {"@type": "FAQPage", "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What do I need besides the app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A Windows 10/11 or Mac computer, a Claude (Anthropic) API key, a free Pexels key, and a free Google Cloud project for the YouTube login. Telegram is optional. The app's Getting started checklist walks you through each one."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where do I get the keys?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Claude key comes from Anthropic's console, the Pexels key from pexels.com, and the YouTube login from a Google Cloud project with the YouTube Data API turned on. The Getting started checklist shows each step inside the app."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do the AI keys cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You pay Anthropic directly for what you use. One full tech video costs about $0.37 in Claude usage in the author's own measurements; a meditation video costs a few cents. The app shows your real spend and stops at the monthly limit you set."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which computers does it run on?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Windows 10 and 11, and Mac computers with Apple Silicon or Intel chips."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens when the trial ends?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Making and uploading new videos stops until you enter a licence key. Your videos, settings and channel logins stay, and the dashboard keeps working so you can see everything and add a key."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will my videos be monetized?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That is YouTube's decision. YouTube doesn't monetize mass-produced or template-made videos, so ytauto Studio is built as a studio you guide: it varies every video, checks originality and holds weak videos for your review. Plan to watch what goes out."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many computers can I use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Each licence key works on a set number of computers. To move it, press \"Remove licence from this computer\" on the Licence page, then enter the key on the new one."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work offline?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Making videos needs the internet (AI, footage and YouTube). The licence is checked online every few days and keeps working for two weeks without a connection."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is ytauto Studio made by YouTube or Google?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It's an independent app by Nayan Ray that uploads to YouTube through YouTube's official API, with your permission."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Refunds",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If ytauto Studio isn't right for you, ask for a refund within 14 days of buying."
+          }
+        }
+      ]}
+  ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -135,6 +256,7 @@ section{padding:110px 0;position:relative}
 @keyframes fill6{0%,71%{width:0}85%,92%{width:100%}100%{width:0}}
 .hero-media{position:relative}
 .hero-media video,.hero-media .shot{width:100%;display:block}
+.tilt{position:relative}
 .float{position:absolute;background:rgba(16,19,31,.92);border:1px solid var(--line2);border-radius:14px;padding:10px 14px;font-size:12.5px;box-shadow:0 20px 50px -20px rgba(0,0,0,.8);backdrop-filter:blur(8px);display:flex;align-items:center;gap:10px;animation:bob 6s ease-in-out infinite}
 .float b{display:block;font-size:13px}
 .float small{color:var(--dim)}
@@ -319,6 +441,41 @@ footer{padding:50px 0 60px;color:var(--dim);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between;border-top:1px solid var(--line);padding-top:30px}
 footer a{color:var(--muted)}
 
+
+/* v2 motion and polish */
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--grad);transform-origin:left;transform:scaleX(0);z-index:60;pointer-events:none}
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+.ring{position:relative;border-radius:18px;padding:1.5px;background:conic-gradient(from var(--ang),rgba(247,47,176,.9),rgba(139,92,246,.15) 25%,rgba(61,107,255,.9) 50%,rgba(139,92,246,.15) 75%,rgba(247,47,176,.9));animation:turn 8s linear infinite}
+.ring>.window{border:0;border-radius:16.5px}
+@keyframes turn{to{--ang:360deg}}
+.tilt{transition:transform .5s var(--ease);transform-style:preserve-3d;will-change:transform}
+.marquee{border-block:1px solid var(--line);background:rgba(255,255,255,.015);overflow:hidden;padding:16px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marquee-track{display:flex;gap:44px;width:max-content;animation:slide 40s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee span{display:flex;align-items:center;gap:10px;color:var(--muted);font-weight:600;font-size:15px;white-space:nowrap}
+.marquee span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--grad)}
+@keyframes slide{to{transform:translateX(-50%)}}
+.card,.counter,.plan,.gate,.chat{--mx:50%;--my:50%}
+.card::after,.counter::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx) var(--my),rgba(139,92,246,.16),transparent 65%)}
+.card,.counter{position:relative;overflow:hidden}
+.card:hover::after,.counter:hover::after{opacity:1}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(22px);filter:blur(6px);transition:opacity .7s var(--ease),transform .7s var(--ease),filter .7s var(--ease)}
+.hero h1.go .w{opacity:1;transform:none;filter:none}
+.start{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:st}
+.start .card{counter-increment:st;text-decoration:none;color:var(--text);display:block}
+.start .card::before{content:counter(st);display:grid;place-items:center;width:34px;height:34px;border-radius:10px;margin-bottom:14px;font-weight:800;background:linear-gradient(145deg,#2a1650,#16112d);border:1px solid rgba(139,92,246,.6)}
+.more{margin-top:28px;text-align:center}
+@media(max-width:960px){.start{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.start{grid-template-columns:1fr}}
+.pay-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 18px;margin-top:18px;color:var(--dim);font-size:13px}
+.pay-row b{font-size:12px;color:#d9ddea;border:1px solid var(--line2);border-radius:7px;padding:4px 9px;background:rgba(255,255,255,.03)}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap}
+.foot-links a{text-decoration:none}
+.learn{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:820px;margin:26px auto 0}
+.learn a{text-decoration:none;color:var(--text)}
+@media(max-width:600px){.learn{grid-template-columns:1fr}}
+@media (prefers-reduced-motion: reduce){.ring{animation:none}.marquee-track{animation:none}.hero h1 .w{opacity:1;transform:none;filter:none}}
+
 /* reveal */
 .rv{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .rv.in{opacity:1;transform:none}
@@ -340,13 +497,16 @@ footer a{color:var(--muted)}
   SELLER: fill in SHOP below. Anything left empty stays hidden on the page, so nothing half-finished shows.
   Prices shown here are only text: the real prices are the ones set in the Freemius dashboard, so change both together.
 -->
+<script src="/ytauto/assets/config.js"></script>
 <script>
 document.body.classList.remove("no-js");
+const SITE = window.YTAUTO_SITE || {};
 const SHOP = {
   productId: "50240",       // Freemius product ID. Empty = buy buttons show "Coming soon".
-  downloadUrl: "",          // the free-trial download. Empty = every "Start free trial" button is hidden.
-  supportEmail: "",         // shown in the footer and FAQ. Empty = no contact line.
-  demoVideoUrl: "",         // a 60-90 s demo (e.g. a YouTube link). Empty = the "Watch the demo" button is hidden.
+  downloadUrl: SITE.downloadUrl || "",    // set in /ytauto/assets/config.js. Empty = "Start free trial" buttons hidden.
+  supportEmail: SITE.supportEmail || "",  // set in /ytauto/assets/config.js. Empty = no contact line.
+  demoVideoUrl: SITE.demoVideoUrl || "",  // set in /ytauto/assets/config.js. Empty = "Watch the demo" hidden.
+  publicKey: "pk_5b4f99e321c1065b4004bc500ee03",  // Freemius public checkout key (safe to show)
   heroVideo: "",            // an MP4 loop of the app (muted). Shown in the hero window instead of the drawn pipeline.
   heroImage: "",            // or a dashboard screenshot (PNG/WebP), used when there is no heroVideo.
   shots: { tech: "", meditation: "", tutorial: "" },   // screenshots per studio tab; empty = the drawn preview.
@@ -385,6 +545,7 @@ const SHOP = {
   <symbol id="i-send" viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.5 2.6 10.8c-1 .4-1 1.3-.1 1.6l4.8 1.5 1.8 5.6c.2.7.6.8 1.1.3l2.7-2.5 5 3.7c.9.5 1.5.2 1.8-.8l3.3-15.4c.3-1.3-.5-1.9-1.5-1.3z"/></symbol>
 </svg>
 
+<div class="progress" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top" id="top">
@@ -394,7 +555,8 @@ const SHOP = {
       <a class="hide-m" href="#how">How it works</a>
       <a class="hide-m" href="#studios">Studios</a>
       <a href="#pricing">Pricing</a>
-      <a class="hide-m" href="#faq">FAQ</a>
+      <a class="hide-m" href="/ytauto/docs/">Docs</a>
+      <a class="hide-m" href="/ytauto/install/">Install</a>
       <a class="btn btn-primary" data-trial href="#pricing">Start free trial</a>
       <a class="btn btn-primary" data-notrial href="#pricing">See plans</a>
     </nav>
@@ -426,7 +588,7 @@ const SHOP = {
     </div>
 
     <div class="hero-media rv d2">
-      <div class="window" id="heroWindow">
+      <div class="tilt" id="tilt"><div class="ring"><div class="window" id="heroWindow">
         <div class="win-bar"><i></i><i></i><i></i><span>ytauto Studio — Pipeline</span></div>
         <div class="win-body" id="heroMock">
           <div class="side" aria-hidden="true">
@@ -451,13 +613,19 @@ const SHOP = {
             <div class="thumbmock" aria-hidden="true">5 FREE TOOLS<br>EDIT 2× FASTER</div>
           </div>
         </div>
-      </div>
+      </div></div>
       <div class="float f1" aria-hidden="true"><span class="ic"><svg width="16" height="16"><use href="#i-check"/></svg></span><span><b>Quality gate passed</b><small>Scheduled for 6:00 PM</small></span></div>
       <div class="float f2" aria-hidden="true"><span class="ic"><svg width="16" height="16"><use href="#i-chip"/></svg></span><span><b>Best of 100 titles</b><small>picked and saved</small></span></div>
+      </div>
       <p class="caption" id="heroCaption">Illustration of the pipeline view. The topic and numbers are examples.</p>
     </div>
   </div>
 </section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track">
+  <span>Topic research</span><span>Claude-written scripts</span><span>Neural voice-over</span><span>Scene-matched stock footage</span><span>100 scored titles</span><span>10 thumbnail designs</span><span>Quality gate</span><span>Review Queue</span><span>Scheduled uploads</span><span>YouTube Analytics learning</span><span>4K meditation videos</span><span>Generated ambient music</span><span>Bangla and English lessons</span><span>AI Manager on Telegram</span>
+  <span>Topic research</span><span>Claude-written scripts</span><span>Neural voice-over</span><span>Scene-matched stock footage</span><span>100 scored titles</span><span>10 thumbnail designs</span><span>Quality gate</span><span>Review Queue</span><span>Scheduled uploads</span><span>YouTube Analytics learning</span><span>4K meditation videos</span><span>Generated ambient music</span><span>Bangla and English lessons</span><span>AI Manager on Telegram</span>
+</div></div>
 
 <!-- 2. MADE WITH YTAUTO (only when SHOP.samples has videos) -->
 <section id="made" hidden aria-labelledby="h-made" style="padding-top:20px">
@@ -691,6 +859,24 @@ const SHOP = {
   </div>
 </section>
 
+<!-- 9b. GET STARTED -->
+<section id="start" aria-labelledby="h-s" style="padding-top:30px">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow rv">Get started</span>
+      <h2 id="h-s" class="rv d1" style="margin-top:16px">Up and running in <span class="grad-text">four steps</span></h2>
+      <p class="lead rv d2">Python, FFmpeg and every library come inside the app. The Getting started card in the app shows what's left.</p>
+    </div>
+    <div class="start">
+      <a class="card rv" href="/ytauto/install/#install"><h3>Install</h3><p>Run the Windows installer, or drag the app to Applications on a Mac.</p></a>
+      <a class="card rv d1" href="/ytauto/install/#keys"><h3>Add your keys</h3><p>Paste your Anthropic and Pexels keys in Settings.</p></a>
+      <a class="card rv d2" href="/ytauto/install/#youtube"><h3>Connect YouTube</h3><p>Sign in with the Google account that owns your channel.</p></a>
+      <a class="card rv d3" href="/ytauto/install/#first-video"><h3>Make a video</h3><p>Start with a dry run, then set a daily schedule.</p></a>
+    </div>
+    <p class="more rv"><a class="btn btn-ghost" href="/ytauto/install/">Read the installation guide<svg><use href="#i-arrow"/></svg></a></p>
+  </div>
+</section>
+
 <!-- 10. PRICING -->
 <section id="pricing" aria-labelledby="h-p">
   <div class="wrap">
@@ -705,6 +891,7 @@ const SHOP = {
       <span><svg><use href="#i-key"/></svg>AI costs are separate, paid to the AI provider</span>
       <span><svg><use href="#i-shield"/></svg>Payments, taxes and invoices by Freemius</span>
     </div>
+    <div class="pay-row"><span>Secure checkout opens right here.</span><b>Visa</b><b>Mastercard</b><b>PayPal</b><span>Prices in USD.</span></div>
   </div>
 </section>
 
@@ -723,6 +910,10 @@ const SHOP = {
       <details><summary>Does it work offline?</summary><p>Making videos needs the internet (AI, footage and YouTube). The licence is checked online every few days and keeps working for two weeks without a connection.</p></details>
       <details><summary>Is ytauto Studio made by YouTube or Google?</summary><p>No. It's an independent app by Nayan Ray that uploads to YouTube through YouTube's official API, with your permission.</p></details>
       <details><summary>Refunds</summary><p id="refundText">If ytauto Studio isn't right for you, ask for a refund within 14 days of buying.</p></details>
+    </div>
+    <div class="learn">
+      <a class="card rv" href="/ytauto/install/"><h3>Installation guide</h3><p>Download, install, activate and make your first video, step by step.</p></a>
+      <a class="card rv d1" href="/ytauto/docs/"><h3>Documentation</h3><p>How each studio, the quality gate, the AI Manager and your licence work.</p></a>
     </div>
   </div>
 </section>
@@ -747,6 +938,7 @@ const SHOP = {
 <footer>
   <div class="wrap">
     <div>ytauto Studio by <a href="https://nayanray.com/">Nayan Ray</a><span id="contact"></span></div>
+    <nav class="foot-links" aria-label="Footer"><a href="/ytauto/install/">Install</a><a href="/ytauto/docs/">Docs</a><a href="#pricing">Pricing</a><a href="/products">All products</a></nav>
     <div>YouTube is a trademark of Google LLC. ytauto Studio is not made or endorsed by Google.</div>
   </div>
 </footer>
@@ -819,6 +1011,34 @@ const SHOP = {
     $("#made").hidden = false;
   }
 
+  /* on-page Freemius checkout: loads the script on first use; if it fails, the link opens the hosted checkout */
+  var fsReady = null;
+  function loadFS() {
+    if (fsReady) return fsReady;
+    fsReady = new Promise(function (res, rej) {
+      if (window.FS && FS.Checkout) return res();
+      var sc = document.createElement("script");
+      sc.src = "https://checkout.freemius.com/js/v1/"; sc.async = true;
+      sc.onload = function () { (window.FS && FS.Checkout) ? res() : rej(); }; sc.onerror = rej;
+      document.head.appendChild(sc);
+    });
+    return fsReady;
+  }
+  function openCheckout(p) {
+    if (!(window.FS && FS.Checkout) || !SHOP.publicKey) { loadFS().catch(function () {}); return false; }
+    try {
+      var h = new FS.Checkout({ product_id: SHOP.productId, plan_id: p.planId, public_key: SHOP.publicKey });
+      h.open({ name: "ytauto Studio", title: "ytauto Studio", licenses: 1, billing_cycle: p.cycle,
+               show_refund_badge: true, always_show_renewals_amount: true });
+      return true;
+    } catch (err) { return false; }
+  }
+  var pricing = document.getElementById("pricing");
+  if (pricing && "IntersectionObserver" in window) {
+    var po = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { loadFS().catch(function () {}); po.disconnect(); } }, { rootMargin: "400px" });
+    po.observe(pricing);
+  }
+
   /* pricing cards */
   var wrap = $("#plans"), open = !!SHOP.productId;
   SHOP.plans.forEach(function (p, idx) {
@@ -826,7 +1046,8 @@ const SHOP = {
     div.className = "plan rv" + (idx ? " d" + idx : "") + (p.best ? " best" : "");
     var url = open && p.planId
       ? "https://checkout.freemius.com/product/" + encodeURIComponent(SHOP.productId) + "/plan/" +
-        encodeURIComponent(p.planId) + "/?billing_cycle=" + encodeURIComponent(p.cycle)
+        encodeURIComponent(p.planId) + "/?billing_cycle=" + encodeURIComponent(p.cycle) +
+        "&title=" + encodeURIComponent("ytauto Studio") + "&show_refund_badge=true"
       : null;
     div.innerHTML = (p.best ? '<span class="badge">Best value</span>' : "") +
       '<h3></h3><div class="who"></div><div class="price"></div><div class="per"></div><ul></ul><a class="btn"></a>';
@@ -843,7 +1064,10 @@ const SHOP = {
     });
     var a = $("a", div);
     a.className = "btn " + (p.best ? "btn-primary" : "btn-ghost");
-    if (url) { a.href = url; a.textContent = "Buy " + p.name; ext(a); }
+    if (url) {
+      a.href = url; a.textContent = "Buy " + p.name; ext(a);
+      a.addEventListener("click", function (e) { if (openCheckout(p)) e.preventDefault(); });
+    }
     else { a.textContent = "Coming soon"; a.setAttribute("aria-disabled", "true"); }
     wrap.appendChild(div);
   });
@@ -891,6 +1115,53 @@ const SHOP = {
     items.forEach(function (li, i) { setTimeout(function () { li.classList.add("done"); }, 250 + i * 320); });
     setTimeout(function () { $("#verdict").classList.add("show"); }, 250 + items.length * 320);
   }
+  /* reading progress */
+  var bar = $(".progress");
+  function prog() { var h = document.documentElement, m = h.scrollHeight - h.clientHeight; bar.style.transform = "scaleX(" + (m > 0 ? h.scrollTop / m : 0) + ")"; }
+  window.addEventListener("scroll", prog, { passive: true }); prog();
+
+  /* headline words rise in */
+  var h1 = $("#h-hero");
+  if (h1 && !reduce) {
+    var i = 0;
+    (function wrapWords(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function (w) {
+            if (!w) return;
+            if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(w)); return; }
+            var sp = document.createElement("span"); sp.className = "w"; sp.textContent = w;
+            sp.style.transitionDelay = (0.06 * i++) + "s"; frag.appendChild(sp);
+          });
+          n.parentNode.replaceChild(frag, n);
+        } else if (n.nodeType === 1) wrapWords(n);
+      });
+    })(h1);
+    $$(".grad-text .w", h1).forEach(function (w) { w.classList.add("grad-text"); });
+    requestAnimationFrame(function () { requestAnimationFrame(function () { h1.classList.add("go"); }); });
+  }
+
+  /* hero window tilts with the pointer (mouse only) */
+  var tilt = $("#tilt");
+  if (tilt && !reduce && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    var hero = $(".hero");
+    hero.addEventListener("pointermove", function (e) {
+      var r = tilt.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      tilt.style.transform = "perspective(1200px) rotateY(" + (x * 7).toFixed(2) + "deg) rotateX(" + (-y * 6).toFixed(2) + "deg)";
+    });
+    hero.addEventListener("pointerleave", function () { tilt.style.transform = ""; });
+  }
+
+  /* soft light follows the pointer on cards */
+  if (!reduce) $$(".card,.counter").forEach(function (c) {
+    c.addEventListener("pointermove", function (e) {
+      var r = c.getBoundingClientRect();
+      c.style.setProperty("--mx", (e.clientX - r.left) + "px"); c.style.setProperty("--my", (e.clientY - r.top) + "px");
+    });
+  });
+
   if (reduce || !("IntersectionObserver" in window)) {
     $$(".rv").forEach(function (el) { el.classList.add("in"); });
     $("#steps").classList.add("go");
