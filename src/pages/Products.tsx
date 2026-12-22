@@ -193,9 +193,13 @@ export default function Products() {
               >
                 <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-brand-500 to-purple-500" />
                 <div className="p-6 md:p-8 grid md:grid-cols-[auto_1fr_auto] gap-6 items-center">
-                  <div className={`p-4 rounded-2xl bg-gradient-to-br ${product.gradient} shadow-lg group-hover:scale-105 transition-transform duration-300`}>
-                    <Icon className="w-8 h-8 text-white" />
-                  </div>
+                  {product.logo ? (
+                    <img src={product.logo} alt={`${product.name} logo`} width={64} height={64} className="w-16 h-16 rounded-[11px] shadow-lg group-hover:scale-105 transition-transform duration-300" />
+                  ) : (
+                    <div className={`p-4 rounded-2xl bg-gradient-to-br ${product.gradient} shadow-lg group-hover:scale-105 transition-transform duration-300`}>
+                      <Icon className="w-8 h-8 text-white" />
+                    </div>
+                  )}
 
                   <div>
                     <div className="flex flex-wrap items-center gap-2 mb-2">
@@ -295,9 +299,13 @@ export default function Products() {
                   >
                     <div className="p-6 flex-1">
                       <div className="flex items-start justify-between mb-4">
-                        <div className={`p-3 rounded-xl bg-gradient-to-br ${product.gradient} shadow-lg group-hover:scale-110 transition-transform duration-300`}>
-                          <Icon className="w-5 h-5 text-white" />
-                        </div>
+                        {product.logo ? (
+                          <img src={product.logo} alt={`${product.name} logo`} width={44} height={44} loading="lazy" className="w-11 h-11 rounded-lg shadow-lg group-hover:scale-110 transition-transform duration-300" />
+                        ) : (
+                          <div className={`p-3 rounded-xl bg-gradient-to-br ${product.gradient} shadow-lg group-hover:scale-110 transition-transform duration-300`}>
+                            <Icon className="w-5 h-5 text-white" />
+                          </div>
+                        )}
                         <div className="flex flex-col items-end gap-1.5">
                           <span className={`px-2.5 py-0.5 rounded-full border text-[11px] font-semibold ${STATUS_STYLES[product.status]}`}>
                             {product.status === "live" ? "Live" : product.status === "beta" ? "Beta" : "Coming Soon"}

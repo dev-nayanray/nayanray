@@ -26,6 +26,8 @@ export interface Product {
   external?: boolean;
   docsLink?: string;
   icon: string; // react-icons/fa component name, resolved in the page
+  /** Optional product logo image; shown in place of the icon chip. */
+  logo?: string;
   gradient: string; // tailwind gradient classes for the icon chip
   features: string[];
   stats?: { label: string; value: string }[];
@@ -58,6 +60,7 @@ export const PRODUCTS: Product[] = [
     link: "/ytauto/",
     external: true,
     icon: "FaYoutube",
+    logo: "/ytauto/logo-256.webp",
     gradient: "from-red-500 to-rose-600",
     features: [
       "Tech, Meditation & Tutorial studios",
