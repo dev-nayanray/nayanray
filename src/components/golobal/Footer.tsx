@@ -313,9 +313,9 @@ const Footer = () => {
               transition={{ duration: 0.6, delay: 0.4 }}
               className="flex items-center gap-6 text-xs text-white/30"
             >
-              <span>🚀 50+ Projects</span>
-              <span>⭐ 4.9/5 Rating</span>
-              <span>🌍 Worldwide</span>
+              <span>Open to remote roles</span>
+              <span>UTC+6</span>
+              <span>Worldwide</span>
             </motion.div>
           </div>
         </div>

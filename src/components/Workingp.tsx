@@ -98,10 +98,10 @@ const Workingp = () => {
   ];
 
   const metrics = [
-    { value: "98%", label: "Client Satisfaction", icon: FaUsers },
-    { value: "50+", label: "Projects Completed", icon: FaCheckCircle },
-    { value: "24/7", label: "Support Available", icon: FaMobile },
-    { value: "A+", label: "Code Quality", icon: FaCode }
+    { value: "Milestones", label: "Clear plan and dates", icon: FaCheckCircle },
+    { value: "GitHub", label: "Code you can read", icon: FaCode },
+    { value: "UTC+6", label: "Overlaps Europe and Asia", icon: FaMobile },
+    { value: "Direct", label: "You work with me", icon: FaUsers }
   ];
 
   const currentStep = processSteps[activeStep];

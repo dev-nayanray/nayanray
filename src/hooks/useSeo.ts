@@ -58,14 +58,14 @@ function upsertJsonLd(id: string, data: object | object[]) {
 /* ------------------------------------------------------------------ */
 
 const HOME = {
-  title: "Nayan Ray — Full Stack Web Developer | React & WordPress Expert",
+  title: "Nayan Ray — Full Stack Engineer: Integrations & AI Workflows",
   description:
-    "Explore the portfolio of Nayan Ray, a Full Stack Web Developer specializing in React, WordPress, Node.js, and modern web technologies. View live projects, plugins, and creative web solutions.",
+    "Full stack engineer in Bangladesh building WooCommerce integrations, payment flows and AI agents with human approval. Open to remote roles.",
   canonical: "https://nayanray.com/",
   ogImage: "https://nayanray.com/og-image.png",
   ogType: "website" as const,
   keywords:
-    "Nayan Ray, Web Developer, React Developer, WordPress Developer, Full Stack Developer, Frontend, Backend, Node.js, PHP, Bangladesh, Portfolio, Freelance Developer",
+    "Nayan Ray, Full Stack Engineer, WooCommerce, React, TypeScript, PHP, AI agents, remote",
 };
 
 const SITE = "https://nayanray.com";
@@ -109,12 +109,12 @@ export function useSeo(meta: SeoMeta) {
       document.title = HOME.title;
       upsertMeta("name", "description", HOME.description);
       upsertLink("canonical", HOME.canonical);
-      upsertMeta("property", "og:title", "Nayan Ray — Full Stack Web Developer");
+      upsertMeta("property", "og:title", HOME.title);
       upsertMeta("property", "og:description", HOME.description);
       upsertMeta("property", "og:url", HOME.canonical);
       upsertMeta("property", "og:type", HOME.ogType);
       upsertMeta("property", "og:image", HOME.ogImage);
-      upsertMeta("name", "twitter:title", "Nayan Ray — Full Stack Web Developer");
+      upsertMeta("name", "twitter:title", HOME.title);
       upsertMeta("name", "twitter:description", HOME.description);
       upsertMeta("name", "twitter:image", HOME.ogImage);
       upsertMeta("name", "keywords", HOME.keywords);

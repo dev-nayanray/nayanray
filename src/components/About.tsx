@@ -1,6 +1,7 @@
-import { motion, useInView } from "framer-motion";
-import { FaMapMarkerAlt, FaEnvelope, FaCalendarAlt, FaDownload, FaCode, FaWordpress, FaDatabase, FaPalette, FaAward, FaLinkedin, FaGithub, FaNodeJs, FaPython, FaAws, FaDocker, FaGitAlt, FaLightbulb, FaClock, FaCheckCircle, FaStar, FaCertificate, FaBriefcase, FaTrophy, FaUsers, FaGem, FaCrown, FaFire } from "react-icons/fa";
-import { useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
+import { FaMapMarkerAlt, FaEnvelope, FaGlobeAsia, FaDownload, FaCode, FaWordpress, FaDatabase, FaLinkedin, FaGithub, FaNodeJs, FaPython, FaPhp, FaLaravel, FaCloudflare, FaDocker, FaGitAlt, FaLightbulb, FaClock, FaCheckCircle, FaStar, FaCertificate, FaBriefcase, FaGem, FaCrown, FaShoppingCart } from "react-icons/fa";
+import { useRef } from "react";
+import { FACTS, PROFILE } from "../data/profile";
 
 
 
@@ -9,43 +10,35 @@ const techStack = [
   { name: "TypeScript", icon: FaCode, color: "text-blue-600", bg: "bg-blue-50" },
   { name: "Node.js", icon: FaNodeJs, color: "text-green-500", bg: "bg-green-50" },
   { name: "Python", icon: FaPython, color: "text-yellow-500", bg: "bg-yellow-50" },
-  { name: "AWS", icon: FaAws, color: "text-orange-500", bg: "bg-orange-50" },
+  { name: "PHP", icon: FaPhp, color: "text-indigo-500", bg: "bg-indigo-50" },
+  { name: "Laravel", icon: FaLaravel, color: "text-red-500", bg: "bg-red-50" },
   { name: "Docker", icon: FaDocker, color: "text-blue-600", bg: "bg-blue-50" },
   { name: "Git", icon: FaGitAlt, color: "text-red-500", bg: "bg-red-50" },
   { name: "WordPress", icon: FaWordpress, color: "text-blue-500", bg: "bg-blue-50" },
-  { name: "MongoDB", icon: FaDatabase, color: "text-green-600", bg: "bg-green-50" },
+  { name: "WooCommerce", icon: FaShoppingCart, color: "text-purple-500", bg: "bg-purple-50" },
   { name: "PostgreSQL", icon: FaDatabase, color: "text-blue-700", bg: "bg-blue-50" },
-  { name: "Figma", icon: FaPalette, color: "text-purple-500", bg: "bg-purple-50" },
-  { name: "Firebase", icon: FaFire, color: "text-orange-500", bg: "bg-orange-50" }
+  { name: "Cloudflare", icon: FaCloudflare, color: "text-orange-500", bg: "bg-orange-50" }
 ];
 
+// Real roles only. Add a start year to "year" when you want it shown.
 const experience = [
   {
-    year: "2021 - Present",
-    title: "Full Stack Developer",
-    company: "Freelance & Various Clients",
-    description: "Developing modern web applications with React, Node.js, and cloud technologies",
-    achievements: ["50+ projects completed", "98% client satisfaction", "Modern tech stack expertise"],
-    icon: FaBriefcase,
+    year: "Present",
+    title: "WordPress Development Lead",
+    company: "Godevs (web development and digital agency)",
+    description: "I run the WordPress development department and take client themes and plugins from the brief to the handover. I lead Cartiva, a free WooCommerce block theme for the WordPress.org directory.",
+    achievements: ["Department lead", "WooCommerce themes and plugins", "WordPress.org themes"],
+    icon: FaWordpress,
     color: "from-blue-500 to-purple-500"
   },
   {
-    year: "2020 - 2021",
-    title: "WordPress Developer",
-    company: "Local Agencies",
-    description: "Specialized in custom WordPress themes and e-commerce solutions",
-    achievements: ["40+ WordPress sites", "E-commerce expertise", "Performance optimization"],
-    icon: FaWordpress,
+    year: "Present",
+    title: "Freelance Full Stack Developer",
+    company: "Fiverr",
+    description: "I deliver WordPress, WooCommerce and custom web projects for clients abroad, working directly with each client from scoping to launch.",
+    achievements: ["Direct client work", "Integrations and payments", "Custom web apps"],
+    icon: FaBriefcase,
     color: "from-blue-600 to-indigo-500"
-  },
-  {
-    year: "2019 - 2020",
-    title: "Frontend Developer",
-    company: "Tech Startup",
-    description: "Built responsive web applications and improved user experiences",
-    achievements: ["Modern UI frameworks", "Mobile-first design", "Performance improvements"],
-    icon: FaCode,
-    color: "from-green-500 to-teal-500"
   }
 ];
 
@@ -70,53 +63,22 @@ const personalInfo = [
     color: "text-blue-400"
   },
   {
-    label: "Experience",
-    value: "6+ Years",
-    icon: FaCalendarAlt,
+    label: "Time zone",
+    value: "UTC+6, open to remote",
+    icon: FaGlobeAsia,
     color: "text-green-400"
   },
 ];
 
-const stats = [
-  { number: 50, label: "Projects Completed", icon: FaAward, suffix: "+" },
-  { number: 40, label: "Happy Clients", icon: FaUsers, suffix: "+" },
-  { number: 98, label: "Client Satisfaction", icon: FaStar, suffix: "%" },
-  { number: 4, label: "Years Experience", icon: FaTrophy, suffix: "+" },
-];
-
+// Things I'm building now. Each one is in my GitHub.
 const currentProjects = [
-  { name: "AI-Powered Analytics Dashboard", tech: "React, Node.js, Python", status: "In Progress" },
-  { name: "E-commerce Platform", tech: "Next.js, Stripe, MongoDB", status: "Review Phase" },
-  { name: "Mobile App Backend", tech: "Node.js, PostgreSQL, AWS", status: "Planning" }
+  { name: "WooCommerce support agent", tech: "AI support chat in English and Bangla; refunds wait for staff approval. TypeScript, Claude API, React", status: "In Progress" },
+  { name: "Cartiva", tech: "Free WooCommerce block theme for the WordPress.org directory", status: "In Progress" },
+  { name: "Davance Resolve", tech: "AI-assisted video production pipeline with owner approval. Python, FastAPI, Next.js", status: "In Progress" }
 ];
 
 const About = () => {
-  const [animatedStats, setAnimatedStats] = useState(stats.map(() => 0));
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, amount: 0.3 });
-
-  // Animated counters
-  useEffect(() => {
-    if (isInView) {
-      const timers = stats.map((stat, index) => {
-        return setTimeout(() => {
-          const increment = stat.number / 50;
-          const timer = setInterval(() => {
-            setAnimatedStats(prev => {
-              const newStats = [...prev];
-              if (newStats[index] < stat.number) {
-                newStats[index] = Math.min(newStats[index] + increment, stat.number);
-                return newStats;
-              }
-              return newStats;
-            });
-          }, 30);
-          return timer;
-        }, index * 200);
-      });
-      return () => timers.forEach(clearTimeout);
-    }
-  }, [isInView]);
 
   return (
     <section
@@ -169,7 +131,7 @@ const About = () => {
             transition={{ delay: 0.5, duration: 0.8 }}
           />
           <p className="text-xl text-surface-900/60 dark:text-white/50 max-w-3xl mx-auto leading-relaxed">
-            Crafting digital excellence through innovative solutions, cutting-edge technology, and a passion for creating exceptional user experiences
+            I turn a business's messy workflow into software its team uses every day
           </p>
         </motion.div>
 
@@ -193,7 +155,7 @@ const About = () => {
                 <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white/80 dark:border-white/10 bg-surface-0 dark:bg-surface-900 transform group-hover:scale-105 transition-all duration-700 backdrop-blur-sm">
                   <img
                     src="/profile.jpg"
-                    alt="Nayan Ray - Professional Full Stack Developer"
+                    alt="Nayan Ray, Full Stack Engineer"
                     className="w-80 h-80 md:w-96 md:h-96 object-cover"
                   />
 
@@ -241,11 +203,11 @@ const About = () => {
                   whileHover={{ scale: 1.1, rotate: 5 }}
                 >
                   <div className="text-center">
-                    <div className="text-3xl font-bold flex items-center gap-2">
-                      <FaCrown className="w-6 h-6" />
-                      4+
+                    <div className="text-2xl font-bold flex items-center gap-2">
+                      <FaCrown className="w-5 h-5" />
+                      Remote
                     </div>
-                    <div className="text-sm font-semibold">Years Experience</div>
+                    <div className="text-sm font-semibold">Ready, UTC+6</div>
                   </div>
                 </motion.div>
 
@@ -363,62 +325,39 @@ const About = () => {
             {/* Professional Introduction */}
             <div className="space-y-6">
               <h3 className="text-3xl md:text-4xl lg:text-5xl font-bold text-surface-900 dark:text-white leading-tight">
-                Transforming Ideas Into{" "}
+                From a Loose Problem to{" "}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-500 to-brand-700">
-                  Digital Reality
+                  Software People Use
                 </span>
               </h3>
               <div className="space-y-4 text-surface-900/80 dark:text-white/70 leading-relaxed">
                 <p className="text-lg">
-                  I'm <span className="font-bold text-surface-900 dark:text-white">Nayan Ray</span>, a passionate{" "}
+                  I'm <span className="font-bold text-surface-900 dark:text-white">Nayan Ray</span>, a{" "}
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-500 to-brand-700 font-bold">
-                    Full-Stack Developer
+                    Full Stack Engineer
                   </span>{" "}
-                  with expertise in modern web technologies. With over 4 years of professional experience, I specialize in creating scalable, high-performance applications that deliver exceptional user experiences.
+                  in Bangladesh. Most of my projects start as a loose business problem and end as software a team uses every day. At Godevs I run the WordPress development department, and on Fiverr I work directly with clients from the first call to launch.
                 </p>
                 <p className="text-lg">
-                  My approach combines technical excellence with strategic thinking, ensuring every project not only meets technical requirements but also drives business growth and user engagement through innovative solutions.
+                  Lately I've been building AI agents that do the routine work, like answering order questions, while anything that moves money waits for a person to approve it. I'm looking for remote full stack, solutions and forward deployed engineering roles.
                 </p>
               </div>
             </div>
 
-            {/* Premium Stats Grid */}
-            <motion.div
-              className="grid grid-cols-2 lg:grid-cols-4 gap-6"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-            >
-              {stats.map((stat, index) => {
-                const IconComponent = stat.icon;
-                return (
-                  <motion.div
-                    key={index}
-                    whileHover={{ scale: 1.05, y: -8 }}
-                    className="text-center p-6 rounded-3xl bg-surface-0/80 dark:bg-surface-900/80 backdrop-blur-md border border-surface-100 dark:border-white/10 shadow-lg hover:shadow-2xl transition-all duration-500 group relative overflow-hidden"
-                  >
-                    <div className="absolute inset-0 bg-gradient-to-br from-brand-50/50 to-brand-100/50 dark:from-brand-500/10 dark:to-brand-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                    <div className="relative z-10">
-                      <motion.div
-                        className="flex justify-center mb-3"
-                        whileHover={{ scale: 1.2, rotate: 5 }}
-                      >
-                        <IconComponent className="w-8 h-8 text-brand-500 group-hover:text-brand-700 dark:group-hover:text-brand-300 transition-colors duration-300" />
-                      </motion.div>
-                      <motion.div
-                        className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-brand-500 to-brand-700 text-transparent bg-clip-text mb-1"
-                        initial={{ scale: 0 }}
-                        whileInView={{ scale: 1 }}
-                        transition={{ delay: index * 0.1 + 0.5, type: "spring" }}
-                      >
-                        {Math.round(animatedStats[index])}{stat.suffix}
-                      </motion.div>
-                      <div className="text-sm text-surface-900/60 dark:text-white/50 font-semibold">{stat.label}</div>
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </motion.div>
+            {/* Facts — only things that are true and easy to check */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+              {FACTS.map((fact) => (
+                <div
+                  key={fact.label}
+                  className="text-center p-6 rounded-3xl bg-surface-0/80 dark:bg-surface-900/80 backdrop-blur-md border border-surface-100 dark:border-white/10 shadow-lg"
+                >
+                  <div className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-brand-500 to-brand-700 text-transparent bg-clip-text mb-1">
+                    {fact.value}
+                  </div>
+                  <div className="text-sm text-surface-900/60 dark:text-white/50 font-semibold">{fact.label}</div>
+                </div>
+              ))}
+            </div>
 
             {/* Currently Working On */}
             <div className="space-y-6">
@@ -511,24 +450,30 @@ const About = () => {
                   </div>
                 </motion.a>
                 <motion.a
-                  href="https://nayanray.com"
+                  href={PROFILE.resumeUrl || `mailto:${PROFILE.email}?subject=Resume%20request`}
                   whileHover={{ scale: 1.05, y: -3 }}
                   whileTap={{ scale: 0.98 }}
                   className="px-8 py-5 bg-surface-0 dark:bg-surface-900 text-surface-900/80 dark:text-white/70 font-bold rounded-3xl border-2 border-surface-100 dark:border-white/10 shadow-xl hover:shadow-2xl hover:border-brand-300 dark:hover:border-brand-500/40 transition-all duration-300 text-center flex items-center justify-center gap-3 group"
                 >
-                  <FaDownload className="w-5 h-5 group-hover:animate-bounce transition-transform" />
-                  Download Resume
+                  {PROFILE.resumeUrl ? (
+                    <FaDownload className="w-5 h-5 group-hover:animate-bounce transition-transform" />
+                  ) : (
+                    <FaEnvelope className="w-5 h-5" />
+                  )}
+                  {PROFILE.resumeUrl ? "Download Resume" : "Email Me for My Resume"}
                 </motion.a>
                 <div className="flex gap-4 justify-center mt-4">
                   <motion.a
-                    href="https://github.com/dev-nayanray"
+                    href="https://www.linkedin.com/in/dev-nayanray"
+                    aria-label="LinkedIn"
                     whileHover={{ scale: 1.2, y: -3, rotate: 5 }}
                     className="p-4 bg-surface-50 dark:bg-white/5 rounded-2xl text-surface-900/60 dark:text-white/50 hover:bg-brand-50 dark:hover:bg-brand-500/10 hover:text-brand-600 dark:hover:text-brand-400 transition-all duration-300 shadow-lg hover:shadow-xl"
                   >
                     <FaLinkedin className="w-6 h-6" />
                   </motion.a>
                   <motion.a
-                    href="https://www.linkedin.com/in/dev-nayanray"
+                    href="https://github.com/dev-nayanray"
+                    aria-label="GitHub"
                     whileHover={{ scale: 1.2, y: -3, rotate: -5 }}
                     className="p-4 bg-surface-50 dark:bg-white/5 rounded-2xl text-surface-900/60 dark:text-white/50 hover:bg-surface-100 dark:hover:bg-white/10 hover:text-surface-900 dark:hover:text-white transition-all duration-300 shadow-lg hover:shadow-xl"
                   >

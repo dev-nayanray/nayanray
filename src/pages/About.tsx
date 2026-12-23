@@ -4,8 +4,8 @@ import { useSeo } from "../hooks/useSeo";
 
 const AboutPage = () => {
   useSeo({
-    title: "About Nayan Ray — Full Stack Developer & WordPress Expert",
-    description: "Full Stack Developer with 6+ years experience in React, WordPress, Node.js, and WooCommerce. Based in Bangladesh, available for freelance and remote projects worldwide.",
+    title: "About Nayan Ray — Full Stack Engineer",
+    description: "Full Stack Engineer in Bangladesh building WooCommerce integrations, payment flows and AI workflows. Open to remote roles and freelance projects.",
     canonical: "/about",
     keywords: ["Nayan Ray", "full stack developer", "WordPress developer", "React developer", "freelance developer Bangladesh"],
   });
