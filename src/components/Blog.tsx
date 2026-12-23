@@ -1,26 +1,12 @@
 import { motion } from "framer-motion";
 import { FaCalendar, FaUser, FaArrowRight, FaClock, FaTags } from "react-icons/fa";
 import { Link } from "react-router-dom";
-import { useApi } from "../hooks/useApi";
+import { usePosts } from "../hooks/useContent";
+import { keyOf } from "../data/content";
 import { SkeletonGrid } from "./ui/SkeletonCard";
 
-interface BlogPost {
-  id: number;
-  title: string;
-  date: string;
-  author: string;
-  excerpt: string;
-  image: string;
-  readTime: string;
-  category: string;
-  tags: string[];
-  createdAt: string;
-  updatedAt: string;
-}
-
 const Blog = () => {
-  // Replaces 12 lines of duplicated fetch boilerplate with one hook call.
-  const { data: blogPosts, loading, error } = useApi<BlogPost[]>("/blog");
+  const { posts: blogPosts, settled } = usePosts();
 
   return (
     <section id="blog" className="relative py-20 bg-gradient-to-br from-surface-50 via-surface-0 to-brand-50/30 dark:from-surface-950 dark:via-surface-900 dark:to-surface-950 overflow-hidden">
@@ -66,17 +52,10 @@ const Blog = () => {
 
         {/* Blog Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {loading && (
-            <SkeletonGrid count={3} />
-          )}
-          {error && (
-            <div className="col-span-full text-center py-12 text-rose-500">
-              Failed to load blog posts: {error}
-            </div>
-          )}
-          {blogPosts && blogPosts.map((post, index) => (
+          {blogPosts.length === 0 && !settled && <SkeletonGrid count={3} />}
+          {blogPosts.map((post, index) => (
             <motion.article
-              key={post.id}
+              key={keyOf(post)}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{
@@ -88,7 +67,7 @@ const Blog = () => {
               className="group relative"
             >
               <Link
-                to={`/blog/${post.id}`}
+                to={`/blog/${keyOf(post)}`}
                 className="block relative h-full bg-surface-0 dark:bg-surface-900/60 rounded-2xl overflow-hidden border border-surface-100 dark:border-white/10 shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-premium)] hover:-translate-y-1 transition-all duration-300"
               >
                 {/* Image — fixed aspect ratio */}

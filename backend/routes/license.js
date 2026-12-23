@@ -38,6 +38,7 @@ import {
   generateLicenseKey,
   generateActivationId,
   getMaxActivations,
+  maskKey,
 } from "../lib/licenseUtils.js";
 
 /* POST /api/license/activate
@@ -113,7 +114,7 @@ router.post("/activate", async (req, res) => {
     await license.update({ activations: newActivations });
 
     console.log(
-      `[license] Activated: key=${license_key} site=${site_url} plan=${license.plan} (${newActivations.length}/${license.maxActivations})`
+      `[license] Activated: key=${maskKey(license_key)} site=${site_url} plan=${license.plan} (${newActivations.length}/${license.maxActivations})`
     );
 
     res.json({
@@ -136,7 +137,9 @@ router.post("/activate", async (req, res) => {
  * Response: { success, message } */
 router.post("/deactivate", async (req, res) => {
   try {
-    const { license_key, activation_id } = req.body;
+    const { error, value } = deactivateSchema.validate(req.body);
+    if (error) return res.status(400).json({ success: false, error: error.details[0].message });
+    const { license_key, activation_id } = value;
 
     if (!license_key || !activation_id) {
       return res.status(400).json({
@@ -168,7 +171,7 @@ router.post("/deactivate", async (req, res) => {
     await license.update({ activations: newActivations });
 
     console.log(
-      `[license] Deactivated: key=${license_key} activation=${activation_id} (${newActivations.length}/${license.maxActivations} remaining)`
+      `[license] Deactivated: key=${maskKey(license_key)} activation=${activation_id} (${newActivations.length}/${license.maxActivations} remaining)`
     );
 
     res.json({
@@ -189,7 +192,7 @@ router.get("/verify", async (req, res) => {
   try {
     const { key } = req.query;
 
-    if (!key) {
+    if (typeof key !== "string" || !key) {
       return res.status(400).json({
         success: false,
         error: "License key is required (use ?key=XXXX)",
@@ -224,7 +227,7 @@ router.get("/verify", async (req, res) => {
     }
 
     console.log(
-      `[license] Verified: key=${key} status=${license.status} (${license.activations.length}/${license.maxActivations} sites)`
+      `[license] Verified: key=${maskKey(key)} status=${license.status} (${license.activations.length}/${license.maxActivations} sites)`
     );
 
     res.json({
@@ -283,7 +286,7 @@ router.post("/create", authenticateToken, requireAdmin, async (req, res) => {
     });
 
     console.log(
-      `[license] Created: key=${licenseKey} email=${email} plan=${plan} cycle=${billingCycle}`
+      `[license] Created: key=${maskKey(licenseKey)} plan=${plan} cycle=${billingCycle}`
     );
 
     res.status(201).json({

@@ -78,9 +78,6 @@ export const RETIRED_SERVICE_TITLES = [
   "E-commerce Solutions",
 ];
 
-// Placeholder projects removed from the site.
-export const RETIRED_PROJECT_TITLES = ["Mobile Fitness App", "SaaS Dashboard"];
-
 const norm = (s: string) => s.trim().toLowerCase();
 
 export function realServices<T extends { title: string }>(rows: T[] | null | undefined): (T | ServiceItem)[] {
@@ -88,10 +85,4 @@ export function realServices<T extends { title: string }>(rows: T[] | null | und
     (r) => !RETIRED_SERVICE_TITLES.some((t) => norm(t) === norm(r.title)),
   );
   return kept.length > 0 ? kept : SERVICES;
-}
-
-export function realProjects<T extends { title: string }>(rows: T[] | null | undefined): T[] {
-  return (rows ?? []).filter(
-    (r) => !RETIRED_PROJECT_TITLES.some((t) => norm(t) === norm(r.title)),
-  );
 }

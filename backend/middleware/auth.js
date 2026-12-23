@@ -26,7 +26,7 @@ export const authenticateToken = async (req, res, next) => {
   }
 
   try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const decoded = jwt.verify(token, process.env.JWT_SECRET, { algorithms: ["HS256"] });
 
     // Fetch the user's current role from the DB on each request.
     // Previously the role was baked into the JWT, which meant a

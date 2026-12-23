@@ -6,6 +6,9 @@
 
 export interface CaseStudy {
   name: string;
+  /** Matches the project in backend/content/projects.json */
+  slug?: string;
+  image?: string;
   problem: string;
   built: string;
   result?: string;
@@ -17,6 +20,8 @@ export interface CaseStudy {
 export const CASE_STUDIES: CaseStudy[] = [
   {
     name: "CODSure",
+    slug: "codsure",
+    image: "/work/codsure-1.webp",
     problem: "Cash-on-delivery orders often fail at the door, and the store pays the courier both ways.",
     built: "A WooCommerce plugin, a hosted service and a dashboard that confirm each order and score its fraud risk before it ships.",
     stack: ["Cloudflare Workers", "Hono", "D1", "React", "PHP"],
@@ -31,6 +36,8 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     name: "Davance Resolve",
+    slug: "davance-resolve",
+    image: "/work/davance-1.webp",
     problem: "Producing a video in DaVinci Resolve takes many manual steps, and one wrong step means redoing work.",
     built: "An AI-assisted pipeline for DaVinci Resolve with a fixed workflow engine and owner approval at every critical step.",
     stack: ["Python", "FastAPI", "SQLAlchemy", "Redis", "Next.js"],
@@ -38,6 +45,8 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     name: "UniSphere",
+    slug: "unisphere",
+    image: "/work/unisphere-1.webp",
     problem: "Students and teachers juggled a university portal and a separate classroom tool.",
     built: "One login for the university portal and a virtual classroom; classroom grades flow straight into official results.",
     stack: ["Laravel 12", "React", "Docker", "GitHub Actions"],

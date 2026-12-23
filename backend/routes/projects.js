@@ -1,5 +1,6 @@
 import express from "express";
 import Project from "../models/Project.js";
+import { byIdOrSlug } from "../lib/lookup.js";
 
 const router = express.Router();
 
@@ -16,10 +17,10 @@ router.get("/", async (req, res) => {
   }
 });
 
-// GET /api/projects/:id - Get single project
+// GET /api/projects/:id - Get single project by numeric id or slug
 router.get("/:id", async (req, res) => {
   try {
-    const project = await Project.findByPk(req.params.id);
+    const project = await Project.findOne({ where: byIdOrSlug(req.params.id) });
     if (!project) {
       return res.status(404).json({ error: "Project not found" });
     }

@@ -5,7 +5,8 @@ import multer from "multer";
 import fs from "fs";
 import path from "path";
 import { authenticateToken, requireAdmin } from "../middleware/auth.js";
-import { upload, UPLOADS_DIR, generateFilename } from "../middleware/upload.js";
+import { upload, UPLOADS_DIR, generateFilename, detectImageType } from "../middleware/upload.js";
+import { sanitizeBlogHtml } from "../lib/sanitize.js";
 import { supabase, SUPABASE_STORAGE_BUCKET, isSupabaseStorageConfigured } from "../lib/supabaseClient.js";
 import Project from "../models/Project.js";
 import BlogPost from "../models/BlogPost.js";
@@ -37,14 +38,20 @@ router.post("/upload", (req, res) => {
       return res.status(400).json({ error: "No image file provided" });
     }
 
-    const filename = generateFilename(req.file.mimetype);
+    // The browser-supplied type can't be trusted; check the file's own bytes.
+    const mimetype = detectImageType(req.file.buffer);
+    if (!mimetype) {
+      return res.status(400).json({ error: "File is not a valid JPEG, PNG, WEBP, or GIF image" });
+    }
+
+    const filename = generateFilename(mimetype);
 
     try {
       if (isSupabaseStorageConfigured()) {
         const { error: uploadError } = await supabase.storage
           .from(SUPABASE_STORAGE_BUCKET)
           .upload(filename, req.file.buffer, {
-            contentType: req.file.mimetype,
+            contentType: mimetype,
             upsert: false,
           });
 
@@ -70,13 +77,18 @@ router.post("/upload", (req, res) => {
   });
 });
 
+// Only web links: plain uri() also accepts javascript: and data: URLs.
+const webUrl = () => Joi.string().uri({ scheme: ["http", "https"] });
+const slug = () => Joi.string().pattern(/^(?!\d+$)[a-z0-9]+(-[a-z0-9]+)*$/, "slug").max(255);
+
 // Project CRUD
 const projectSchema = Joi.object({
   title: Joi.string().min(1).max(255).required(),
+  slug: slug().allow(null, ""),
   description: Joi.string().min(1).required(),
-  images: Joi.array().items(Joi.string().uri()).min(1).max(8).required(),
-  liveLink: Joi.string().uri().allow(null, ""),
-  githubLink: Joi.string().uri().allow(null, ""),
+  images: Joi.array().items(webUrl()).min(1).max(8).required(),
+  liveLink: webUrl().allow(null, ""),
+  githubLink: webUrl().allow(null, ""),
   technologies: Joi.array().items(Joi.string()).required(),
   category: Joi.string().required(),
   icon: Joi.string().required(),
@@ -146,12 +158,12 @@ router.delete("/projects/:id", async (req, res) => {
 // Blog CRUD
 const blogSchema = Joi.object({
   title: Joi.string().min(1).max(255).required(),
-  slug: Joi.string().allow(null, ""),
+  slug: slug().allow(null, ""),
   date: Joi.string().required(),
   author: Joi.string().required(),
   excerpt: Joi.string().required(),
   content: Joi.string().allow(null, ""),
-  image: Joi.string().uri().required(),
+  image: webUrl().required(),
   readTime: Joi.string().required(),
   category: Joi.string().required(),
   tags: Joi.array().items(Joi.string()).required(),
@@ -179,6 +191,7 @@ router.post("/blog", async (req, res) => {
     if (error) {
       return res.status(400).json({ error: error.details[0].message });
     }
+    value.content = sanitizeBlogHtml(value.content);
     const post = await BlogPost.create(value);
     res.status(201).json(post);
   } catch (error) {
@@ -194,6 +207,7 @@ router.put("/blog/:id", async (req, res) => {
     if (error) {
       return res.status(400).json({ error: error.details[0].message });
     }
+    value.content = sanitizeBlogHtml(value.content);
     const [updated] = await BlogPost.update(value, { where: { id: req.params.id } });
     if (!updated) {
       return res.status(404).json({ error: "Blog post not found" });
@@ -368,7 +382,11 @@ router.delete("/proposals/:id", async (req, res) => {
 const userSchema = Joi.object({
   username: Joi.string().min(1).max(255).required(),
   email: Joi.string().email().required(),
-  password: Joi.string().min(6).when('$isUpdate', { is: true, then: Joi.optional(), otherwise: Joi.required() }),
+  // Same policy as /auth/register and the seeder.
+  password: Joi.string().min(12).max(128)
+    .pattern(/[A-Z]/, "uppercase").pattern(/[a-z]/, "lowercase")
+    .pattern(/[0-9]/, "number").pattern(/[^A-Za-z0-9]/, "symbol")
+    .when('$isUpdate', { is: true, then: Joi.optional(), otherwise: Joi.required() }),
   role: Joi.string().valid('admin', 'user').default('user'),
 });
 

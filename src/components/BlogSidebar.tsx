@@ -1,63 +1,26 @@
 import { motion } from "framer-motion";
 import { FaCalendar, FaSearch } from "react-icons/fa";
-import { useState, useEffect } from "react";
-import api from "../services/api";
-
-interface BlogPost {
-  id: number;
-  title: string;
-  date: string;
-  author: string;
-  excerpt: string;
-  image: string;
-  readTime: string;
-  category: string;
-  tags: string[];
-}
+import { Link } from "react-router-dom";
+import { usePosts } from "../hooks/useContent";
+import { keyOf } from "../data/content";
 
 interface BlogSidebarProps {
-  currentPostId?: number;
+  currentPostKey?: string;
 }
 
-const BlogSidebar = ({ currentPostId }: BlogSidebarProps) => {
-  const [recentPosts, setRecentPosts] = useState<BlogPost[]>([]);
-  const [categories, setCategories] = useState<string[]>([]);
-  const [popularTags, setPopularTags] = useState<string[]>([]);
+const BlogSidebar = ({ currentPostKey }: BlogSidebarProps) => {
+  const { posts } = usePosts();
 
-  useEffect(() => {
-    const fetchSidebarData = async () => {
-      try {
-        const response = await api.get("/blog");
-        const posts = response.data;
+  const recentPosts = posts.filter((post) => keyOf(post) !== currentPostKey).slice(0, 5);
+  const categories = [...new Set(posts.map((post) => post.category))];
 
-        // Get recent posts (excluding current if provided)
-        const recent = posts
-          .filter((post: BlogPost) => !currentPostId || post.id !== currentPostId)
-          .slice(0, 5);
-
-        // Get unique categories
-        const cats = [...new Set(posts.map((post: BlogPost) => post.category))] as string[];
-
-        // Get popular tags (flatten and count)
-        const allTags = posts.flatMap((post: BlogPost) => post.tags || []);
-        const tagCount: { [key: string]: number } = {};
-        allTags.forEach((tag: string) => {
-          tagCount[tag] = (tagCount[tag] || 0) + 1;
-        });
-        const popular = Object.keys(tagCount)
-          .sort((a, b) => tagCount[b] - tagCount[a])
-          .slice(0, 10);
-
-        setRecentPosts(recent);
-        setCategories(cats);
-        setPopularTags(popular);
-      } catch (err) {
-        console.error("Failed to fetch sidebar data:", err);
-      }
-    };
-
-    fetchSidebarData();
-  }, [currentPostId]);
+  const tagCount: Record<string, number> = {};
+  posts.flatMap((post) => post.tags || []).forEach((tag) => {
+    tagCount[tag] = (tagCount[tag] || 0) + 1;
+  });
+  const popularTags = Object.keys(tagCount)
+    .sort((a, b) => tagCount[b] - tagCount[a])
+    .slice(0, 10);
 
   return (
     <aside className="space-y-8">
@@ -89,10 +52,10 @@ const BlogSidebar = ({ currentPostId }: BlogSidebarProps) => {
         <h3 className="text-lg font-semibold mb-4 text-surface-900 dark:text-white">Recent Posts</h3>
         <div className="space-y-4">
           {recentPosts.map((post) => (
-            <motion.div
-              key={post.id}
-              whileHover={{ scale: 1.02 }}
-              className="flex gap-3 group cursor-pointer"
+            <Link
+              key={keyOf(post)}
+              to={`/blog/${keyOf(post)}`}
+              className="flex gap-3 group"
             >
               <img
                 src={post.image}
@@ -108,7 +71,7 @@ const BlogSidebar = ({ currentPostId }: BlogSidebarProps) => {
                   {new Date(post.date).toLocaleDateString()}
                 </div>
               </div>
-            </motion.div>
+            </Link>
           ))}
         </div>
       </motion.div>

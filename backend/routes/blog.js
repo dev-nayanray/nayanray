@@ -1,12 +1,17 @@
 import express from "express";
 import BlogPost from "../models/BlogPost.js";
+import { byIdOrSlug } from "../lib/lookup.js";
 
 const router = express.Router();
 
-// GET /api/blog - Get all blog posts
+// Drafts are only visible through /api/admin/blog.
+const PUBLISHED = { status: "published" };
+
+// GET /api/blog - Get all published blog posts
 router.get("/", async (req, res) => {
   try {
     const posts = await BlogPost.findAll({
+      where: PUBLISHED,
       order: [["id", "ASC"]],
     });
     res.json(posts);
@@ -16,10 +21,12 @@ router.get("/", async (req, res) => {
   }
 });
 
-// GET /api/blog/:id - Get single blog post
+// GET /api/blog/:id - Get single published post by numeric id or slug
 router.get("/:id", async (req, res) => {
   try {
-    const post = await BlogPost.findByPk(req.params.id);
+    const post = await BlogPost.findOne({
+      where: { ...PUBLISHED, ...byIdOrSlug(req.params.id) },
+    });
     if (!post) {
       return res.status(404).json({ error: "Blog post not found" });
     }

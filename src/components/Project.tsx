@@ -1,32 +1,16 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { FaExternalLinkAlt, FaGithub, FaCode, FaMobile, FaShoppingCart, FaCube, FaChartLine, FaArrowRight } from "react-icons/fa";
-import { useApi } from "../hooks/useApi";
-import { realProjects } from "../data/services";
-import { SkeletonGrid } from "./ui/SkeletonCard";
+import { useProjects } from "../hooks/useContent";
+import { keyOf } from "../data/content";
 import ProjectGallery from "./ui/ProjectGallery";
 import { CASE_STUDIES } from "../data/caseStudies";
 
-interface Project {
-  id: number;
-  title: string;
-  description: string;
-  images: string[];
-  liveLink: string;
-  githubLink: string;
-  technologies: string[];
-  category: string;
-  icon: string;
-  gradient: string;
-  featured: boolean;
-  createdAt: string;
-  updatedAt: string;
-}
-
 const Project = () => {
-  // Replaces 12 lines of duplicated fetch boilerplate with one hook call.
-  const { data: apiProjects, loading, error } = useApi<Project[]>("/projects");
-  const projects = apiProjects ? realProjects(apiProjects) : apiProjects;
+  const { projects: allProjects } = useProjects();
+  // Projects with a case study above aren't repeated in the grid.
+  const inCaseStudies = new Set(CASE_STUDIES.map((cs) => cs.slug));
+  const projects = allProjects.filter((p) => !p.slug || !inCaseStudies.has(p.slug));
 
   const getIconComponent = (iconName: string) => {
     switch (iconName) {
@@ -90,6 +74,11 @@ const Project = () => {
               key={cs.name}
               className="h-full bg-surface-0 dark:bg-surface-900/60 rounded-2xl border border-surface-100 dark:border-white/10 shadow-[var(--shadow-card)] p-6 flex flex-col"
             >
+              {cs.image && (
+                <Link to={`/projects/${cs.slug}`} className="block -mx-6 -mt-6 mb-6 overflow-hidden rounded-t-2xl border-b border-surface-100 dark:border-white/10">
+                  <img src={cs.image} alt={`${cs.name} screenshot`} width={1440} height={900} loading="lazy" className="w-full aspect-[16/10] object-cover object-top" />
+                </Link>
+              )}
               <h3 className="text-xl font-semibold text-surface-900 dark:text-white mb-4 tracking-tight">{cs.name}</h3>
               <dl className="space-y-3 text-sm leading-relaxed flex-1">
                 <div>
@@ -136,24 +125,11 @@ const Project = () => {
           ))}
         </div>
 
-        {/* More projects from the projects API. If the API is unavailable */}
-        {/* this part stays quiet instead of showing an error to visitors.  */}
-        {!error && (
-          <h3 className="text-2xl font-bold text-surface-900 dark:text-white mb-8 text-center">More projects</h3>
-        )}
+        <h3 className="text-2xl font-bold text-surface-900 dark:text-white mb-8 text-center">More projects</h3>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {loading && (
-            <SkeletonGrid count={3} />
-          )}
-          {error && (
-            <div className="col-span-full text-center py-4 text-surface-900/60 dark:text-white/50">
-              More of my work is on{" "}
-              <a href="https://github.com/dev-nayanray" className="underline" target="_blank" rel="noopener noreferrer">GitHub</a>.
-            </div>
-          )}
-          {projects && projects.map((project, index) => (
+          {projects.map((project, index) => (
             <motion.div
-              key={project.id}
+              key={keyOf(project)}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{
@@ -166,7 +142,7 @@ const Project = () => {
             >
               {/* Premium Card — no gradient halo, clean shadow + lift */}
               <Link
-                to={`/projects/${project.id}`}
+                to={`/projects/${keyOf(project)}`}
                 className="block relative h-full bg-surface-0 dark:bg-surface-900/60 rounded-2xl overflow-hidden border border-surface-100 dark:border-white/10 shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-premium)] hover:-translate-y-1 transition-all duration-300"
               >
                 {/* Image — fixed aspect ratio prevents layout shift */}

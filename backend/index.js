@@ -7,6 +7,7 @@ import dotenv from "dotenv";
 import path from "path";
 import { fileURLToPath } from "url";
 import { sequelize } from "./models/index.js";
+import { ensureSchema } from "./lib/schema.js";
 import projectRoutes from "./routes/projects.js";
 import blogRoutes from "./routes/blog.js";
 import contactRoutes from "./routes/contact.js";
@@ -53,6 +54,15 @@ if (isProd && !process.env.FRONTEND_URL) {
   process.exit(1);
 }
 
+// Render terminates HTTPS in front of the app. Trust that one proxy so
+// req.protocol is "https" (uploaded image URLs were saved as http://).
+app.set("trust proxy", 1);
+app.disable("x-powered-by");
+
+const allowedOrigins = process.env.FRONTEND_URL
+  ? process.env.FRONTEND_URL.split(",").map((url) => url.trim().replace(/\/$/, ""))
+  : ["http://localhost:5173", "http://localhost:5174"];
+
 // Middleware
 app.use(
   helmet({
@@ -66,9 +76,7 @@ app.use(
     // Fail closed: in production, FRONTEND_URL must be set (checked above).
     // In development, fall back to localhost:5173 (Vite dev server) and
     // localhost:5174 (admin Vite dev server). Never reflect arbitrary origins.
-    origin: process.env.FRONTEND_URL
-      ? process.env.FRONTEND_URL.split(",").map((url) => url.trim())
-      : ["http://localhost:5173", "http://localhost:5174"],
+    origin: allowedOrigins,
     // credentials: true is required for the browser to send and accept
     // httpOnly cookies cross-origin (admin frontend on a different port).
     credentials: true,
@@ -81,6 +89,18 @@ app.use(express.json());
 // Parse cookies so req.cookies.adminToken is available in auth middleware
 app.use(cookieParser());
 
+// CSRF: the admin cookie is SameSite=None in production, so browsers attach it
+// to requests from any site. Refuse cookie-authenticated writes from origins
+// that aren't ours. Requests without the cookie are unaffected.
+app.use((req, res, next) => {
+  const isWrite = !["GET", "HEAD", "OPTIONS"].includes(req.method);
+  const origin = req.get("origin");
+  if (isWrite && req.cookies?.adminToken && origin && !allowedOrigins.includes(origin)) {
+    return res.status(403).json({ error: "Origin not allowed" });
+  }
+  next();
+});
+
 // Serve uploaded images
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
@@ -88,22 +108,30 @@ app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 /*  Rate limiting                                                      */
 /*                                                                    */
 /*  Two tiers:                                                        */
-/*  1. Global limiter — 100 req / 15 min per IP (general abuse)      */
+/*  1. Global limiter — 300 req / 15 min per IP (general abuse)      */
 /*  2. Login limiter — 5 attempts / 15 min per IP (brute-force)      */
 /*                                                                    */
 /*  Previously only the global limiter existed, which allowed        */
 /*  9,600 login attempts per day per IP — enough to brute-force     */
 /*  weak passwords (especially given the old admin123 default).     */
 /* ------------------------------------------------------------------ */
+// Behind Render every request arrives from a proxy address, so limiting by
+// socket IP put all visitors in one shared bucket. Render's edge (Cloudflare)
+// sets cf-connecting-ip itself, so clients can't fake it there.
+const clientIp = (req) =>
+  (process.env.RENDER && req.get("cf-connecting-ip")) || req.ip;
+
 const globalLimiter = rateLimit({
+  keyGenerator: clientIp,
   windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 100, // limit each IP to 100 requests per windowMs
+  max: 300, // limit each IP to 300 requests per windowMs
   message: { error: "Too many requests, please try again later." },
 });
 app.use(globalLimiter);
 
 // Stricter limiter for the login endpoint — applied per-route, not globally.
 const loginLimiter = rateLimit({
+  keyGenerator: clientIp,
   windowMs: 15 * 60 * 1000, // 15 minutes
   max: 5, // limit each IP to 5 login attempts per 15 minutes
   message: {
@@ -178,22 +206,9 @@ const startServer = async () => {
     await sequelize.authenticate();
     console.log("Database connected successfully.");
 
-    // sync() creates tables if they don't exist, but does NOT alter
-    // existing tables (no { alter: true }). This means new columns
-    // added to models won't appear in the DB until you run a migration
-    // or drop the table manually.
-    //
-    // For production, use Sequelize migrations (umzug). For now, we
-    // use sync() in dev only, and warn in production.
-    if (isProd) {
-      console.log(
-        "[db] Production mode — skipping sync(). Run migrations manually: " +
-          "npx sequelize-cli db:migrate"
-      );
-    } else {
-      await sequelize.sync();
-      console.log("Database synchronized (dev mode).");
-    }
+    // Adds missing tables/columns only; never drops or alters existing ones.
+    await ensureSchema();
+    console.log("Database schema is up to date.");
 
     // Seed database
     await seedDatabase();

@@ -75,6 +75,6 @@ const sequelize = process.env.DATABASE_URL
 
 export { sequelize };
 
-// Register the License model so sync() creates the table
-import "./License.js";
-
+// Don't import models here. They import `sequelize` from this file, so the
+// circular import crashed the server at startup ("Cannot access 'sequelize'
+// before initialization"). Each model registers itself when a route imports it.
