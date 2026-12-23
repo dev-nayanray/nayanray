@@ -47,7 +47,7 @@ const TRUST_ITEMS = [
   {
     icon: FaHeadset,
     title: "Real Support",
-    description: "Direct support from the developer — response < 24h.",
+    description: "Direct support from the developer, with no ticket queue in between.",
     color: "from-amber-500 to-orange-600",
   },
   {
@@ -152,8 +152,8 @@ export default function Products() {
             transition={{ delay: 0.2 }}
             className="mt-5 text-lg text-white/50 max-w-2xl mx-auto leading-relaxed"
           >
-            Every product below is built and battle-tested on real client projects.
-            One license, instant delivery, and support straight from the developer.
+            Plugins, scripts and tools I built, several of them first made for client projects.
+            Support comes straight from me, the developer.
           </motion.p>
 
           {/* Stats strip */}

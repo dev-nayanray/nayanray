@@ -1,24 +1,27 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { FaCode, FaWordpress, FaMobileAlt, FaPaintBrush, FaRocket, FaShieldAlt, FaChartLine, FaArrowRight, FaPlug, FaShoppingCart, FaSpider, FaCreditCard, FaTelegram } from "react-icons/fa";
+import { FaCode, FaWordpress, FaMobileAlt, FaPaintBrush, FaRocket, FaShieldAlt, FaChartLine, FaArrowRight, FaPlug, FaShoppingCart, FaSpider, FaCreditCard, FaTelegram, FaRobot } from "react-icons/fa";
 import { useApi } from "../hooks/useApi";
 import { SkeletonGrid } from "./ui/SkeletonCard";
+import { realServices } from "../data/services";
 
 interface Service {
-  id: number;
+  id: number | string;
   title: string;
   description: string;
   icon: string;
   features: string[];
-  createdAt: string;
-  updatedAt: string;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 const Service = () => {
   // Replaces 12 lines of useEffect + useState + try/catch boilerplate
   // with a single hook call. Loading and error states are handled
   // automatically — no more silent failures.
-  const { data: services, loading, error } = useApi<Service[]>("/services");
+  const { data: apiServices, loading } = useApi<Service[]>("/services");
+  // Old placeholder rows are dropped; the real list is the fallback.
+  const services = loading ? null : realServices(apiServices);
 
   const getIconComponent = (iconName: string) => {
     switch (iconName) {
@@ -34,6 +37,7 @@ const Service = () => {
       case 'FaSpider': return <FaSpider className="w-8 h-8" />;
       case 'FaCreditCard': return <FaCreditCard className="w-8 h-8" />;
       case 'FaTelegram': return <FaTelegram className="w-8 h-8" />;
+      case 'FaRobot': return <FaRobot className="w-8 h-8" />;
       default: return <FaCode className="w-8 h-8" />;
     }
   };
@@ -78,8 +82,8 @@ const Service = () => {
           <div className="w-24 h-1 bg-gradient-to-r from-brand-500 to-brand-700 mx-auto rounded-full mb-8"></div>
 
           <p className="text-xl text-surface-900/60 dark:text-white/50 max-w-3xl mx-auto leading-relaxed">
-            Comprehensive web solutions tailored to your business needs.
-            From concept to deployment, I deliver high-quality, scalable, and maintainable digital products.
+            WordPress and WooCommerce work, web apps, and the integrations that connect
+            a store or app to the tools it depends on.
           </p>
         </motion.div>
 
@@ -87,11 +91,6 @@ const Service = () => {
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {loading && (
             <SkeletonGrid count={3} />
-          )}
-          {error && (
-            <div className="col-span-full text-center py-12 text-rose-500">
-              Failed to load services: {error}
-            </div>
           )}
           {services && services.length === 0 && !loading && (
             <div className="col-span-full text-center py-12 text-surface-900/40 dark:text-white/40">

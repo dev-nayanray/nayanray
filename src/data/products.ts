@@ -127,9 +127,8 @@ export const PRODUCTS: Product[] = [
     stats: [
       { label: "Commands", value: "116+" },
       { label: "Languages", value: "10" },
-      { label: "Rating", value: "5.0" },
     ],
-    badge: "Most Popular",
+    badge: "Featured",
     featured: true,
   },
   {
@@ -239,7 +238,7 @@ export const PRODUCTS: Product[] = [
       "Cron scheduling dashboard",
       "Deduplication & logging",
     ],
-    badge: "Battle-tested",
+    badge: "Client-built",
   },
   {
     id: "wp-scraping-toolkit",
@@ -304,9 +303,11 @@ export const PRODUCTS: Product[] = [
   },
 ];
 
+// Only facts that can be checked from the list above: no install counts or
+// ratings until there is a public source for them.
 export const PRODUCT_STATS = [
-  { label: "Products Shipped", value: "10+" },
-  { label: "Active Installs", value: "1.2k+" },
-  { label: "Avg. Rating", value: "5.0" },
-  { label: "Support Response", value: "< 24h" },
+  { label: "Products", value: String(PRODUCTS.length) },
+  { label: "Live now", value: String(PRODUCTS.filter((p) => p.status === "live").length) },
+  { label: "Free plugins", value: String(PRODUCTS.filter((p) => p.price === "Free").length) },
+  { label: "Support", value: "Direct" },
 ];

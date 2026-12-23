@@ -3041,12 +3041,6 @@ export default function MarkhubsPlugin() {
         price: "0",
         priceCurrency: "USD",
       },
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: "5",
-        ratingCount: "12",
-        reviewCount: "12",
-      },
       author: {
         "@type": "Organization",
         name: "Markhubs",

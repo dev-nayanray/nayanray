@@ -61,11 +61,11 @@ const Workingp = () => {
     },
     {
       id: 3,
-      title: "UI/UX Design",
-      description: "Creating intuitive user interfaces with modern design principles, focusing on usability and aesthetic appeal.",
+      title: "Interface & Data Design",
+      description: "Wireframes for the screens that matter, plus the data model and API shape, agreed before the build starts.",
       icon: FaPalette,
       color: "from-amber-500 to-orange-500",
-      tasks: ["Wireframing", "Prototyping", "Visual Design", "User Testing"],
+      tasks: ["Wireframes", "Data Model", "API Contracts", "Sign-off"],
       duration: "3-7 days"
     },
     {

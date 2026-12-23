@@ -6,6 +6,7 @@ import api from "../services/api";
 import { useSeo } from "../hooks/useSeo";
 import Premium from "../components/Premium";
 import ProjectGallery from "../components/ui/ProjectGallery";
+import { RETIRED_PROJECT_TITLES } from "../data/services";
 
 interface Project {
   id: number;
@@ -59,7 +60,11 @@ const SingleProject = () => {
       try {
         setLoading(true);
         const response = await api.get(`/projects/${id}`);
-        setProject(response.data);
+        if (RETIRED_PROJECT_TITLES.includes(String(response.data?.title ?? "").trim())) {
+          setError("Project not found");
+        } else {
+          setProject(response.data);
+        }
       } catch (err) {
         console.error("Failed to fetch project:", err);
         setError("Project not found");

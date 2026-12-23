@@ -31,21 +31,20 @@ const Learningp = () => {
   const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0, 1, 1, 0]);
   const y = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [100, 0, 0, -100]);
 
-  // Skill categories with progression data
+  // Skill areas. No percentages or month counts: nothing to back them up.
   const skillCategories = [
     {
       id: 1,
       title: "Frontend Development",
       icon: FaReact,
       color: "from-cyan-500 to-blue-500",
-      level: 95,
-      description: "Modern React ecosystems, state management, and performance optimization",
+      description: "React and TypeScript front ends: dashboards, storefronts and this site",
       skills: [
-        { name: "React.js", level: 98, months: 36 },
-        { name: "TypeScript", level: 92, months: 24 },
-        { name: "Next.js", level: 90, months: 18 },
-        { name: "Tailwind CSS", level: 95, months: 24 },
-        { name: "Framer Motion", level: 88, months: 12 }
+        { name: "React" },
+        { name: "TypeScript" },
+        { name: "Tailwind CSS" },
+        { name: "Vite" },
+        { name: "Framer Motion" }
       ]
     },
     {
@@ -53,14 +52,13 @@ const Learningp = () => {
       title: "WordPress Development",
       icon: FaWordpress,
       color: "from-blue-500 to-purple-500",
-      level: 90,
-      description: "Custom theme development, plugin creation, and enterprise solutions",
+      description: "Themes, plugins and WooCommerce stores, which I lead at Godevs",
       skills: [
-        { name: "Custom Themes", level: 95, months: 48 },
-        { name: "Plugin Development", level: 85, months: 36 },
-        { name: "WooCommerce", level: 88, months: 30 },
-        { name: "REST API", level: 82, months: 24 },
-        { name: "Performance", level: 90, months: 36 }
+        { name: "Custom Themes" },
+        { name: "Plugin Development" },
+        { name: "WooCommerce" },
+        { name: "REST API" },
+        { name: "Performance" }
       ]
     },
     {
@@ -68,14 +66,13 @@ const Learningp = () => {
       title: "Backend & DevOps",
       icon: FaNodeJs,
       color: "from-green-500 to-emerald-500",
-      level: 80,
-      description: "Server-side development, APIs, and deployment pipelines",
+      description: "APIs, databases and deployment for web apps and integrations",
       skills: [
-        { name: "Node.js", level: 85, months: 24 },
-        { name: "Express.js", level: 80, months: 18 },
-        { name: "MongoDB", level: 75, months: 12 },
-        { name: "PostgreSQL", level: 78, months: 15 },
-        { name: "Docker", level: 70, months: 8 }
+        { name: "Node.js" },
+        { name: "Laravel" },
+        { name: "MySQL & PostgreSQL" },
+        { name: "Cloudflare Workers" },
+        { name: "Docker" }
       ]
     },
     {
@@ -83,14 +80,13 @@ const Learningp = () => {
       title: "Tools & Technologies",
       icon: FaCode,
       color: "from-amber-500 to-orange-500",
-      level: 85,
       description: "Development tools, version control, and modern workflows",
       skills: [
-        { name: "Git & GitHub", level: 90, months: 42 },
-        { name: "VS Code", level: 95, months: 48 },
-        { name: "Figma", level: 75, months: 18 },
-        { name: "Webpack", level: 80, months: 24 },
-        { name: "Jest/Testing", level: 78, months: 20 }
+        { name: "Git & GitHub" },
+        { name: "VS Code" },
+        { name: "Python" },
+        { name: "Vitest" },
+        { name: "Claude API" }
       ]
     }
   ];
@@ -98,65 +94,55 @@ const Learningp = () => {
   // Learning timeline
   const learningTimeline = [
     {
-      year: "2019-2020",
-      title: "Foundation Building",
-      description: "Started with web fundamentals - HTML, CSS, JavaScript. Built first WordPress themes and learned responsive design principles.",
-      technologies: ["HTML5", "CSS3", "JavaScript", "WordPress", "PHP"],
+      year: "Start",
+      title: "Web Foundations",
+      description: "Diploma in Computer Engineering. HTML, CSS, JavaScript and PHP, then first WordPress themes and responsive layouts.",
+      technologies: ["HTML5", "CSS3", "JavaScript", "PHP", "WordPress"],
       icon: FaSeedling,
-      color: "from-green-400 to-emerald-500",
-      projects: 12
+      color: "from-green-400 to-emerald-500"
     },
     {
-      year: "2021",
-      title: "React Ecosystem",
-      description: "Dived deep into React, modern frontend tooling, and state management. Started working with APIs and component architecture.",
-      technologies: ["React", "Redux", "Webpack", "REST APIs", "SASS"],
+      year: "Freelance",
+      title: "Client Work on Fiverr",
+      description: "WordPress and WooCommerce builds for clients: custom themes, plugins, payment gateways and speed fixes.",
+      technologies: ["WooCommerce", "Custom Plugins", "bKash / Nagad", "REST API"],
       icon: FaTree,
-      color: "from-blue-400 to-cyan-500",
-      projects: 24
+      color: "from-blue-400 to-cyan-500"
     },
     {
-      year: "2022",
-      title: "Full-Stack Expansion",
-      description: "Expanded into backend development with Node.js, databases, and server management. Learned deployment and DevOps basics.",
-      technologies: ["Node.js", "Express", "MongoDB", "Docker", "AWS"],
+      year: "Godevs",
+      title: "WordPress Development Lead",
+      description: "Running the WordPress department at Godevs, plus React and Node.js apps and integrations for stores.",
+      technologies: ["React", "TypeScript", "Node.js", "MySQL", "Tailwind CSS"],
       icon: FaMountain,
-      color: "from-purple-400 to-pink-500",
-      projects: 18
+      color: "from-purple-400 to-pink-500"
     },
     {
-      year: "2023-Present",
-      title: "Advanced Specialization",
-      description: "Focusing on performance optimization, TypeScript, advanced animations, and enterprise-level architecture patterns.",
-      technologies: ["TypeScript", "Next.js", "GraphQL", "Framer Motion", "Microservices"],
+      year: "Now",
+      title: "Integrations & AI Workflows",
+      description: "Edge APIs, courier and payment integrations, and LLM tools with human approval, while finishing a BSc in CSE.",
+      technologies: ["Cloudflare Workers", "Laravel", "Claude API", "Docker"],
       icon: FaRocket,
-      color: "from-orange-400 to-red-500",
-      projects: 32
+      color: "from-orange-400 to-red-500"
     }
   ];
 
-  // Current learning goals
+  // What I'm learning now, by building real projects (no made-up progress numbers)
   const currentGoals = [
     {
-      title: "Advanced TypeScript",
-      progress: 65,
-      deadline: "Q1 2024",
-      resources: ["TypeScript Handbook", "Advanced Patterns Course", "Open Source Contributions"],
-      icon: FaBook
+      title: "AI agents with the Claude API",
+      note: "Tool use, evals and human approval, in a WooCommerce support agent",
+      icon: FaChartLine
     },
     {
-      title: "Cloud Architecture",
-      progress: 45,
-      deadline: "Q2 2024",
-      resources: ["AWS Certification", "Serverless Patterns", "Microservices"],
+      title: "Cloudflare Workers and D1",
+      note: "Edge APIs for CODSure and the support agent",
       icon: FaCloud
     },
     {
-      title: "AI Integration",
-      progress: 30,
-      deadline: "Q3 2024",
-      resources: ["ML Basics", "OpenAI API", "AI-powered UX"],
-      icon: FaChartLine
+      title: "Laravel 12 and Docker",
+      note: "UniSphere, a university portal and virtual classroom",
+      icon: FaBook
     }
   ];
 
@@ -205,8 +191,8 @@ const Learningp = () => {
             </span>
           </h2>
           <p className="text-lg text-surface-900/60 dark:text-white/50 max-w-3xl mx-auto leading-relaxed">
-            Technology evolves rapidly, and so do I. Here's my journey of continuous learning,
-            skill development, and adaptation to new technologies in the web development landscape.
+            How I got from first WordPress themes to integrations and AI workflows,
+            and what I'm learning now by building real projects.
           </p>
         </motion.div>
 
@@ -261,18 +247,8 @@ const Learningp = () => {
                         }`}>
                           {category.title}
                         </h3>
-                        <div className="flex items-center gap-2 mt-1">
-                          <div className="flex-1 bg-surface-100 dark:bg-surface-100 dark:bg-white/10 rounded-full h-2">
-                            <motion.div
-                              className={`h-2 rounded-full bg-gradient-to-r ${category.color}`}
-                              initial={{ width: 0 }}
-                              animate={{ width: `${category.level}%` }}
-                              transition={{ duration: 1, delay: index * 0.1 }}
-                            />
-                          </div>
-                          <span className="text-sm font-medium text-brand-500 dark:text-brand-300">
-                            {category.level}%
-                          </span>
+                        <div className="text-sm text-surface-900/50 dark:text-white/40 mt-1">
+                          {category.skills.map((sk) => sk.name).slice(0, 3).join(" · ")}
                         </div>
                       </div>
                     </div>
@@ -318,61 +294,20 @@ const Learningp = () => {
                 </div>
               </div>
 
-              {/* Skills Progress */}
-              <div className="space-y-6">
+              {/* Skills */}
+              <div className="flex flex-wrap gap-2">
                 {currentCategory.skills.map((skill, index) => (
-                  <motion.div
+                  <motion.span
                     key={skill.name}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.1 }}
-                    className="space-y-2"
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: index * 0.05 }}
+                    className="px-3 py-1.5 rounded-lg bg-surface-0 dark:bg-white/10 border border-surface-100 dark:border-white/10 text-sm font-medium text-surface-900/80 dark:text-white/80"
                   >
-                    <div className="flex justify-between items-center">
-                      <span className="text-gray-300 font-medium">
-                        {skill.name}
-                      </span>
-                      <div className="flex items-center gap-3">
-                        <span className="text-brand-500 dark:text-brand-300 text-sm font-medium">
-                          {skill.level}%
-                        </span>
-                        <span className="text-gray-500 text-xs">
-                          {skill.months}mo
-                        </span>
-                      </div>
-                    </div>
-                    <div className="w-full bg-surface-100 dark:bg-surface-100 dark:bg-white/10 rounded-full h-3">
-                      <motion.div
-                        className={`h-3 rounded-full bg-gradient-to-r ${currentCategory.color} shadow-lg shadow-cyan-500/25`}
-                        initial={{ width: 0 }}
-                        animate={{ width: `${skill.level}%` }}
-                        transition={{ duration: 1, delay: index * 0.2 }}
-                      />
-                    </div>
-                  </motion.div>
+                    {skill.name}
+                  </motion.span>
                 ))}
               </div>
-
-              {/* Learning Stats */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.8 }}
-                className="grid grid-cols-3 gap-4 mt-8 pt-6 border-t border-surface-100 dark:border-white/10"
-              >
-                <div className="text-center">
-                  <div className="text-2xl font-bold text-brand-500 dark:text-brand-300">86+</div>
-                  <div className="text-gray-400 text-sm">Projects</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-2xl font-bold text-brand-600 dark:text-brand-400">48</div>
-                  <div className="text-gray-400 text-sm">Months</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-2xl font-bold text-emerald-500 dark:text-emerald-400">25+</div>
-                  <div className="text-gray-400 text-sm">Technologies</div>
-                </div>
-              </motion.div>
             </motion.div>
 
             {/* Current Learning Goals */}
@@ -384,7 +319,7 @@ const Learningp = () => {
             >
               <h3 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
                 <FaRocket className="text-amber-500 dark:text-amber-400" />
-                Current Learning Goals
+                Learning by Building Now
               </h3>
               <div className="space-y-4">
                 {currentGoals.map((goal, index) => {
@@ -397,25 +332,11 @@ const Learningp = () => {
                       transition={{ delay: 0.6 + index * 0.1 }}
                       className="bg-surface-50 dark:bg-white/5 rounded-2xl p-4 border border-surface-100 dark:border-white/10"
                     >
-                      <div className="flex items-center justify-between mb-3">
-                        <div className="flex items-center gap-3">
-                          <GoalIcon className="w-5 h-5 text-amber-500 dark:text-amber-400" />
-                          <span className="text-white font-medium">{goal.title}</span>
-                        </div>
-                        <span className="text-brand-500 dark:text-brand-300 text-sm">{goal.deadline}</span>
+                      <div className="flex items-center gap-3 mb-1">
+                        <GoalIcon className="w-5 h-5 text-amber-500 dark:text-amber-400" />
+                        <span className="text-surface-900 dark:text-white font-medium">{goal.title}</span>
                       </div>
-                      <div className="w-full bg-surface-100 dark:bg-surface-100 dark:bg-white/10 rounded-full h-2 mb-2">
-                        <motion.div
-                          className="h-2 rounded-full bg-gradient-to-r from-amber-400 to-orange-500"
-                          initial={{ width: 0 }}
-                          animate={{ width: `${goal.progress}%` }}
-                          transition={{ duration: 1, delay: 0.8 + index * 0.1 }}
-                        />
-                      </div>
-                      <div className="flex justify-between text-xs text-surface-900/60 dark:text-white/50">
-                        <span>Progress: {goal.progress}%</span>
-                        <span>{goal.resources.length} resources</span>
-                      </div>
+                      <p className="text-sm text-surface-900/60 dark:text-white/50 pl-8">{goal.note}</p>
                     </motion.div>
                   );
                 })}
@@ -474,9 +395,6 @@ const Learningp = () => {
                         <div className="flex items-center gap-2 mb-2">
                           <span className="text-brand-500 dark:text-brand-300 text-sm font-medium">
                             {period.year}
-                          </span>
-                          <span className="text-gray-500 text-xs">
-                            {period.projects} projects
                           </span>
                         </div>
                         <h4 className="text-white font-semibold mb-2">
