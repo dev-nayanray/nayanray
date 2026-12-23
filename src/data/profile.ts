@@ -9,31 +9,32 @@
 
 export const PROFILE = {
   name: "Nayan Ray",
-  role: "Full Stack Web Developer",
+  role: "Full Stack Engineer",
   email: "wpnayanray@gmail.com",
   phone: "+8801981308611",
-  location: "Khulna, Bangladesh",
+  location: "Jashore, Bangladesh",
   whatsapp: "https://wa.me/8801981308611",
   telegram: "https://t.me/nayanray",
   github: "https://github.com/dev-nayanray",
   linkedin: "https://www.linkedin.com/in/dev-nayanray",
   website: "https://nayanray.com",
+  timezone: "UTC+6",
+  // Put your resume at public/resume.pdf and set this to "/resume.pdf"
+  // to show the Download resume buttons. Empty hides them.
+  resumeUrl: "",
 } as const;
 
 /* ------------------------------------------------------------------ */
-/*  Stats — previously these were inconsistent across components:     */
-/*  "50+ Projects" appeared in Hero, Brand, Testmonial, About, but   */
-/*  "Years Experience" was 3 in one place, 4 in another, "48        */
-/*  months" in a third. Now all components import from here so the    */
-/*  numbers always match.                                             */
+/*  Facts shown in the stat rows. Only things that are true and easy  */
+/*  to check. Add a number here only if you can prove it (for        */
+/*  example from your Fiverr profile).                                */
 /* ------------------------------------------------------------------ */
-export const STATS = {
-  projects: "50+",
-  yearsExperience: "6+",
-  technologies: "25+",
-  satisfaction: "100%",
-  communication: "100%",
-} as const;
+export const FACTS = [
+  { value: "UTC+6", label: "Time zone (Bangladesh)" },
+  { value: "EN · বাংলা", label: "Languages" },
+  { value: "Remote", label: "Full time or contract" },
+  { value: "Direct", label: "You work with me, not a team" },
+] as const;
 
 /* ------------------------------------------------------------------ */
 /*  Contact info array — used by the Contact component.               */
@@ -57,7 +58,7 @@ export const CONTACT_INFO = [
   {
     label: "Location",
     value: PROFILE.location,
-    link: "https://maps.google.com/?q=Khulna,Bangladesh",
+    link: "https://maps.google.com/?q=Jashore,Bangladesh",
     color: "from-purple-500 to-pink-500",
     iconKey: "location" as const,
   },

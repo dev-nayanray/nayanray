@@ -4,6 +4,7 @@ import { FaExternalLinkAlt, FaGithub, FaCode, FaMobile, FaShoppingCart, FaCube, 
 import { useApi } from "../hooks/useApi";
 import { SkeletonGrid } from "./ui/SkeletonCard";
 import ProjectGallery from "./ui/ProjectGallery";
+import { CASE_STUDIES } from "../data/caseStudies";
 
 interface Project {
   id: number;
@@ -76,19 +77,76 @@ const Project = () => {
           <div className="w-24 h-1 bg-gradient-to-r from-brand-500 to-brand-700 mx-auto rounded-full mb-8"></div>
 
           <p className="text-xl text-surface-900/60 dark:text-white/50 max-w-3xl mx-auto leading-relaxed">
-            A collection of projects that showcase my expertise in web development,
-            from responsive designs to complex web applications and interactive experiences.
+            Each one started as a real business problem. Here's the problem, what I built, and the code.
           </p>
         </motion.div>
 
-        {/* Projects Grid */}
+        {/* Case studies — written into the code, so they never depend on the API */}
+        <div className="grid md:grid-cols-2 gap-6 mb-20">
+          {CASE_STUDIES.map((cs) => (
+            <article
+              key={cs.name}
+              className="h-full bg-surface-0 dark:bg-surface-900/60 rounded-2xl border border-surface-100 dark:border-white/10 shadow-[var(--shadow-card)] p-6 flex flex-col"
+            >
+              <h3 className="text-xl font-semibold text-surface-900 dark:text-white mb-4 tracking-tight">{cs.name}</h3>
+              <dl className="space-y-3 text-sm leading-relaxed flex-1">
+                <div>
+                  <dt className="font-semibold text-surface-900 dark:text-white">Problem</dt>
+                  <dd className="text-surface-900/70 dark:text-white/60">{cs.problem}</dd>
+                </div>
+                <div>
+                  <dt className="font-semibold text-surface-900 dark:text-white">What I built</dt>
+                  <dd className="text-surface-900/70 dark:text-white/60">{cs.built}</dd>
+                </div>
+                {cs.result && (
+                  <div>
+                    <dt className="font-semibold text-surface-900 dark:text-white">Result</dt>
+                    <dd className="text-surface-900/70 dark:text-white/60">{cs.result}</dd>
+                  </div>
+                )}
+              </dl>
+              <div className="flex flex-wrap gap-1.5 mt-5 mb-4">
+                {cs.stack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-2 py-0.5 bg-surface-50 dark:bg-white/5 text-surface-900/60 dark:text-white/50 text-xs rounded-md border border-surface-100 dark:border-white/10"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+              <div className="pt-3 border-t border-surface-100 dark:border-white/5 text-sm">
+                {cs.github ? (
+                  <a
+                    href={cs.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 font-medium text-brand-600 dark:text-brand-300 hover:gap-3 transition-all"
+                  >
+                    <FaGithub className="w-4 h-4" aria-hidden />
+                    View the code
+                  </a>
+                ) : (
+                  <span className="text-surface-900/50 dark:text-white/40">{cs.note}</span>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {/* More projects from the projects API. If the API is unavailable */}
+        {/* this part stays quiet instead of showing an error to visitors.  */}
+        {!error && (
+          <h3 className="text-2xl font-bold text-surface-900 dark:text-white mb-8 text-center">More projects</h3>
+        )}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {loading && (
             <SkeletonGrid count={3} />
           )}
           {error && (
-            <div className="col-span-full text-center py-12 text-rose-500">
-              Failed to load projects: {error}
+            <div className="col-span-full text-center py-4 text-surface-900/60 dark:text-white/50">
+              More of my work is on{" "}
+              <a href="https://github.com/dev-nayanray" className="underline" target="_blank" rel="noopener noreferrer">GitHub</a>.
             </div>
           )}
           {projects && projects.map((project, index) => (

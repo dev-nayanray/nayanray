@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import { FaStar, FaAward, FaCode, FaRocket, FaHandshake } from "react-icons/fa";
+import { FaAward, FaCode, FaRocket, FaHandshake } from "react-icons/fa";
+import { FACTS } from "../data/profile";
 
 /* ------------------------------------------------------------------ */
 /*  Client value props — replaces fabricated testimonials.            */
@@ -42,7 +43,7 @@ const clientValues = [
     id: 4,
     icon: FaAward,
     title: "Real Expertise",
-    summary: "6+ years building for WordPress & React",
+    summary: "WordPress, WooCommerce, React and APIs",
     feedback: "From custom WooCommerce integrations to React dashboards, the work in my portfolio is the work I actually did — not a team's, not an agency's. You work directly with me from start to finish.",
     rating: 5,
     color: "from-violet-500 to-purple-600",
@@ -124,13 +125,6 @@ const Testimonial = () => {
                     <Icon className="w-6 h-6 text-white" />
                   </div>
 
-                  {/* Rating Stars */}
-                  <div className="flex gap-1 mb-3">
-                    {Array.from({ length: value.rating }, (_, i) => (
-                      <FaStar key={i} className="w-3 h-3 text-amber-400 fill-current" />
-                    ))}
-                  </div>
-
                   {/* Title */}
                   <h4 className="font-bold text-surface-900 dark:text-white mb-1">
                     {value.title}
@@ -156,12 +150,7 @@ const Testimonial = () => {
           transition={{ duration: 0.8, delay: 0.6 }}
           className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6"
         >
-          {[
-            { number: "50+", label: "Projects Completed" },
-            { number: "6+", label: "Years Experience" },
-            { number: "25+", label: "Technologies" },
-            { number: "100%", label: "Client Communication" }
-          ].map((stat, index) => (
+          {FACTS.map((fact) => ({ number: fact.value, label: fact.label })).map((stat, index) => (
             <motion.div
               key={index}
               whileHover={{ scale: 1.05 }}

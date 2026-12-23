@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useSpring, useInView } from "framer-motion";
-import { FaDownload, FaEnvelope, FaStar, FaCode, FaWordpress, FaBolt, FaUniversalAccess, FaMobileAlt, FaRocket, FaPaintBrush } from "react-icons/fa";
+import { FaBriefcase, FaArrowRight, FaCode, FaWordpress, FaPlug, FaRobot, FaCloud, FaGlobeAsia } from "react-icons/fa";
+import { FACTS } from "../data/profile";
 
 // Roles — previously fetched from i18n translation files, but i18n
 // was only wired to the Hero component (the LanguageToggle in the
@@ -8,10 +9,10 @@ import { FaDownload, FaEnvelope, FaStar, FaCode, FaWordpress, FaBolt, FaUniversa
 // hardcoded as English strings — re-add i18n when the full site is
 // translated, not before.
 const roles = [
-  { text: "React Architect", icon: FaCode, color: "from-cyan-500 to-blue-500" },
-  { text: "WordPress Engineer", icon: FaWordpress, color: "from-blue-500 to-indigo-500" },
-  { text: "UI Artisan", icon: FaPaintBrush, color: "from-purple-500 to-pink-500" },
-  { text: "Performance Expert", icon: FaRocket, color: "from-amber-500 to-orange-500" }
+  { text: "Full Stack Engineer", icon: FaCode, color: "from-cyan-500 to-blue-500" },
+  { text: "Integration Engineer", icon: FaPlug, color: "from-blue-500 to-indigo-500" },
+  { text: "AI Workflow Builder", icon: FaRobot, color: "from-purple-500 to-pink-500" },
+  { text: "WooCommerce Specialist", icon: FaWordpress, color: "from-amber-500 to-orange-500" }
 ];
 
 export default function Hero() {
@@ -70,10 +71,10 @@ export default function Hero() {
   // Previously used `border-gradient-to-r` which is NOT a real Tailwind
   // class — it silently rendered nothing. Now using a single brand accent.
   const bentoItems = [
-    { title: "Pixel-Perfect UI", description: "Impeccable attention to detail in every component", icon: FaPaintBrush, color: "from-violet-500/15 to-purple-500/15", delay: 0.1 },
-    { title: "Lightning Fast", description: "Optimized for maximum performance scores", icon: FaBolt, color: "from-amber-500/15 to-orange-500/15", delay: 0.2 },
-    { title: "Fully Responsive", description: "Flawless experience on all devices", icon: FaMobileAlt, color: "from-blue-500/15 to-cyan-500/15", delay: 0.3 },
-    { title: "Accessibility First", description: "Inclusive design for all users", icon: FaUniversalAccess, color: "from-emerald-500/15 to-green-500/15", delay: 0.4 },
+    { title: "Integrations", description: "WooCommerce, bKash and SSLCommerz payments, Telegram bots, REST APIs and webhooks", icon: FaPlug, color: "from-violet-500/15 to-purple-500/15", delay: 0.1 },
+    { title: "AI workflows", description: "LLM agents that do the routine work, with a person approving anything that moves money", icon: FaRobot, color: "from-amber-500/15 to-orange-500/15", delay: 0.2 },
+    { title: "Full stack", description: "TypeScript, React, Next.js, PHP, Laravel and Python", icon: FaCode, color: "from-blue-500/15 to-cyan-500/15", delay: 0.3 },
+    { title: "Edge and cloud", description: "Cloudflare Workers and D1, Supabase, Docker, Vercel", icon: FaCloud, color: "from-emerald-500/15 to-green-500/15", delay: 0.4 },
   ];
 
   return (
@@ -180,12 +181,11 @@ export default function Hero() {
               transition={{ delay: 0.3, duration: 0.5 }}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-0/60 dark:bg-surface-900/50 backdrop-blur-xl border border-surface-100/40 dark:border-white/10 shadow-lg shadow-brand-500/10"
             >
-              <div className="flex">
-                {[...Array(5)].map((_, i) => (
-                  <FaStar key={i} className="w-3 h-3 text-amber-400 fill-current" />
-                ))}
-              </div>
-              <span className="text-sm font-medium text-surface-900/70 dark:text-white/60">Top Rated • 4.9/5</span>
+              <span className="relative flex w-2.5 h-2.5" aria-hidden>
+                <span className="absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75 animate-ping" />
+                <span className="relative inline-flex rounded-full w-2.5 h-2.5 bg-green-500" />
+              </span>
+              <span className="text-sm font-medium text-surface-900/70 dark:text-white/60">Open to remote roles • UTC+6</span>
             </motion.div>
 
             {/* Main heading */}
@@ -234,7 +234,7 @@ export default function Hero() {
               animate={isInView ? { opacity: 1 } : { opacity: 0 }}
               transition={{ delay: 0.6 }}
             >
-              {"I craft premium, high-performance web experiences with modern front-end tooling, robust WordPress architecture and pixel-perfect UI. Focused on performance, accessibility and delightful micro-interactions."}
+              {"I build the software that connects a business's tools, and stay until its team uses it every day. I lead WordPress development at Godevs and build integrations and AI workflows for stores and teams."}
             </motion.p>
 
             {/* CTA buttons */}
@@ -250,18 +250,18 @@ export default function Hero() {
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.98 }}
               >
-                <FaDownload />
-                <span>{"View My Work"}</span>
+                <FaArrowRight />
+                <span>{"See My Work"}</span>
               </motion.a>
 
               <motion.a
-                href="#contact"
+                href="#hiring"
                 className="inline-flex items-center gap-3 px-8 py-4 bg-surface-0/60 dark:bg-surface-900/50 backdrop-blur-xl border border-surface-100/40 dark:border-white/10 text-surface-900 dark:text-white font-bold rounded-2xl hover:bg-surface-0/80 dark:hover:bg-surface-900/80 transform hover:scale-[1.03] transition-all duration-300 shadow-lg shadow-brand-500/10 hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-brand-300/30"
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.98 }}
               >
-                <FaEnvelope />
-                <span>{"Contact Me"}</span>
+                <FaBriefcase />
+                <span>{"Hiring? Let's Talk"}</span>
               </motion.a>
             </motion.div>
           </motion.div>
@@ -307,18 +307,12 @@ export default function Hero() {
               className="mt-4 bg-surface-0/60 dark:bg-surface-900/50 backdrop-blur-xl border border-surface-100/40 dark:border-white/10 rounded-2xl p-5 shadow-lg shadow-brand-500/10"
             >
               <div className="grid grid-cols-3 gap-4 text-center">
-                <div>
-                  <div className="text-2xl font-bold text-surface-900 dark:text-white">50+</div>
-                  <div className="text-xs text-surface-900/40 dark:text-white/40 mt-1">Projects</div>
-                </div>
-                <div>
-                  <div className="text-2xl font-bold text-surface-900 dark:text-white">98%</div>
-                  <div className="text-xs text-surface-900/40 dark:text-white/40 mt-1">Satisfaction</div>
-                </div>
-                <div>
-                  <div className="text-2xl font-bold text-surface-900 dark:text-white">A+</div>
-                  <div className="text-xs text-surface-900/40 dark:text-white/40 mt-1">Accessibility</div>
-                </div>
+                {FACTS.slice(0, 3).map((fact) => (
+                  <div key={fact.label}>
+                    <div className="text-xl font-bold text-surface-900 dark:text-white">{fact.value}</div>
+                    <div className="text-xs text-surface-900/40 dark:text-white/40 mt-1">{fact.label}</div>
+                  </div>
+                ))}
               </div>
             </motion.div>
           </motion.div>
@@ -332,7 +326,8 @@ export default function Hero() {
           transition={{ delay: 1.2 }}
         >
           <p className="text-surface-900/60 dark:text-white/50 text-lg">
-            Available for <span className="text-surface-900 dark:text-white font-semibold">freelance</span> & <span className="text-surface-900 dark:text-white font-semibold">remote roles</span> • Based in Bangladesh
+            <FaGlobeAsia className="inline w-4 h-4 mr-2 align-[-2px]" aria-hidden />
+            Open to <span className="text-surface-900 dark:text-white font-semibold">remote full stack and forward deployed roles</span> and freelance projects • Based in Bangladesh (UTC+6)
           </p>
         </motion.div>
       </div>

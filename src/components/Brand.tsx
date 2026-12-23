@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { FACTS } from "../data/profile";
 import {
   FaWordpress, FaReact, FaNodeJs, FaPhp, FaJs, FaHtml5, FaCss3Alt,
   FaGitAlt, FaDocker, FaAws, FaFigma,
@@ -40,12 +41,13 @@ const technologies = [
   { name: "Figma", icon: FaFigma, color: "#f24e1e", category: "Design" },
 ];
 
-const stats = [
-  { number: "6+", label: "Years Building for WordPress", color: "from-blue-500 to-cyan-500" },
-  { number: "25+", label: "Technologies Mastered", color: "from-violet-500 to-purple-600" },
-  { number: "50+", label: "Projects Shipped", color: "from-amber-500 to-orange-600" },
-  { number: "100%", label: "Direct Developer Communication", color: "from-emerald-500 to-teal-600" },
+const STAT_COLORS = [
+  "from-blue-500 to-cyan-500",
+  "from-violet-500 to-purple-600",
+  "from-amber-500 to-orange-600",
+  "from-emerald-500 to-teal-600",
 ];
+const stats = FACTS.map((fact, i) => ({ number: fact.value, label: fact.label, color: STAT_COLORS[i % STAT_COLORS.length] }));
 
 const Brand = () => {
   return (
