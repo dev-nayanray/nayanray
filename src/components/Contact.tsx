@@ -77,8 +77,8 @@ const Contact = () => {
     {
       icon: <FaMapMarkerAlt className="w-6 h-6" />,
       label: "Location",
-      value: "Khulna, Bangladesh",
-      link: "https://maps.google.com/?q=Khulna,Bangladesh",
+      value: "Jashore, Bangladesh",
+      link: "https://maps.google.com/?q=Jashore,Bangladesh",
       color: "from-purple-500 to-pink-500"
     },
     {

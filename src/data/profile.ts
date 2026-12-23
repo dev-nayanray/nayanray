@@ -12,7 +12,7 @@ export const PROFILE = {
   role: "Full Stack Engineer",
   email: "wpnayanray@gmail.com",
   phone: "+8801981308611",
-  location: "Khulna, Bangladesh",
+  location: "Jashore, Bangladesh",
   whatsapp: "https://wa.me/8801981308611",
   telegram: "https://t.me/nayanray",
   github: "https://github.com/dev-nayanray",
@@ -58,7 +58,7 @@ export const CONTACT_INFO = [
   {
     label: "Location",
     value: PROFILE.location,
-    link: "https://maps.google.com/?q=Khulna,Bangladesh",
+    link: "https://maps.google.com/?q=Jashore,Bangladesh",
     color: "from-purple-500 to-pink-500",
     iconKey: "location" as const,
   },

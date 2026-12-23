@@ -244,7 +244,7 @@ const Footer = () => {
                 <div className="p-2 rounded-lg bg-brand-500/10 text-brand-400 group-hover:bg-brand-500/20 transition-colors duration-300">
                   <FaMapMarkerAlt className="w-3 h-3" />
                 </div>
-                <span>Khulna, Bangladesh</span>
+                <span>Jashore, Bangladesh</span>
               </motion.div>
             </div>
 

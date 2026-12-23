@@ -51,7 +51,7 @@ const personalInfo = [
   },
   {
     label: "Location",
-    value: "Khulna, Bangladesh",
+    value: "Jashore, Bangladesh",
     icon: FaMapMarkerAlt,
     color: "text-red-400"
   },
