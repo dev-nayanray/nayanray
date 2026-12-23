@@ -205,11 +205,6 @@ export default function PremiumPricing() {
           price: billingCycle === "yearly" ? t.priceYearly : t.priceMonthly,
           priceCurrency: "USD",
         })),
-        aggregateRating: {
-          "@type": "AggregateRating",
-          ratingValue: "5",
-          ratingCount: "48",
-        },
       },
       {
         "@context": "https://schema.org",

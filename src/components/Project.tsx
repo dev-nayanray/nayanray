@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { FaExternalLinkAlt, FaGithub, FaCode, FaMobile, FaShoppingCart, FaCube, FaChartLine, FaArrowRight } from "react-icons/fa";
 import { useApi } from "../hooks/useApi";
+import { realProjects } from "../data/services";
 import { SkeletonGrid } from "./ui/SkeletonCard";
 import ProjectGallery from "./ui/ProjectGallery";
 import { CASE_STUDIES } from "../data/caseStudies";
@@ -24,7 +25,8 @@ interface Project {
 
 const Project = () => {
   // Replaces 12 lines of duplicated fetch boilerplate with one hook call.
-  const { data: projects, loading, error } = useApi<Project[]>("/projects");
+  const { data: apiProjects, loading, error } = useApi<Project[]>("/projects");
+  const projects = apiProjects ? realProjects(apiProjects) : apiProjects;
 
   const getIconComponent = (iconName: string) => {
     switch (iconName) {

@@ -126,34 +126,6 @@ const seedDatabase = async () => {
         category: "3D Web",
         icon: "FaCube",
         gradient: "from-amber-500 to-orange-500"
-      },
-      {
-        title: "Mobile Fitness App",
-        description: "Cross-platform mobile application for fitness tracking with real-time analytics and social features.",
-        images: [
-          "https://images.unsplash.com/photo-1522204501860-5b2cb5300d40?auto=format&fit=crop&w=1200&q=60",
-          "https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=1200&q=60"
-        ],
-        liveLink: "#",
-        githubLink: "#",
-        technologies: ["React Native", "Firebase", "Redux", "Node.js"],
-        category: "Mobile App",
-        icon: "FaMobile",
-        gradient: "from-red-500 to-rose-500"
-      },
-      {
-        title: "SaaS Dashboard",
-        description: "Enterprise SaaS dashboard with real-time analytics, user management, and reporting features.",
-        images: [
-          "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=60",
-          "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1200&q=60"
-        ],
-        liveLink: "#",
-        githubLink: "#",
-        technologies: ["Next.js", "TypeScript", "Prisma", "PostgreSQL"],
-        category: "Web Application",
-        icon: "FaChartLine",
-        gradient: "from-indigo-500 to-blue-500"
       }
     ];
 
@@ -163,6 +135,12 @@ const seedDatabase = async () => {
     } else {
       console.log("Projects already exist, skipping seed");
     }
+
+    // Placeholder projects that never were real work. Remove them from
+    // databases seeded by an older version of this file.
+    const retiredProjectTitles = ["Mobile Fitness App", "SaaS Dashboard"];
+    const retired = await Project.destroy({ where: { title: retiredProjectTitles } });
+    if (retired > 0) console.log(`Removed ${retired} placeholder project(s)`);
 
     // Seed Blog Posts
     const blogPosts = [

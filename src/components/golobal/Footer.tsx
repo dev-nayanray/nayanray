@@ -46,10 +46,10 @@ const Footer = () => {
 
   // Trust badges for credibility :cite[7]
   const trustBadges = [
-    { icon: FaAward, text: "Premium Quality", color: "from-amber-500 to-orange-500" },
-    { icon: FaShieldAlt, text: "Secure Code", color: "from-green-500 to-emerald-500" },
-    { icon: FaRocket, text: "Fast Delivery", color: "from-purple-500 to-pink-500" },
-    { icon: FaUsers, text: "Client Focused", color: "from-blue-500 to-cyan-500" }
+    { icon: FaUsers, text: "Direct with me", color: "from-blue-500 to-cyan-500" },
+    { icon: FaShieldAlt, text: "Open-source plugins", color: "from-green-500 to-emerald-500" },
+    { icon: FaRocket, text: "Remote, UTC+6", color: "from-purple-500 to-pink-500" },
+    { icon: FaAward, text: "English · বাংলা", color: "from-amber-500 to-orange-500" }
   ];
 
   return (
@@ -106,8 +106,8 @@ const Footer = () => {
                 Nayan <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-brand-600">Ray</span>
               </h3>
               <p className="text-white/60 leading-relaxed text-sm">
-                Full-Stack Developer & WordPress Specialist. Building performant,
-                accessible web experiences that drive business growth.
+                Full Stack Engineer. WordPress and WooCommerce lead at Godevs,
+                building integrations and AI workflows for stores and web apps.
               </p>
             </div>
 
@@ -172,8 +172,8 @@ const Footer = () => {
             <h4 className="text-sm font-semibold text-white uppercase tracking-wider">Expertise</h4>
             <div className="grid grid-cols-2 gap-3">
               {[
-                "React Development", "WordPress", "UI/UX Design", "Performance",
-                "E-Commerce", "API Integration", "Responsive", "Animation"
+                "WordPress", "WooCommerce", "React", "TypeScript",
+                "Laravel", "Node.js", "API Integration", "AI Workflows"
               ].map((service, index) => (
                 <motion.div
                   key={index}

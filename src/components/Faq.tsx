@@ -6,7 +6,7 @@ const faqs = [
   {
     id: 1,
     question: "What services do you offer?",
-    answer: "I offer comprehensive web development services including custom website development, WordPress theme and plugin development, responsive web design, UI/UX design, performance optimization, and ongoing maintenance. I specialize in creating modern, scalable solutions using React, TypeScript, and modern web technologies.",
+    answer: "WordPress plugin and theme development, WooCommerce stores, React and TypeScript web apps, API and AI integrations (couriers, payments, LLM-powered support), speed and SEO fixes, and ongoing maintenance.",
     category: "services",
     icon: <FaCode className="w-5 h-5" />
   },

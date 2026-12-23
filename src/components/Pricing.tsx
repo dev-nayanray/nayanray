@@ -80,8 +80,8 @@ const Pricing = () => {
   const services = [
     {
       icon: <FaPalette className="w-6 h-6" />,
-      name: "UI/UX Design",
-      description: "Custom design that matches your brand identity"
+      name: "Integrations",
+      description: "Payments, couriers, webhooks and AI support tools"
     },
     {
       icon: <FaMobile className="w-6 h-6" />,

@@ -2,14 +2,15 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { FaPaperPlane, FaCheckCircle } from "react-icons/fa";
 import api, { submitProposal, BUDGET_RANGES, TIMELINES } from "../services/api";
+import { realServices, SERVICES } from "../data/services";
 
 interface Service {
-  id: number;
+  id: number | string;
   title: string;
 }
 
 interface ProposalFormProps {
-  defaultServiceId?: number;
+  defaultServiceId?: number | string;
   defaultServiceName?: string;
   onSuccess?: () => void;
 }
@@ -40,9 +41,10 @@ const ProposalForm = ({ defaultServiceId, defaultServiceName, onSuccess }: Propo
     const fetchServices = async () => {
       try {
         const response = await api.get("/services");
-        setServices(response.data);
+        setServices(realServices(response.data as Service[]));
       } catch (err) {
         console.error("Failed to fetch services:", err);
+        setServices(SERVICES);
       }
     };
     fetchServices();
@@ -67,7 +69,7 @@ const ProposalForm = ({ defaultServiceId, defaultServiceName, onSuccess }: Propo
         email: formData.email,
         phone: formData.phone || undefined,
         company: formData.company || undefined,
-        serviceId: formData.serviceId ? Number(formData.serviceId) : undefined,
+        serviceId: /^\d+$/.test(formData.serviceId) ? Number(formData.serviceId) : undefined,
         serviceName: selectedService?.title || defaultServiceName || undefined,
         projectType: formData.projectType || undefined,
         budgetRange: formData.budgetRange,

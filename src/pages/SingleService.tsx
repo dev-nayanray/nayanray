@@ -4,13 +4,15 @@ import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 import {
   FaCode, FaWordpress, FaMobileAlt, FaPaintBrush, FaRocket, FaShieldAlt, FaChartLine,
-  FaArrowLeft, FaCheckCircle, FaExternalLinkAlt,
+  FaArrowLeft, FaCheckCircle, FaExternalLinkAlt, FaPlug, FaShoppingCart, FaSpider,
+  FaTelegram, FaRobot, FaCreditCard,
 } from "react-icons/fa";
 import api from "../services/api";
+import { realServices, realProjects, SERVICES } from "../data/services";
 import ProposalForm from "../components/ProposalForm";
 
 interface Service {
-  id: number;
+  id: number | string;
   title: string;
   description: string;
   icon: string;
@@ -34,6 +36,12 @@ const getIconComponent = (iconName: string) => {
     case 'FaRocket': return <FaRocket className="w-9 h-9" />;
     case 'FaShieldAlt': return <FaShieldAlt className="w-9 h-9" />;
     case 'FaChartLine': return <FaChartLine className="w-9 h-9" />;
+    case 'FaPlug': return <FaPlug className="w-9 h-9" />;
+    case 'FaShoppingCart': return <FaShoppingCart className="w-9 h-9" />;
+    case 'FaSpider': return <FaSpider className="w-9 h-9" />;
+    case 'FaTelegram': return <FaTelegram className="w-9 h-9" />;
+    case 'FaRobot': return <FaRobot className="w-9 h-9" />;
+    case 'FaCreditCard': return <FaCreditCard className="w-9 h-9" />;
     default: return <FaCode className="w-9 h-9" />;
   }
 };
@@ -48,7 +56,7 @@ const PROCESS_STEPS = [
 const SingleService = () => {
   useSeo({
     title: "Web Development Services | Nayan Ray",
-    description: "Professional web development services: React, WordPress, WooCommerce, UI/UX design. Custom solutions for your business.",
+    description: "Web development services: WordPress plugins, WooCommerce, React web apps and API integrations. Custom solutions for your business.",
     canonical: "/services",
     keywords: ["web development services", "React development", "WordPress services"],
   });
@@ -64,8 +72,15 @@ const SingleService = () => {
       if (!id) return;
       try {
         setLoading(true);
-        const response = await api.get("/services");
-        const found = (response.data as Service[]).find((s) => String(s.id) === id);
+        let rows: Service[] = [];
+        try {
+          const response = await api.get("/services");
+          rows = response.data as Service[];
+        } catch {
+          rows = [];
+        }
+        const all = [...realServices(rows), ...SERVICES] as Service[];
+        const found = all.find((s) => String(s.id) === id);
         if (!found) {
           setError("Service not found");
         } else {
@@ -85,7 +100,7 @@ const SingleService = () => {
     const fetchRelatedProjects = async () => {
       try {
         const response = await api.get("/projects");
-        setRelatedProjects((response.data as RelatedProject[]).filter((p) => p.images?.length).slice(0, 3));
+        setRelatedProjects(realProjects(response.data as RelatedProject[]).filter((p) => p.images?.length).slice(0, 3));
       } catch (err) {
         console.error("Failed to fetch related projects:", err);
       }

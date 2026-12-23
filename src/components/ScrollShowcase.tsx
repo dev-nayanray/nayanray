@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { FaExternalLinkAlt, FaGithub, FaArrowDown } from "react-icons/fa";
 import api from "../services/api";
+import { realProjects } from "../data/services";
 
 interface ShowcaseProject {
   id: number;
@@ -133,7 +134,7 @@ const ScrollShowcase = () => {
     const fetchProjects = async () => {
       try {
         const response = await api.get("/projects");
-        const withImages = (response.data as ShowcaseProject[]).filter((p) => p.images?.length > 0);
+        const withImages = realProjects(response.data as ShowcaseProject[]).filter((p) => p.images?.length > 0);
         setProjects(withImages.slice(0, 6));
       } catch (error) {
         console.error("Failed to fetch showcase projects:", error);
