@@ -8,6 +8,7 @@ import {
   FaFileInvoice,
   FaUsers,
   FaKey,
+  FaCog,
   FaChevronLeft,
   FaTimes,
 } from 'react-icons/fa';
@@ -32,6 +33,7 @@ const menuItems = [
   { key: 'contacts', icon: FaEnvelope, label: 'Messages' },
   { key: 'licenses', icon: FaKey, label: 'Licenses' },
   { key: 'users', icon: FaUsers, label: 'Users' },
+  { key: 'settings', icon: FaCog, label: 'Site settings' },
 ];
 
 const Sidebar: React.FC<SidebarProps> = ({

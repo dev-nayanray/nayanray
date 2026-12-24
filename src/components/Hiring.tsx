@@ -1,9 +1,10 @@
 import { FaBriefcase, FaDownload, FaEnvelope, FaGithub, FaLinkedin } from "react-icons/fa";
-import { PROFILE } from "../data/profile";
+import { useSiteSettings } from "../contexts/SiteSettingsContext";
 
 /* "Hiring for a remote role?" — the path for employers, shown above  */
 /* the freelance packages so it isn't missed.                         */
 export default function Hiring() {
+  const { profile: PROFILE } = useSiteSettings();
   const links = [
     PROFILE.resumeUrl
       ? { href: PROFILE.resumeUrl, label: "Download resume", icon: FaDownload, primary: true }

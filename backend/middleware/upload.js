@@ -19,6 +19,7 @@ const ALLOWED_MIME_TYPES = new Set([
 ]);
 
 const EXT_BY_MIME = {
+  "application/pdf": ".pdf",
   "image/jpeg": ".jpg",
   "image/png": ".png",
   "image/webp": ".webp",
@@ -59,5 +60,22 @@ export const upload = multer({
   fileFilter,
   limits: {
     fileSize: 5 * 1024 * 1024, // 5MB
+  },
+});
+
+// PDFs start with "%PDF-" in their first bytes.
+export const isPdf = (buf) => buf.length > 5 && buf.toString("latin1", 0, 5) === "%PDF-";
+
+export const uploadPdf = multer({
+  storage: multer.memoryStorage(),
+  fileFilter: (req, file, cb) => {
+    if (file.mimetype !== "application/pdf") {
+      cb(new Error("Only PDF files are allowed"));
+      return;
+    }
+    cb(null, true);
+  },
+  limits: {
+    fileSize: 10 * 1024 * 1024, // 10MB
   },
 });

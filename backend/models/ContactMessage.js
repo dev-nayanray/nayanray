@@ -28,6 +28,12 @@ const ContactMessage = sequelize.define(
       type: DataTypes.TEXT,
       allowNull: false,
     },
+    // Set when the owner opens the message in the admin panel.
+    isRead: {
+      type: DataTypes.BOOLEAN,
+      allowNull: false,
+      defaultValue: false,
+    },
   },
   {
     // Indexes — admin sorts by createdAt DESC on every visit.

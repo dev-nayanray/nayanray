@@ -12,6 +12,7 @@ import ContactsManagement from './components/ContactsManagement';
 import ProposalsManagement from './components/ProposalsManagement';
 import UsersManagement from './components/UsersManagement';
 import LicensesManagement from './components/LicensesManagement';
+import SiteSettings from './components/SiteSettings';
 
 const TAB_LABELS: Record<string, string> = {
   dashboard: 'Dashboard',
@@ -22,6 +23,7 @@ const TAB_LABELS: Record<string, string> = {
   proposals: 'Proposals',
   licenses: 'Licenses',
   users: 'Users',
+  settings: 'Site settings',
 };
 
 /* Idle timeout — auto-logout after 15 minutes of inactivity.
@@ -228,7 +230,11 @@ function App() {
     if (type === 'project') setEditingProject(item);
     if (type === 'blog') setEditingBlogPost(item);
     if (type === 'service') setEditingService(item);
-    if (type === 'contact') setViewingContact(item);
+    if (type === 'contact') {
+      setViewingContact(item);
+      // Opening a message counts as reading it.
+      if (item && !item.isRead) handleSetContactRead(item, true);
+    }
     if (type === 'proposal') setViewingProposal(item);
     if (type === 'user') setEditingUser(item);
     setIsModalOpen(true);
@@ -356,6 +362,56 @@ function App() {
     }
   };
 
+  const handleTogglePublished = async (project: Project) => {
+    setError('');
+    const published = project.published === false;
+    try {
+      const updated = await projectsAPI.setPublished(project.id!, published);
+      setProjects((list) => list.map((p) => (p.id === updated.id ? updated : p)));
+    } catch (err: unknown) {
+      setError(getErrorMessage(err, 'Failed to update the project'));
+    }
+  };
+
+  // Swaps a project with its neighbour and saves the whole order, so the
+  // site shows projects exactly as listed here.
+  const handleMoveProject = async (id: number, direction: -1 | 1) => {
+    const index = projects.findIndex((p) => p.id === id);
+    const target = index + direction;
+    if (index < 0 || target < 0 || target >= projects.length) return;
+    const next = [...projects];
+    [next[index], next[target]] = [next[target], next[index]];
+    const previous = projects;
+    setProjects(next);
+    setError('');
+    try {
+      setProjects(await projectsAPI.reorder(next.map((p) => p.id!)));
+    } catch (err: unknown) {
+      setProjects(previous);
+      setError(getErrorMessage(err, 'Failed to save the project order'));
+    }
+  };
+
+  const handleSetContactRead = async (contact: ContactMessage, isRead: boolean) => {
+    setContacts((list) => list.map((c) => (c.id === contact.id ? { ...c, isRead } : c)));
+    try {
+      await contactsAPI.setRead(contact.id!, isRead);
+    } catch (err: unknown) {
+      setContacts((list) => list.map((c) => (c.id === contact.id ? { ...c, isRead: contact.isRead } : c)));
+      setError(getErrorMessage(err, 'Failed to update the message'));
+    }
+  };
+
+  const handleMarkAllRead = async () => {
+    setError('');
+    try {
+      await contactsAPI.markAllRead();
+      setContacts((list) => list.map((c) => ({ ...c, isRead: true })));
+    } catch (err: unknown) {
+      setError(getErrorMessage(err, 'Failed to mark messages read'));
+    }
+  };
+
   const handleDeleteContact = async (id: number) => {
     if (!window.confirm('Are you sure you want to delete this contact message?')) return;
     setLoading(true);
@@ -453,7 +509,7 @@ function App() {
           onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
           mobileOpen={mobileSidebarOpen}
           onCloseMobile={() => setMobileSidebarOpen(false)}
-          contactsCount={contacts.length}
+          contactsCount={contacts.filter((c) => !c.isRead).length}
           proposalsCount={proposals.filter((p) => p.status === 'new').length}
         />
         <div className="flex min-h-screen min-w-0 flex-1 flex-col">
@@ -462,7 +518,7 @@ function App() {
             onLogout={() => handleLogout('manual')}
             onOpenMobileSidebar={() => setMobileSidebarOpen(true)}
             activeLabel={TAB_LABELS[activeTab] || 'Dashboard'}
-            notifications={contacts.length}
+            notifications={contacts.filter((c) => !c.isRead).length}
           />
           <main className="flex-1 p-4 sm:p-6 lg:p-8">
             <div className="mx-auto max-w-7xl">
@@ -479,6 +535,7 @@ function App() {
                 contacts={contacts}
                 proposals={proposals}
                 users={users}
+                onNavigate={setActiveTab}
               />
             )}
             {activeTab === 'projects' && (
@@ -495,6 +552,8 @@ function App() {
                 closeModal={closeModal}
                 editingProject={editingProject}
                 handleSaveProject={handleSaveProject}
+                handleTogglePublished={handleTogglePublished}
+                handleMoveProject={handleMoveProject}
               />
             )}
             {activeTab === 'blog' && (
@@ -541,6 +600,8 @@ function App() {
                 isModalOpen={isModalOpen}
                 closeModal={closeModal}
                 viewingContact={viewingContact}
+                handleSetRead={handleSetContactRead}
+                handleMarkAllRead={handleMarkAllRead}
               />
             )}
             {activeTab === 'proposals' && (
@@ -577,6 +638,7 @@ function App() {
             {activeTab === 'licenses' && (
               <LicensesManagement />
             )}
+            {activeTab === 'settings' && <SiteSettings />}
             </div>
           </main>
         </div>

@@ -1,3 +1,4 @@
+import { useSiteSettings, telHref } from "../../contexts/SiteSettingsContext";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
@@ -7,6 +8,7 @@ import {
 } from "react-icons/fa";
 
 const Footer = () => {
+  const { profile, availability } = useSiteSettings();
   const [showButton, setShowButton] = useState(false);
   const currentYear = new Date().getFullYear();
 
@@ -27,19 +29,19 @@ const Footer = () => {
     {
       icon: <FaGithub className="w-4 h-4" />,
       name: "GitHub",
-      url: "https://github.com/dev-nayanray",
+      url: profile.github,
       color: "hover:bg-gray-800 border-gray-600"
     },
     {
       icon: <FaLinkedin className="w-4 h-4" />,
       name: "LinkedIn",
-      url: "https://www.linkedin.com/in/dev-nayanray",
+      url: profile.linkedin,
       color: "hover:bg-blue-600 border-blue-600"
     },
     {
       icon: <FaEnvelope className="w-4 h-4" />,
       name: "Email",
-      url: "mailto:wpnayanray@gmail.com",
+      url: `mailto:${profile.email}`,
       color: "hover:bg-red-500 border-red-500"
     }
   ];
@@ -48,7 +50,7 @@ const Footer = () => {
   const trustBadges = [
     { icon: FaUsers, text: "Direct with me", color: "from-blue-500 to-cyan-500" },
     { icon: FaShieldAlt, text: "Open-source plugins", color: "from-green-500 to-emerald-500" },
-    { icon: FaRocket, text: "Remote, UTC+6", color: "from-purple-500 to-pink-500" },
+    { icon: FaRocket, text: `Remote, ${profile.timezone}`, color: "from-purple-500 to-pink-500" },
     { icon: FaAward, text: "English · বাংলা", color: "from-amber-500 to-orange-500" }
   ];
 
@@ -216,25 +218,25 @@ const Footer = () => {
             <h4 className="text-sm font-semibold text-white uppercase tracking-wider">Get In Touch</h4>
             <div className="space-y-3">
               <motion.a
-                href="mailto:wpnayanray@gmail.com"
+                href={`mailto:${profile.email}`}
                 whileHover={{ x: 4, color: "#ffffff" }}
                 className="flex items-center gap-3 text-white/60 hover:text-white transition-colors duration-300 group text-sm"
               >
                 <div className="p-2 rounded-lg bg-brand-500/10 text-brand-400 group-hover:bg-brand-500/20 transition-colors duration-300">
                   <FaEnvelope className="w-3 h-3" />
                 </div>
-                <span>wpnayanray@gmail.com</span>
+                <span>{profile.email}</span>
               </motion.a>
 
               <motion.a
-                href="tel:+8801981308611"
+                href={telHref(profile.phone)}
                 whileHover={{ x: 4, color: "#ffffff" }}
                 className="flex items-center gap-3 text-white/60 hover:text-white transition-colors duration-300 group text-sm"
               >
                 <div className="p-2 rounded-lg bg-green-500/10 text-green-400 group-hover:bg-green-500/20 transition-colors duration-300">
                   <FaPhone className="w-3 h-3" />
                 </div>
-                <span>+8801981308611</span>
+                <span>{profile.phone}</span>
               </motion.a>
 
               <motion.div
@@ -244,7 +246,7 @@ const Footer = () => {
                 <div className="p-2 rounded-lg bg-brand-500/10 text-brand-400 group-hover:bg-brand-500/20 transition-colors duration-300">
                   <FaMapMarkerAlt className="w-3 h-3" />
                 </div>
-                <span>Jashore, Bangladesh</span>
+                <span>{profile.location}</span>
               </motion.div>
             </div>
 
@@ -313,8 +315,8 @@ const Footer = () => {
               transition={{ duration: 0.6, delay: 0.4 }}
               className="flex items-center gap-6 text-xs text-white/30"
             >
-              <span>Open to remote roles</span>
-              <span>UTC+6</span>
+              {availability.open && <span>{availability.text}</span>}
+              <span>{profile.timezone}</span>
               <span>Worldwide</span>
             </motion.div>
           </div>

@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { FaMapMarkerAlt, FaEnvelope, FaGlobeAsia, FaDownload, FaCode, FaWordpress, FaDatabase, FaLinkedin, FaGithub, FaNodeJs, FaPython, FaPhp, FaLaravel, FaCloudflare, FaDocker, FaGitAlt, FaLightbulb, FaClock, FaCheckCircle, FaStar, FaCertificate, FaBriefcase, FaGem, FaCrown, FaShoppingCart } from "react-icons/fa";
 import { useRef } from "react";
-import { FACTS, PROFILE } from "../data/profile";
+import { useSiteSettings } from "../contexts/SiteSettingsContext";
 
 
 
@@ -78,6 +78,15 @@ const currentProjects = [
 ];
 
 const About = () => {
+  const { profile: PROFILE, facts: FACTS, availability } = useSiteSettings();
+  // Details edited in the admin panel's Site settings replace the built-in ones.
+  const info = personalInfo.map((item) => {
+    if (item.label === "Full Name") return { ...item, value: PROFILE.name };
+    if (item.label === "Location") return { ...item, value: PROFILE.location };
+    if (item.label === "Email") return { ...item, value: PROFILE.email, link: `mailto:${PROFILE.email}` };
+    if (item.label === "Time zone") return { ...item, value: `${PROFILE.timezone}, open to remote` };
+    return item;
+  });
   const ref = useRef(null);
 
   return (
@@ -160,6 +169,7 @@ const About = () => {
                   />
 
                   {/* Premium Status Badge */}
+                  {availability.open && (
                   <motion.div
                     className="absolute bottom-6 right-6 bg-surface-0/95 dark:bg-surface-900/95 backdrop-blur-md rounded-2xl px-4 py-3 shadow-2xl border border-surface-100 dark:border-white/10"
                     whileHover={{ scale: 1.05 }}
@@ -172,11 +182,12 @@ const About = () => {
                       <span className="text-sm font-bold text-surface-900 dark:text-white">Available for work</span>
                     </div>
                   </motion.div>
+                  )}
 
                   {/* Enhanced Social Links */}
                   <div className="absolute top-6 left-6 flex flex-col gap-3">
                     <motion.a
-                      href="https://www.linkedin.com/in/dev-nayanray"
+                      href={PROFILE.linkedin}
                       whileHover={{ scale: 1.2, rotate: 5 }}
                       whileTap={{ scale: 0.9 }}
                       className="p-3 bg-surface-0/95 dark:bg-surface-900/95 backdrop-blur-md rounded-2xl shadow-xl border border-surface-100 dark:border-white/10 text-surface-900/80 dark:text-white/70 hover:text-brand-600 dark:hover:text-brand-400 transition-all duration-300 hover:shadow-2xl"
@@ -184,7 +195,7 @@ const About = () => {
                       <FaLinkedin className="w-5 h-5" />
                     </motion.a>
                     <motion.a
-                      href="https://github.com/dev-nayanray"
+                      href={PROFILE.github}
                       whileHover={{ scale: 1.2, rotate: -5 }}
                       whileTap={{ scale: 0.9 }}
                       className="p-3 bg-surface-0/95 dark:bg-surface-900/95 backdrop-blur-md rounded-2xl shadow-xl border border-surface-100 dark:border-white/10 text-surface-900/80 dark:text-white/70 hover:text-surface-900 dark:hover:text-white transition-all duration-300 hover:shadow-2xl"
@@ -402,7 +413,7 @@ const About = () => {
                   Personal Information
                 </h4>
                 <div className="space-y-4">
-                  {personalInfo.map((info, index) => {
+                  {info.map((info, index) => {
                     const IconComponent = info.icon;
                     return (
                       <motion.div
@@ -465,7 +476,7 @@ const About = () => {
                 </motion.a>
                 <div className="flex gap-4 justify-center mt-4">
                   <motion.a
-                    href="https://www.linkedin.com/in/dev-nayanray"
+                    href={PROFILE.linkedin}
                     aria-label="LinkedIn"
                     whileHover={{ scale: 1.2, y: -3, rotate: 5 }}
                     className="p-4 bg-surface-50 dark:bg-white/5 rounded-2xl text-surface-900/60 dark:text-white/50 hover:bg-brand-50 dark:hover:bg-brand-500/10 hover:text-brand-600 dark:hover:text-brand-400 transition-all duration-300 shadow-lg hover:shadow-xl"
@@ -473,7 +484,7 @@ const About = () => {
                     <FaLinkedin className="w-6 h-6" />
                   </motion.a>
                   <motion.a
-                    href="https://github.com/dev-nayanray"
+                    href={PROFILE.github}
                     aria-label="GitHub"
                     whileHover={{ scale: 1.2, y: -3, rotate: -5 }}
                     className="p-4 bg-surface-50 dark:bg-white/5 rounded-2xl text-surface-900/60 dark:text-white/50 hover:bg-surface-100 dark:hover:bg-white/10 hover:text-surface-900 dark:hover:text-white transition-all duration-300 shadow-lg hover:shadow-xl"

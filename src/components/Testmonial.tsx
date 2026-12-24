@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { FaAward, FaCode, FaRocket, FaHandshake } from "react-icons/fa";
-import { FACTS } from "../data/profile";
+import { useSiteSettings } from "../contexts/SiteSettingsContext";
 
 /* ------------------------------------------------------------------ */
 /*  Client value props — replaces fabricated testimonials.            */
@@ -51,6 +51,7 @@ const clientValues = [
 ];
 
 const Testimonial = () => {
+  const { facts: FACTS } = useSiteSettings();
   return (
     <section
       id="testimonials"
