@@ -4,6 +4,7 @@ import { sequelize } from "../models/index.js";
 import ContentRelease from "../models/ContentRelease.js";
 import Project from "../models/Project.js";
 import BlogPost from "../models/BlogPost.js";
+import Proposal from "../models/Proposal.js";
 import Service from "../models/Service.js";
 import User from "../models/User.js";
 
@@ -96,9 +97,7 @@ export const contentStatus = { state: "pending" };
 
 const publishRealContent = () =>
   sequelize.transaction(async (transaction) => {
-    // Not findOrCreate: inside a transaction it creates a temporary database
-    // function, which hosted Postgres may not allow. If two servers start at
-    // once, the primary key makes the second one roll back.
+    // If two servers start at once, the primary key makes the second roll back.
     if (await ContentRelease.findByPk(RELEASE, { transaction })) return;
     await ContentRelease.create({ key: RELEASE }, { transaction });
 
@@ -111,7 +110,16 @@ const publishRealContent = () =>
       where: { title: DEMO_POST_TITLES, content: { [Op.or]: [null, ""] } },
       transaction,
     });
-    await Service.destroy({ where: { title: DEMO_SERVICE_TITLES }, transaction });
+
+    // Customer proposals can point at a demo service, which blocks deleting it.
+    // Keep every proposal and its service name; clear only the link.
+    const demoServices = await Service.findAll({ where: { title: DEMO_SERVICE_TITLES }, transaction });
+    for (const service of demoServices) {
+      const where = { serviceId: service.id };
+      await Proposal.update({ serviceName: service.title }, { where: { ...where, serviceName: null }, transaction });
+      await Proposal.update({ serviceId: null }, { where, transaction });
+      await service.destroy({ transaction });
+    }
 
     const addMissing = async (Model, field, rows) => {
       const existing = await Model.findAll({ attributes: [field], transaction });
