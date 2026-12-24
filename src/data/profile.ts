@@ -21,7 +21,7 @@ export const PROFILE = {
   timezone: "UTC+6",
   // Put your resume at public/resume.pdf and set this to "/resume.pdf"
   // to show the Download resume buttons. Empty hides them.
-  resumeUrl: "",
+  resumeUrl: "/resume/Nayan-Ray-Resume.pdf",
 } as const;
 
 /* ------------------------------------------------------------------ */

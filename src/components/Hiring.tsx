@@ -32,6 +32,7 @@ export default function Hiring() {
               key={label}
               href={href}
               target={href.startsWith("http") ? "_blank" : undefined}
+              download={href.endsWith(".pdf") ? "Nayan-Ray-Resume.pdf" : undefined}
               rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
               className={
                 primary
