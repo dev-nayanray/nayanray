@@ -16,6 +16,7 @@ import proposalRoutes from "./routes/proposals.js";
 import authRoutes from "./routes/auth.js";
 import adminRoutes from "./routes/admin.js";
 import settingsRoutes from "./routes/settings.js";
+import contentRoutes from "./routes/content.js";
 import licenseRoutes from "./routes/license.js";
 import paymentRoutes, { webhookRouter as paymentWebhookRouter } from "./routes/payment.js";
 import seedDatabase, { contentStatus } from "./seeders/seed.js";
@@ -152,6 +153,7 @@ app.use("/api/blog", blogRoutes);
 app.use("/api/contact", contactRoutes);
 app.use("/api/services", serviceRoutes);
 app.use("/api/settings", settingsRoutes);
+app.use("/api/content", contentRoutes);
 app.use("/api/proposals", proposalRoutes);
 // License API — called by the premium WooCommerce plugin (no auth on
 // activate/deactivate/verify; create/list are behind /api/admin)

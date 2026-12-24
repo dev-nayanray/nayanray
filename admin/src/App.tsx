@@ -13,6 +13,8 @@ import ProposalsManagement from './components/ProposalsManagement';
 import UsersManagement from './components/UsersManagement';
 import LicensesManagement from './components/LicensesManagement';
 import SiteSettings from './components/SiteSettings';
+import PortfolioContent from './components/PortfolioContent';
+import MediaLibrary from './components/MediaLibrary';
 
 const TAB_LABELS: Record<string, string> = {
   dashboard: 'Dashboard',
@@ -24,6 +26,8 @@ const TAB_LABELS: Record<string, string> = {
   licenses: 'Licenses',
   users: 'Users',
   settings: 'Site settings',
+  content: 'Portfolio content',
+  media: 'Media library',
 };
 
 /* Idle timeout — auto-logout after 15 minutes of inactivity.
@@ -639,6 +643,8 @@ function App() {
               <LicensesManagement />
             )}
             {activeTab === 'settings' && <SiteSettings />}
+            {activeTab === 'content' && <PortfolioContent />}
+            {activeTab === 'media' && <MediaLibrary />}
             </div>
           </main>
         </div>

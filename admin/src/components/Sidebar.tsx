@@ -9,6 +9,8 @@ import {
   FaUsers,
   FaKey,
   FaCog,
+  FaLayerGroup,
+  FaImages,
   FaChevronLeft,
   FaTimes,
 } from 'react-icons/fa';
@@ -28,6 +30,8 @@ const menuItems = [
   { key: 'dashboard', icon: FaTachometerAlt, label: 'Dashboard' },
   { key: 'projects', icon: FaProjectDiagram, label: 'Projects' },
   { key: 'blog', icon: FaBlog, label: 'Blog Posts' },
+  { key: 'content', icon: FaLayerGroup, label: 'Portfolio content' },
+  { key: 'media', icon: FaImages, label: 'Media library' },
   { key: 'services', icon: FaServicestack, label: 'Services' },
   { key: 'proposals', icon: FaFileInvoice, label: 'Proposals' },
   { key: 'contacts', icon: FaEnvelope, label: 'Messages' },

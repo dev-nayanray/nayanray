@@ -168,6 +168,11 @@ const BlogManagement: React.FC<BlogManagementProps> = ({
                       Draft
                     </span>
                   )}
+                  {post.status !== 'draft' && post.publishAt && new Date(post.publishAt).getTime() > Date.now() && (
+                    <span className="inline-flex items-center px-1.5 py-0.5 rounded-md bg-sky-500/10 text-sky-600 dark:text-sky-400 text-[10px] font-medium">
+                      Scheduled {new Date(post.publishAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}
+                    </span>
+                  )}
                 </div>
               </div>
 

@@ -74,7 +74,8 @@ const ImageUpload: React.FC<ImageUploadProps> = ({ value, onChange, label = 'Ima
 
       {value ? (
         <div className="relative overflow-hidden rounded-xl border border-surface-100 dark:border-white/10">
-          <img src={value} alt="Preview" className="h-44 w-full object-cover" />
+          {/* A path like /work/x.webp is a file on the public site. */}
+          <img src={value.startsWith('/') ? `https://nayanray.com${value}` : value} alt="Preview" className="h-44 w-full object-cover" />
           <button
             type="button"
             onClick={() => onChange('')}
