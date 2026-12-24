@@ -113,6 +113,8 @@ export interface BlogPost {
   metaDescription?: string;
   status?: string;
   featured?: boolean;
+  // ISO time; a published post stays off the site until then. Empty = now.
+  publishAt?: string | null;
   createdAt?: string;
   updatedAt?: string;
 }
@@ -444,3 +446,84 @@ export const licensesAPI = {
 };
 
 export default api;
+
+/* Portfolio content sections shown on nayanray.com. A section that was
+ * never saved comes back as null, and the site shows its built-in copy. */
+export interface CaseStudy {
+  name: string;
+  slug?: string;
+  image?: string;
+  problem: string;
+  built: string;
+  result?: string;
+  stack: string[];
+  github?: string;
+  liveUrl?: string;
+  note?: string;
+}
+
+export interface ExperienceItem {
+  year: string;
+  title: string;
+  company: string;
+  description: string;
+  achievements: string[];
+}
+
+export interface CurrentWorkItem {
+  name: string;
+  tech: string;
+  status: string;
+}
+
+export type ContentKey = 'caseStudies' | 'experience' | 'currentWork';
+
+export const contentAPI = {
+  get: async <T>(key: ContentKey): Promise<T[] | null> => {
+    const response = await api.get(`/admin/content/${key}`);
+    return response.data.value;
+  },
+  save: async <T>(key: ContentKey, value: T[]): Promise<T[]> => {
+    const response = await api.put(`/admin/content/${key}`, { value });
+    return response.data.value;
+  },
+  reset: async (key: ContentKey): Promise<void> => {
+    await api.delete(`/admin/content/${key}`);
+  },
+};
+
+export interface MediaItem {
+  id: number;
+  url: string;
+  filename: string;
+  kind: 'image' | 'pdf';
+  mimeType?: string;
+  size?: number;
+  createdAt: string;
+  usedIn: string[];
+}
+
+export const mediaAPI = {
+  getAll: async (): Promise<MediaItem[]> => {
+    const response = await api.get('/admin/media');
+    return response.data;
+  },
+  delete: async (id: number): Promise<void> => {
+    await api.delete(`/admin/media/${id}`);
+  },
+};
+
+// Downloads a JSON backup of projects, posts, services, settings and media.
+export const exportAPI = {
+  download: async (): Promise<void> => {
+    const response = await api.get('/admin/export', { responseType: 'blob' });
+    const url = URL.createObjectURL(response.data as Blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `nayanray-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  },
+};

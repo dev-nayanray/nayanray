@@ -14,6 +14,7 @@ export interface CaseStudy {
   result?: string;
   stack: string[];
   github?: string;
+  liveUrl?: string;
   note?: string;
 }
 

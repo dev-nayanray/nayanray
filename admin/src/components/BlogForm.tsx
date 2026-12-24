@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { FaTags, FaSearch, FaFileAlt, FaCheck } from 'react-icons/fa';
+import { FaTags, FaSearch, FaFileAlt, FaCheck, FaEye, FaHistory } from 'react-icons/fa';
 import type { BlogPost } from '../services/api';
 import ImageUpload from './ui/ImageUpload';
 
@@ -14,8 +14,31 @@ const CATEGORIES = [
   'CSS', 'Performance', 'SEO', 'Tutorial', 'News', 'Opinion',
 ];
 
+// Unsaved new posts are kept in this browser so a closed tab or an expired
+// login doesn't lose them.
+const DRAFT_KEY = 'admin-blog-unsaved-draft';
+
+// <input type="datetime-local"> works in local time without a zone.
+const toLocalInput = (iso?: string | null) => {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+};
+
 const BlogForm: React.FC<BlogFormProps> = ({ initialData, onSubmit, onCancel }) => {
-  const [activeTab, setActiveTab] = useState<'content' | 'seo' | 'settings'>('content');
+  const [activeTab, setActiveTab] = useState<'content' | 'seo' | 'settings' | 'preview'>('content');
+  const isNew = !initialData;
+  const [savedDraft, setSavedDraft] = useState<BlogPost | null>(() => {
+    if (initialData) return null;
+    try {
+      const raw = localStorage.getItem(DRAFT_KEY);
+      return raw ? (JSON.parse(raw) as BlogPost) : null;
+    } catch {
+      return null;
+    }
+  });
   const [formData, setFormData] = useState<BlogPost>({
     title: '',
     slug: '',
@@ -49,6 +72,30 @@ const BlogForm: React.FC<BlogFormProps> = ({ initialData, onSubmit, onCancel }) 
       });
     }
   }, [initialData]);
+
+  // Keep a copy of an unsaved new post while it's being written.
+  useEffect(() => {
+    if (!isNew || savedDraft) return;
+    if (!formData.title && !formData.content && !formData.excerpt) return;
+    const timer = setTimeout(() => {
+      try {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(formData));
+      } catch {
+        // Storage full or blocked: nothing to do.
+      }
+    }, 800);
+    return () => clearTimeout(timer);
+  }, [formData, isNew, savedDraft]);
+
+  const restoreDraft = () => {
+    if (savedDraft) setFormData({ ...formData, ...savedDraft });
+    setSavedDraft(null);
+  };
+
+  const discardDraft = () => {
+    localStorage.removeItem(DRAFT_KEY);
+    setSavedDraft(null);
+  };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value, type } = e.target;
@@ -96,7 +143,8 @@ const BlogForm: React.FC<BlogFormProps> = ({ initialData, onSubmit, onCancel }) 
     if (!formData.metaDescription && formData.excerpt) {
       formData.metaDescription = formData.excerpt.substring(0, 155);
     }
-    onSubmit(formData);
+    if (isNew) localStorage.removeItem(DRAFT_KEY);
+    onSubmit({ ...formData, publishAt: formData.publishAt || null });
   };
 
   // SEO score calculation
@@ -120,12 +168,21 @@ const BlogForm: React.FC<BlogFormProps> = ({ initialData, onSubmit, onCancel }) 
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
+      {savedDraft && (
+        <div className="flex flex-wrap items-center gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:border-amber-500/20 dark:bg-amber-500/10 dark:text-amber-300">
+          <FaHistory />
+          <span className="flex-1">You have an unsaved post{savedDraft.title ? ` "${savedDraft.title}"` : ''} from earlier.</span>
+          <button type="button" onClick={restoreDraft} className="rounded-lg bg-amber-600 px-3 py-1 text-xs font-semibold text-white hover:bg-amber-700">Restore it</button>
+          <button type="button" onClick={discardDraft} className="rounded-lg px-3 py-1 text-xs font-medium hover:underline">Discard</button>
+        </div>
+      )}
       {/* Tab navigation */}
       <div className="flex gap-1 p-1 rounded-xl bg-surface-50 dark:bg-white/5">
         {[
           { key: 'content' as const, label: 'Content', icon: FaFileAlt },
           { key: 'seo' as const, label: 'SEO', icon: FaSearch },
           { key: 'settings' as const, label: 'Settings', icon: FaTags },
+          { key: 'preview' as const, label: 'Preview', icon: FaEye },
         ].map((tab) => {
           const Icon = tab.icon;
           return (
@@ -270,6 +327,19 @@ const BlogForm: React.FC<BlogFormProps> = ({ initialData, onSubmit, onCancel }) 
             </select>
           </div>
 
+          <div>
+            <label className={labelClass}>Publish at (optional)</label>
+            <input
+              type="datetime-local"
+              value={toLocalInput(formData.publishAt)}
+              onChange={(e) => setFormData({ ...formData, publishAt: e.target.value ? new Date(e.target.value).toISOString() : null })}
+              className={inputClass}
+            />
+            <p className="text-xs text-surface-900/40 dark:text-white/30 mt-1">
+              With status Published and a future time, the post stays hidden until then. Leave empty to publish right away. Times are in this computer's time zone.
+            </p>
+          </div>
+
           <label className="flex items-center gap-3 p-3 rounded-xl bg-surface-50 dark:bg-white/5 cursor-pointer hover:bg-surface-100 dark:hover:bg-white/10 transition-colors">
             <input type="checkbox" name="featured" checked={formData.featured || false} onChange={handleChange} className="w-4 h-4 rounded accent-brand-500" />
             <div>
@@ -290,6 +360,29 @@ const BlogForm: React.FC<BlogFormProps> = ({ initialData, onSubmit, onCancel }) 
               <div className="flex justify-between"><dt>Tags:</dt><dd>{formData.tags.length}</dd></div>
               <div className="flex justify-between"><dt>Status:</dt><dd className="font-medium">{formData.status}</dd></div>
             </dl>
+          </div>
+        </div>
+      )}
+
+      {/* Preview Tab — the post as written, in a sandbox with no scripts */}
+      {activeTab === 'preview' && (
+        <div className="space-y-4">
+          <p className="text-xs text-surface-900/50 dark:text-white/40">A plain preview of the text and images. The site adds its own layout and styles.</p>
+          <div className="rounded-2xl border border-surface-100 dark:border-white/10 overflow-hidden">
+            {formData.image && (
+              <img src={formData.image.startsWith('/') ? `https://nayanray.com${formData.image}` : formData.image} alt="" className="w-full max-h-64 object-cover" />
+            )}
+            <div className="p-5 space-y-2">
+              <p className="text-xs text-brand-600 dark:text-brand-300 font-medium">{formData.category} · {formData.readTime || 'read time'}</p>
+              <h2 className="text-2xl font-bold text-surface-900 dark:text-white">{formData.title || 'Untitled post'}</h2>
+              <p className="text-sm text-surface-900/60 dark:text-white/50">{formData.excerpt}</p>
+            </div>
+            <iframe
+              title="Post preview"
+              sandbox=""
+              className="w-full h-[420px] bg-white"
+              srcDoc={`<!doctype html><html><head><meta charset="utf-8"><style>body{font-family:system-ui,sans-serif;line-height:1.6;color:#1a1a1a;padding:0 20px 20px;max-width:720px;margin:0 auto}img{max-width:100%;height:auto}pre{background:#f4f4f5;padding:12px;overflow:auto;border-radius:8px}</style></head><body>${formData.content || '<p><em>No content yet.</em></p>'}</body></html>`}
+            />
           </div>
         </div>
       )}

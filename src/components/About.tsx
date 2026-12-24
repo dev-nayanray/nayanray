@@ -20,26 +20,10 @@ const techStack = [
   { name: "Cloudflare", icon: FaCloudflare, color: "text-orange-500", bg: "bg-orange-50" }
 ];
 
-// Real roles only. Add a start year to "year" when you want it shown.
-const experience = [
-  {
-    year: "Present",
-    title: "WordPress Development Lead",
-    company: "Godevs (web development and digital agency)",
-    description: "I run the WordPress development department and take client themes and plugins from the brief to the handover. I lead Cartiva, a free WooCommerce block theme for the WordPress.org directory.",
-    achievements: ["Department lead", "WooCommerce themes and plugins", "WordPress.org themes"],
-    icon: FaWordpress,
-    color: "from-blue-500 to-purple-500"
-  },
-  {
-    year: "Present",
-    title: "Freelance Full Stack Developer",
-    company: "Fiverr",
-    description: "I deliver WordPress, WooCommerce and custom web projects for clients abroad, working directly with each client from scoping to launch.",
-    achievements: ["Direct client work", "Integrations and payments", "Custom web apps"],
-    icon: FaBriefcase,
-    color: "from-blue-600 to-indigo-500"
-  }
+// Icon and colour for each role, in order; roles past these reuse the last.
+const EXPERIENCE_STYLE = [
+  { icon: FaWordpress, color: "from-blue-500 to-purple-500" },
+  { icon: FaBriefcase, color: "from-blue-600 to-indigo-500" },
 ];
 
 const personalInfo = [
@@ -70,15 +54,12 @@ const personalInfo = [
   },
 ];
 
-// Things I'm building now. Each one is in my GitHub.
-const currentProjects = [
-  { name: "WooCommerce support agent", tech: "AI support chat in English and Bangla; refunds wait for staff approval. TypeScript, Claude API, React", status: "In Progress" },
-  { name: "Cartiva", tech: "Free WooCommerce block theme for the WordPress.org directory", status: "In Progress" },
-  { name: "Davance Resolve", tech: "AI-assisted video production pipeline with owner approval. Python, FastAPI, Next.js", status: "In Progress" }
-];
-
 const About = () => {
-  const { profile: PROFILE, facts: FACTS, availability } = useSiteSettings();
+  const { profile: PROFILE, facts: FACTS, availability, experience: savedExperience, currentWork: currentProjects } = useSiteSettings();
+  const experience = savedExperience.map((exp, i) => ({
+    ...exp,
+    ...EXPERIENCE_STYLE[Math.min(i, EXPERIENCE_STYLE.length - 1)],
+  }));
   // Details edited in the admin panel's Site settings replace the built-in ones.
   const info = personalInfo.map((item) => {
     if (item.label === "Full Name") return { ...item, value: PROFILE.name };

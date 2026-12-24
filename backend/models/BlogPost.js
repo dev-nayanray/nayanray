@@ -72,6 +72,11 @@ const BlogPost = sequelize.define(
       allowNull: false,
       defaultValue: false,
     },
+    // A published post with a future time stays off the site until then.
+    publishAt: {
+      type: DataTypes.DATE,
+      allowNull: true,
+    },
   },
   {
     indexes: [

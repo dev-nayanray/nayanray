@@ -15,6 +15,8 @@ import ContactMessage from "../models/ContactMessage.js";
 import Proposal, { PROPOSAL_STATUSES } from "../models/Proposal.js";
 import User from "../models/User.js";
 import SiteSetting from "../models/SiteSetting.js";
+import Media from "../models/Media.js";
+import { CONTENT_BLOCKS } from "../lib/contentBlocks.js";
 import { siteSettingsSchema, SITE_SETTINGS_KEY } from "../lib/siteSettings.js";
 
 const router = express.Router();
@@ -22,6 +24,16 @@ const router = express.Router();
 // Apply auth middleware to all admin routes
 router.use(authenticateToken);
 router.use(requireAdmin);
+
+// The upload already succeeded, so a failure to list it in the media
+// library is logged and never fails the upload.
+const recordMedia = async (row) => {
+  try {
+    await Media.create(row);
+  } catch (err) {
+    console.error("Could not record upload in media library:", err.message);
+  }
+};
 
 // POST /api/admin/upload — image upload used by Project/Blog forms.
 // Uploads to Supabase Storage when SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY
@@ -65,12 +77,14 @@ router.post("/upload", (req, res) => {
         }
 
         const { data } = supabase.storage.from(SUPABASE_STORAGE_BUCKET).getPublicUrl(filename);
+        await recordMedia({ url: data.publicUrl, filename, kind: "image", mimeType: mimetype, size: req.file.size, storage: "supabase" });
         return res.status(201).json({ url: data.publicUrl, filename });
       }
 
       // Local-disk fallback (development only)
       fs.writeFileSync(path.join(UPLOADS_DIR, filename), req.file.buffer);
       const url = `${req.protocol}://${req.get("host")}/uploads/${filename}`;
+      await recordMedia({ url, filename, kind: "image", mimeType: mimetype, size: req.file.size, storage: "local" });
       return res.status(201).json({ url, filename });
     } catch (storageErr) {
       console.error("Image upload failed:", storageErr);
@@ -238,6 +252,8 @@ const blogSchema = Joi.object({
   metaDescription: Joi.string().allow(null, ""),
   status: Joi.string().valid("published", "draft").default("published"),
   featured: Joi.boolean().default(false),
+  // Empty means "as soon as it's published".
+  publishAt: Joi.date().iso().allow(null, "").empty("").default(null),
 });
 
 // GET /api/admin/blog
@@ -631,18 +647,160 @@ router.post("/upload-resume", (req, res) => {
           return res.status(502).json({ error: `File storage upload failed: ${uploadError.message}` });
         }
         const { data } = supabase.storage.from(SUPABASE_STORAGE_BUCKET).getPublicUrl(filename);
+        await recordMedia({ url: data.publicUrl, filename, kind: "pdf", mimeType: "application/pdf", size: req.file.size, storage: "supabase" });
         return res.status(201).json({ url: data.publicUrl, filename });
       }
 
       // Local-disk fallback (development only)
       fs.writeFileSync(path.join(UPLOADS_DIR, filename), req.file.buffer);
       const url = `${req.protocol}://${req.get("host")}/uploads/${filename}`;
+      await recordMedia({ url, filename, kind: "pdf", mimeType: "application/pdf", size: req.file.size, storage: "local" });
       return res.status(201).json({ url, filename });
     } catch (storageErr) {
       console.error("Resume upload failed:", storageErr);
       return res.status(500).json({ error: "Upload failed. Please try again." });
     }
   });
+});
+
+// Portfolio content sections (case studies, experience, current work)
+// GET /api/admin/content/:key — saved value, or null if never saved
+router.get("/content/:key", async (req, res) => {
+  if (!CONTENT_BLOCKS[req.params.key]) {
+    return res.status(404).json({ error: "Unknown content section" });
+  }
+  try {
+    const row = await SiteSetting.findByPk(req.params.key);
+    res.json({ value: row ? row.value : null });
+  } catch (err) {
+    console.error("Error fetching content:", err);
+    res.status(500).json({ error: "Failed to fetch content" });
+  }
+});
+
+// PUT /api/admin/content/:key — body { value: [...] }
+router.put("/content/:key", async (req, res) => {
+  const schema = CONTENT_BLOCKS[req.params.key];
+  if (!schema) {
+    return res.status(404).json({ error: "Unknown content section" });
+  }
+  const { error, value } = schema.validate(req.body?.value, { stripUnknown: true });
+  if (error) {
+    return res.status(400).json({ error: error.details[0].message });
+  }
+  try {
+    await SiteSetting.upsert({ key: req.params.key, value });
+    res.json({ value });
+  } catch (err) {
+    console.error("Error saving content:", err);
+    res.status(500).json({ error: "Failed to save content" });
+  }
+});
+
+// DELETE /api/admin/content/:key — go back to the site's built-in version
+router.delete("/content/:key", async (req, res) => {
+  if (!CONTENT_BLOCKS[req.params.key]) {
+    return res.status(404).json({ error: "Unknown content section" });
+  }
+  try {
+    await SiteSetting.destroy({ where: { key: req.params.key } });
+    res.json({ value: null });
+  } catch (err) {
+    console.error("Error resetting content:", err);
+    res.status(500).json({ error: "Failed to reset content" });
+  }
+});
+
+// Media library
+// Where a file's link is used, so a file in use is never deleted.
+const findMediaUses = async (url) => {
+  const uses = [];
+  const projects = await Project.findAll({ attributes: ["title", "images"] });
+  for (const p of projects) {
+    if (JSON.stringify(p.images || []).includes(url)) uses.push(`Project: ${p.title}`);
+  }
+  const posts = await BlogPost.findAll({ attributes: ["title", "image", "content"] });
+  for (const b of posts) {
+    if (b.image === url || (b.content || "").includes(url)) uses.push(`Blog post: ${b.title}`);
+  }
+  const settings = await SiteSetting.findAll();
+  for (const s of settings) {
+    if (JSON.stringify(s.value || {}).includes(url)) {
+      uses.push(s.key === "site" ? "Site settings" : `Content: ${s.key}`);
+    }
+  }
+  return uses;
+};
+
+// GET /api/admin/media — newest first, with where each file is used
+router.get("/media", async (req, res) => {
+  try {
+    const items = await Media.findAll({ order: [["createdAt", "DESC"]], limit: 500 });
+    const out = [];
+    for (const item of items) {
+      out.push({ ...item.toJSON(), usedIn: await findMediaUses(item.url) });
+    }
+    res.json(out);
+  } catch (err) {
+    console.error("Error fetching media:", err);
+    res.status(500).json({ error: "Failed to fetch media" });
+  }
+});
+
+// DELETE /api/admin/media/:id — removes the file, unless something uses it
+router.delete("/media/:id", async (req, res) => {
+  try {
+    const item = await Media.findByPk(req.params.id);
+    if (!item) {
+      return res.status(404).json({ error: "File not found" });
+    }
+    const uses = await findMediaUses(item.url);
+    if (uses.length > 0) {
+      return res.status(409).json({ error: `This file is still used in: ${uses.join(", ")}` });
+    }
+    if (item.storage === "supabase" && isSupabaseStorageConfigured()) {
+      const { error: removeError } = await supabase.storage.from(SUPABASE_STORAGE_BUCKET).remove([item.filename]);
+      if (removeError) {
+        return res.status(502).json({ error: `File storage refused the delete: ${removeError.message}` });
+      }
+    } else if (item.storage === "local") {
+      const file = path.join(UPLOADS_DIR, path.basename(item.filename));
+      if (fs.existsSync(file)) fs.unlinkSync(file);
+    }
+    await item.destroy();
+    res.json({ message: "File deleted" });
+  } catch (err) {
+    console.error("Error deleting media:", err);
+    res.status(500).json({ error: "Failed to delete the file" });
+  }
+});
+
+// GET /api/admin/export — one JSON backup of the portfolio content.
+// Messages, proposals, users and licenses hold other people's details,
+// so they're left out.
+router.get("/export", async (req, res) => {
+  try {
+    const [projects, blogPosts, services, settings, media] = await Promise.all([
+      Project.findAll({ order: [["id", "ASC"]] }),
+      BlogPost.findAll({ order: [["id", "ASC"]] }),
+      Service.findAll({ order: [["id", "ASC"]] }),
+      SiteSetting.findAll(),
+      Media.findAll({ order: [["id", "ASC"]] }),
+    ]);
+    const stamp = new Date().toISOString().slice(0, 10);
+    res.set("Content-Disposition", `attachment; filename="nayanray-backup-${stamp}.json"`);
+    res.json({
+      exportedAt: new Date().toISOString(),
+      projects,
+      blogPosts,
+      services,
+      settings: Object.fromEntries(settings.map((s) => [s.key, s.value])),
+      media,
+    });
+  } catch (err) {
+    console.error("Error exporting content:", err);
+    res.status(500).json({ error: "Failed to export content" });
+  }
 });
 
 export default router;

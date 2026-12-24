@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { FaSave, FaUpload, FaPlus, FaTrash, FaFilePdf, FaExternalLinkAlt } from 'react-icons/fa';
-import { settingsAPI, getErrorMessage } from '../services/api';
+import { FaSave, FaUpload, FaPlus, FaTrash, FaFilePdf, FaExternalLinkAlt, FaDownload } from 'react-icons/fa';
+import { settingsAPI, exportAPI, getErrorMessage } from '../services/api';
 import type { SiteSettings as Settings } from '../services/api';
 
 /* The values the public site uses when a field here is left empty.
@@ -83,6 +83,19 @@ const SiteSettings: React.FC = () => {
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const fileInput = useRef<HTMLInputElement>(null);
+  const [exporting, setExporting] = useState(false);
+
+  const handleExport = async () => {
+    setExporting(true);
+    setError('');
+    try {
+      await exportAPI.download();
+    } catch (err) {
+      setError(getErrorMessage(err, 'Backup download failed'));
+    } finally {
+      setExporting(false);
+    }
+  };
 
   useEffect(() => {
     settingsAPI
@@ -344,6 +357,23 @@ const SiteSettings: React.FC = () => {
             ))}
           </ul>
         )}
+      </section>
+
+      {/* Backup */}
+      <section className={cardClass}>
+        <h3 className="text-base font-semibold text-surface-900 dark:text-white">Backup</h3>
+        <p className="mt-1 text-xs text-surface-900/60 dark:text-white/50">
+          Download one file with your projects, blog posts, services, settings, portfolio content and media list.
+          Messages, proposals, users and licenses aren't included, since they hold other people's details.
+        </p>
+        <button
+          type="button"
+          onClick={handleExport}
+          disabled={exporting}
+          className="mt-4 flex items-center gap-2 rounded-xl border border-surface-200 px-4 py-2 text-sm font-medium text-surface-900 hover:bg-surface-50 disabled:opacity-60 dark:border-white/10 dark:text-white dark:hover:bg-white/5"
+        >
+          <FaDownload /> {exporting ? 'Preparing…' : 'Download backup'}
+        </button>
       </section>
     </form>
   );

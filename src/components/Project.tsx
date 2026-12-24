@@ -4,10 +4,11 @@ import { FaExternalLinkAlt, FaGithub, FaCode, FaMobile, FaShoppingCart, FaCube, 
 import { useProjects } from "../hooks/useContent";
 import { keyOf } from "../data/content";
 import ProjectGallery from "./ui/ProjectGallery";
-import { CASE_STUDIES } from "../data/caseStudies";
+import { useSiteSettings } from "../contexts/SiteSettingsContext";
 
 const Project = () => {
   const { projects: allProjects } = useProjects();
+  const { caseStudies: CASE_STUDIES } = useSiteSettings();
   // Projects with a case study above aren't repeated in the grid.
   const inCaseStudies = new Set(CASE_STUDIES.map((cs) => cs.slug));
   const projects = allProjects.filter((p) => !p.slug || !inCaseStudies.has(p.slug));
@@ -74,11 +75,15 @@ const Project = () => {
               key={cs.name}
               className="h-full bg-surface-0 dark:bg-surface-900/60 rounded-2xl border border-surface-100 dark:border-white/10 shadow-[var(--shadow-card)] p-6 flex flex-col"
             >
-              {cs.image && (
+              {cs.image && (cs.slug ? (
                 <Link to={`/projects/${cs.slug}`} className="block -mx-6 -mt-6 mb-6 overflow-hidden rounded-t-2xl border-b border-surface-100 dark:border-white/10">
                   <img src={cs.image} alt={`${cs.name} screenshot`} width={1440} height={900} loading="lazy" className="w-full aspect-[16/10] object-cover object-top" />
                 </Link>
-              )}
+              ) : (
+                <div className="-mx-6 -mt-6 mb-6 overflow-hidden rounded-t-2xl border-b border-surface-100 dark:border-white/10">
+                  <img src={cs.image} alt={`${cs.name} screenshot`} width={1440} height={900} loading="lazy" className="w-full aspect-[16/10] object-cover object-top" />
+                </div>
+              ))}
               <h3 className="text-xl font-semibold text-surface-900 dark:text-white mb-4 tracking-tight">{cs.name}</h3>
               <dl className="space-y-3 text-sm leading-relaxed flex-1">
                 <div>
@@ -106,7 +111,18 @@ const Project = () => {
                   </span>
                 ))}
               </div>
-              <div className="pt-3 border-t border-surface-100 dark:border-white/5 text-sm">
+              <div className="pt-3 border-t border-surface-100 dark:border-white/5 text-sm flex flex-wrap items-center gap-x-5 gap-y-2">
+                {cs.liveUrl && (
+                  <a
+                    href={cs.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 font-medium text-brand-600 dark:text-brand-300 hover:gap-3 transition-all"
+                  >
+                    <FaExternalLinkAlt className="w-3.5 h-3.5" aria-hidden />
+                    See it live
+                  </a>
+                )}
                 {cs.github ? (
                   <a
                     href={cs.github}
@@ -118,7 +134,7 @@ const Project = () => {
                     View the code
                   </a>
                 ) : (
-                  <span className="text-surface-900/50 dark:text-white/40">{cs.note}</span>
+                  cs.note && <span className="text-surface-900/50 dark:text-white/40">{cs.note}</span>
                 )}
               </div>
             </article>
