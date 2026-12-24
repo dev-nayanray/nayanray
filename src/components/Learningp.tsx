@@ -260,7 +260,7 @@ const Learningp = () => {
                           initial={{ opacity: 0, height: 0 }}
                           animate={{ opacity: 1, height: "auto" }}
                           exit={{ opacity: 0, height: 0 }}
-                          className="text-gray-400 mt-3 text-sm leading-relaxed"
+                          className="text-surface-900/60 dark:text-white/50 mt-3 text-sm leading-relaxed"
                         >
                           {category.description}
                         </motion.p>
@@ -317,7 +317,7 @@ const Learningp = () => {
               transition={{ delay: 0.4 }}
               className="mt-8"
             >
-              <h3 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
+              <h3 className="text-xl font-bold text-surface-900 dark:text-white mb-4 flex items-center gap-2">
                 <FaRocket className="text-amber-500 dark:text-amber-400" />
                 Learning by Building Now
               </h3>
@@ -352,7 +352,7 @@ const Learningp = () => {
               transition={{ duration: 0.6, delay: 0.3 }}
               className="space-y-6"
             >
-              <h3 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
+              <h3 className="text-xl font-bold text-surface-900 dark:text-white mb-6 flex items-center gap-2">
                 <FaChartLine className="text-brand-600 dark:text-brand-400" />
                 Learning Timeline
               </h3>
@@ -397,10 +397,10 @@ const Learningp = () => {
                             {period.year}
                           </span>
                         </div>
-                        <h4 className="text-white font-semibold mb-2">
+                        <h4 className="text-surface-900 dark:text-white font-semibold mb-2">
                           {period.title}
                         </h4>
-                        <p className="text-gray-400 text-sm leading-relaxed">
+                        <p className="text-surface-900/60 dark:text-white/50 text-sm leading-relaxed">
                           {period.description}
                         </p>
                         
@@ -409,7 +409,7 @@ const Learningp = () => {
                           {period.technologies.map((tech) => (
                             <span
                               key={tech}
-                              className="px-2 py-1 bg-surface-50 dark:bg-white/5 rounded-lg text-gray-400 text-xs border border-surface-100 dark:border-white/10"
+                              className="px-2 py-1 bg-surface-50 dark:bg-white/5 rounded-lg text-surface-900/70 dark:text-white/60 text-xs border border-surface-100 dark:border-white/10"
                             >
                               {tech}
                             </span>
@@ -433,10 +433,10 @@ const Learningp = () => {
         >
           <div className="bg-surface-50 dark:bg-white/5 backdrop-blur-lg rounded-3xl border border-surface-100 dark:border-white/10 p-8 max-w-4xl mx-auto">
             <FaGraduationCap className="w-12 h-12 text-brand-500 dark:text-brand-300 mx-auto mb-4" />
-            <h3 className="text-2xl font-bold text-white mb-4">
+            <h3 className="text-2xl font-bold text-surface-900 dark:text-white mb-4">
               Learning Philosophy
             </h3>
-            <p className="text-gray-300 text-lg leading-relaxed max-w-3xl mx-auto">
+            <p className="text-surface-900/70 dark:text-white/70 text-lg leading-relaxed max-w-3xl mx-auto">
               "I believe in <span className="text-brand-500 dark:text-brand-300">continuous learning</span> through building real projects, 
               contributing to open source, and staying curious about emerging technologies. 
               Every challenge is an opportunity to grow, and every project teaches something new."
