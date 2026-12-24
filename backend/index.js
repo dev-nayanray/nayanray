@@ -17,7 +17,7 @@ import authRoutes from "./routes/auth.js";
 import adminRoutes from "./routes/admin.js";
 import licenseRoutes from "./routes/license.js";
 import paymentRoutes, { webhookRouter as paymentWebhookRouter } from "./routes/payment.js";
-import seedDatabase from "./seeders/seed.js";
+import seedDatabase, { contentStatus } from "./seeders/seed.js";
 
 dotenv.config();
 
@@ -160,7 +160,7 @@ app.use("/api/payment", paymentRoutes);
 
 // Health check
 app.get("/health", (req, res) => {
-  res.json({ status: "OK", message: "Server is running" });
+  res.json({ status: "OK", message: "Server is running", content: contentStatus });
 });
 
 // Error handling middleware
