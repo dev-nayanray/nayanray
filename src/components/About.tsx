@@ -451,6 +451,7 @@ const About = () => {
                 </motion.a>
                 <motion.a
                   href={PROFILE.resumeUrl || `mailto:${PROFILE.email}?subject=Resume%20request`}
+                  download={PROFILE.resumeUrl ? "Nayan-Ray-Resume.pdf" : undefined}
                   whileHover={{ scale: 1.05, y: -3 }}
                   whileTap={{ scale: 0.98 }}
                   className="px-8 py-5 bg-surface-0 dark:bg-surface-900 text-surface-900/80 dark:text-white/70 font-bold rounded-3xl border-2 border-surface-100 dark:border-white/10 shadow-xl hover:shadow-2xl hover:border-brand-300 dark:hover:border-brand-500/40 transition-all duration-300 text-center flex items-center justify-center gap-3 group"
