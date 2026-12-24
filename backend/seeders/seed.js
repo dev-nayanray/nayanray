@@ -90,10 +90,17 @@ const DEMO_SERVICE_TITLES = [
  * restores something that was later edited or deleted in the admin panel. */
 const RELEASE = "2026-12-real-content";
 
+// Shown on /health, so a failed update is visible without the server logs.
+// Holds only the error type and Postgres code, never the message.
+export const contentStatus = { state: "pending" };
+
 const publishRealContent = () =>
   sequelize.transaction(async (transaction) => {
-    const [, isNew] = await ContentRelease.findOrCreate({ where: { key: RELEASE }, transaction });
-    if (!isNew) return;
+    // Not findOrCreate: inside a transaction it creates a temporary database
+    // function, which hosted Postgres may not allow. If two servers start at
+    // once, the primary key makes the second one roll back.
+    if (await ContentRelease.findByPk(RELEASE, { transaction })) return;
+    await ContentRelease.create({ key: RELEASE }, { transaction });
 
     // A demo row that was edited to have a real link, or real body text, is kept.
     const removedProjects = await Project.destroy({
@@ -185,11 +192,21 @@ const seedDatabase = async () => {
       console.log("Users already exist, skipping admin seed");
     }
 
-    await publishRealContent();
-
-    console.log("Database seeded successfully!");
+    console.log("Admin user check finished");
   } catch (error) {
-    console.error("Error seeding database:", error);
+    console.error("Error seeding admin user:", error);
+  }
+
+  // Separate, so a problem with the admin user can't block the content.
+  try {
+    await publishRealContent();
+    contentStatus.state = "ok";
+    console.log("Content is up to date");
+  } catch (error) {
+    contentStatus.state = "failed";
+    contentStatus.error = error.name;
+    contentStatus.code = error.original?.code;
+    console.error("Error publishing content:", error);
   }
 };
 

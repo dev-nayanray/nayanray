@@ -69,8 +69,11 @@ export function mergeRows<T extends { title: string; slug?: string | null }>(
   api: T[] | null | undefined,
 ): T[] {
   if (!Array.isArray(api) || api.length === 0) return builtIn;
-  if (api.some((row) => "slug" in row)) return api;
-  return [...builtIn, ...api.filter((row) => !DEMO_TITLES.has(row.title.trim()))];
+  const isDemo = (row: T) => !row.slug && DEMO_TITLES.has(row.title.trim());
+  // Trust the API only once the backend has replaced its demo rows.
+  if (api.some((row) => "slug" in row) && !api.some(isDemo)) return api;
+  const ours = new Set(builtIn.map((row) => row.slug));
+  return [...builtIn, ...api.filter((row) => !isDemo(row) && !(row.slug && ours.has(row.slug)))];
 }
 
 /** Part of the URL that identifies a project or post. */
