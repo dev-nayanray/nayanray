@@ -1,5 +1,5 @@
 import React from 'react';
-import { FaProjectDiagram, FaBlog, FaServicestack, FaEnvelope, FaFileInvoice, FaUsers, FaArrowUp } from 'react-icons/fa';
+import { FaProjectDiagram, FaBlog, FaServicestack, FaEnvelope, FaFileInvoice, FaUsers, FaArrowUp, FaCheckCircle, FaChevronRight } from 'react-icons/fa';
 import {
   ResponsiveContainer,
   AreaChart,
@@ -21,6 +21,7 @@ interface DashboardOverviewProps {
   contacts: ContactMessage[];
   proposals: Proposal[];
   users: User[];
+  onNavigate?: (tab: string) => void;
 }
 
 const KPI_META = [
@@ -53,7 +54,22 @@ const DashboardOverview: React.FC<DashboardOverviewProps> = ({
   contacts,
   proposals,
   users,
+  onNavigate,
 }) => {
+  // What's waiting on the owner, most urgent first. Each row opens its tab.
+  const newProposals = proposals.filter((p) => p.status === 'new').length;
+  const unreadMessages = contacts.filter((c) => !c.isRead).length;
+  const drafts = blogPosts.filter((b) => b.status === 'draft').length;
+  const noLinks = projects.filter((p) => p.published !== false && !p.liveLink && !p.githubLink).length;
+  const hiddenProjects = projects.filter((p) => p.published === false).length;
+  const attention = [
+    { count: newProposals, tab: 'proposals', text: `${newProposals} new proposal${newProposals === 1 ? '' : 's'} to review` },
+    { count: unreadMessages, tab: 'contacts', text: `${unreadMessages} unread message${unreadMessages === 1 ? '' : 's'}` },
+    { count: drafts, tab: 'blog', text: `${drafts} blog draft${drafts === 1 ? '' : 's'} not published yet` },
+    { count: noLinks, tab: 'projects', text: `${noLinks} published project${noLinks === 1 ? ' has' : 's have'} no live or code link` },
+    { count: hiddenProjects, tab: 'projects', text: `${hiddenProjects} project${hiddenProjects === 1 ? ' is' : 's are'} hidden from the site` },
+  ].filter((item) => item.count > 0);
+
   const counts = {
     projects: projects.length,
     blog: blogPosts.length,
@@ -100,6 +116,34 @@ const DashboardOverview: React.FC<DashboardOverviewProps> = ({
         <p className="mt-1 text-sm text-surface-900/50 dark:text-white/40">
           Here's what's happening across your portfolio content today.
         </p>
+      </div>
+
+      {/* Needs attention */}
+      <div className="rounded-2xl border border-surface-100 bg-surface-0 p-6 shadow-soft dark:border-white/5 dark:bg-surface-900">
+        <h3 className="mb-3 text-base font-semibold text-surface-900 dark:text-white">Needs attention</h3>
+        {attention.length > 0 ? (
+          <ul className="divide-y divide-surface-100 dark:divide-white/5">
+            {attention.map((item) => (
+              <li key={item.text}>
+                <button
+                  type="button"
+                  onClick={() => onNavigate?.(item.tab)}
+                  className="flex w-full items-center justify-between gap-3 py-3 text-left text-sm text-surface-900 hover:text-brand-600 dark:text-white dark:hover:text-brand-300"
+                >
+                  <span className="flex items-center gap-3">
+                    <span className="h-2 w-2 shrink-0 rounded-full bg-amber-500" />
+                    {item.text}
+                  </span>
+                  <FaChevronRight size={12} className="shrink-0 opacity-50" />
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="flex items-center gap-2 text-sm text-surface-900/60 dark:text-white/50">
+            <FaCheckCircle className="text-emerald-500" /> Nothing is waiting on you.
+          </p>
+        )}
       </div>
 
       {/* KPI cards */}

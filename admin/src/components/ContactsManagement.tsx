@@ -1,5 +1,5 @@
 import React from 'react';
-import { FaTrash, FaEye } from 'react-icons/fa';
+import { FaTrash, FaEye, FaEnvelope, FaEnvelopeOpen, FaCheckDouble } from 'react-icons/fa';
 import Modal from './Modal';
 import ContactForm from './ContactForm';
 import type { ContactMessage } from '../services/api';
@@ -15,6 +15,8 @@ interface ContactsManagementProps {
   isModalOpen: boolean;
   closeModal: () => void;
   viewingContact: ContactMessage | null;
+  handleSetRead: (contact: ContactMessage, isRead: boolean) => void;
+  handleMarkAllRead: () => void;
 }
 
 const ContactsManagement: React.FC<ContactsManagementProps> = ({
@@ -28,10 +30,30 @@ const ContactsManagement: React.FC<ContactsManagementProps> = ({
   isModalOpen,
   closeModal,
   viewingContact,
+  handleSetRead,
+  handleMarkAllRead,
 }) => {
+  const unread = contacts.filter((c) => !c.isRead).length;
   return (
     <div>
-      <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-8">Contact Messages</h2>
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 className="text-3xl font-bold text-gray-900 dark:text-white">Contact Messages</h2>
+          <p className="mt-1 text-sm text-gray-600 dark:text-gray-300">
+            {unread > 0 ? `${unread} unread` : 'All read'}
+          </p>
+        </div>
+        {unread > 0 && (
+          <button
+            onClick={handleMarkAllRead}
+            disabled={loading}
+            className="flex items-center gap-2 rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50 dark:border-gray-600 dark:text-gray-200 dark:hover:bg-white/5"
+          >
+            <FaCheckDouble />
+            Mark all read
+          </button>
+        )}
+      </div>
       <div className="mb-4">
         <input
           type="text"
@@ -43,7 +65,7 @@ const ContactsManagement: React.FC<ContactsManagementProps> = ({
       </div>
       {loading && <p className="text-gray-600 dark:text-gray-300">Loading...</p>}
       {error && <p className="text-red-600 dark:text-red-400">{error}</p>}
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm overflow-hidden">
+      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm overflow-x-auto">
         <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
           <thead className="bg-gray-50 dark:bg-gray-700">
             <tr>
@@ -66,8 +88,9 @@ const ContactsManagement: React.FC<ContactsManagementProps> = ({
           </thead>
           <tbody className="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
             {contacts.filter(c => c.name.toLowerCase().includes(searchContacts.toLowerCase()) || c.email.toLowerCase().includes(searchContacts.toLowerCase()) || c.subject.toLowerCase().includes(searchContacts.toLowerCase())).map((contact) => (
-              <tr key={contact.id}>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">
+              <tr key={contact.id} className={contact.isRead ? '' : 'bg-brand-50/50 dark:bg-brand-500/5'}>
+                <td className={`px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white ${contact.isRead ? '' : 'font-semibold'}`}>
+                  {!contact.isRead && <span className="mr-2 inline-block h-2 w-2 rounded-full bg-rose-500 align-middle" aria-label="Unread" />}
                   {contact.name}
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-300">
@@ -86,6 +109,13 @@ const ContactsManagement: React.FC<ContactsManagementProps> = ({
                   >
                     <FaEye />
                     <span>View</span>
+                  </button>
+                  <button
+                    onClick={() => handleSetRead(contact, !contact.isRead)}
+                    className="text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white mr-4 flex items-center space-x-1"
+                  >
+                    {contact.isRead ? <FaEnvelope /> : <FaEnvelopeOpen />}
+                    <span>{contact.isRead ? 'Mark unread' : 'Mark read'}</span>
                   </button>
                   <button
                     onClick={() => handleDeleteContact(contact.id!)}

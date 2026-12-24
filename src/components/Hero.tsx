@@ -1,7 +1,7 @@
+import { useSiteSettings } from "../contexts/SiteSettingsContext";
 import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useSpring, useInView } from "framer-motion";
 import { FaBriefcase, FaArrowRight, FaCode, FaWordpress, FaPlug, FaRobot, FaCloud, FaGlobeAsia } from "react-icons/fa";
-import { FACTS } from "../data/profile";
 
 // Roles — previously fetched from i18n translation files, but i18n
 // was only wired to the Hero component (the LanguageToggle in the
@@ -16,6 +16,7 @@ const roles = [
 ];
 
 export default function Hero() {
+  const { profile, facts, availability } = useSiteSettings();
   const [index, setIndex] = useState(0);
   const [subIndex, setSubIndex] = useState(0);
   const [blink, setBlink] = useState(true);
@@ -175,6 +176,7 @@ export default function Hero() {
             aria-labelledby="hero-heading"
           >
             {/* Trust badge */}
+            {availability.open && (
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}
@@ -185,8 +187,9 @@ export default function Hero() {
                 <span className="absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75 animate-ping" />
                 <span className="relative inline-flex rounded-full w-2.5 h-2.5 bg-green-500" />
               </span>
-              <span className="text-sm font-medium text-surface-900/70 dark:text-white/60">Open to remote roles • UTC+6</span>
+              <span className="text-sm font-medium text-surface-900/70 dark:text-white/60">{availability.text} • {profile.timezone}</span>
             </motion.div>
+            )}
 
             {/* Main heading */}
             <div className="space-y-4">
@@ -307,7 +310,7 @@ export default function Hero() {
               className="mt-4 bg-surface-0/60 dark:bg-surface-900/50 backdrop-blur-xl border border-surface-100/40 dark:border-white/10 rounded-2xl p-5 shadow-lg shadow-brand-500/10"
             >
               <div className="grid grid-cols-3 gap-4 text-center">
-                {FACTS.slice(0, 3).map((fact) => (
+                {facts.slice(0, 3).map((fact) => (
                   <div key={fact.label}>
                     <div className="text-xl font-bold text-surface-900 dark:text-white">{fact.value}</div>
                     <div className="text-xs text-surface-900/40 dark:text-white/40 mt-1">{fact.label}</div>

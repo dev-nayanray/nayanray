@@ -91,6 +91,10 @@ export interface Project {
   icon: string;
   gradient: string;
   featured: boolean;
+  slug?: string | null;
+  // Hidden projects stay here but not on the site. Missing means published.
+  published?: boolean;
+  sortOrder?: number;
 }
 
 export interface BlogPost {
@@ -127,6 +131,7 @@ export interface ContactMessage {
   email: string;
   subject: string;
   message: string;
+  isRead?: boolean;
   createdAt?: string;
 }
 
@@ -256,6 +261,15 @@ export const projectsAPI = {
     const response = await api.put(`/admin/projects/${id}`, data);
     return response.data;
   },
+  // Saves the site order: every project id, first to last.
+  reorder: async (ids: number[]): Promise<Project[]> => {
+    const response = await api.put('/admin/projects-order', { ids });
+    return response.data;
+  },
+  setPublished: async (id: number, published: boolean): Promise<Project> => {
+    const response = await api.patch(`/admin/projects/${id}/published`, { published });
+    return response.data;
+  },
   delete: async (id: number): Promise<void> => {
     await api.delete(`/admin/projects/${id}`);
   },
@@ -320,8 +334,55 @@ export const contactsAPI = {
     const response = await api.get('/admin/contacts');
     return response.data;
   },
+  setRead: async (id: number, isRead: boolean): Promise<ContactMessage> => {
+    const response = await api.patch(`/admin/contacts/${id}/read`, { isRead });
+    return response.data;
+  },
+  markAllRead: async (): Promise<void> => {
+    await api.patch('/admin/contacts/read-all');
+  },
   delete: async (id: number): Promise<void> => {
     await api.delete(`/admin/contacts/${id}`);
+  },
+};
+
+/* Site settings — contact details, links, availability, facts and the
+ * resume link shown on nayanray.com. Empty fields keep the site's
+ * built-in values. */
+export interface SiteSettings {
+  name?: string;
+  role?: string;
+  email?: string;
+  phone?: string;
+  location?: string;
+  timezone?: string;
+  whatsapp?: string;
+  telegram?: string;
+  github?: string;
+  linkedin?: string;
+  resumeUrl?: string;
+  availability?: { open?: boolean; text?: string };
+  facts?: { value: string; label: string }[];
+}
+
+export const settingsAPI = {
+  get: async (): Promise<SiteSettings> => {
+    const response = await api.get('/admin/settings');
+    return response.data;
+  },
+  save: async (data: SiteSettings): Promise<SiteSettings> => {
+    const response = await api.put('/admin/settings', data);
+    return response.data;
+  },
+  uploadResume: async (file: File, onProgress?: (percent: number) => void): Promise<{ url: string }> => {
+    const formData = new FormData();
+    formData.append('file', file);
+    const response = await api.post('/admin/upload-resume', formData, {
+      onUploadProgress: (evt) => {
+        if (onProgress && evt.total) onProgress(Math.round((evt.loaded / evt.total) * 100));
+      },
+    });
+    return response.data;
   },
 };
 

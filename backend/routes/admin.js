@@ -5,7 +5,7 @@ import multer from "multer";
 import fs from "fs";
 import path from "path";
 import { authenticateToken, requireAdmin } from "../middleware/auth.js";
-import { upload, UPLOADS_DIR, generateFilename, detectImageType } from "../middleware/upload.js";
+import { upload, uploadPdf, UPLOADS_DIR, generateFilename, detectImageType, isPdf } from "../middleware/upload.js";
 import { sanitizeBlogHtml } from "../lib/sanitize.js";
 import { supabase, SUPABASE_STORAGE_BUCKET, isSupabaseStorageConfigured } from "../lib/supabaseClient.js";
 import Project from "../models/Project.js";
@@ -14,6 +14,8 @@ import Service from "../models/Service.js";
 import ContactMessage from "../models/ContactMessage.js";
 import Proposal, { PROPOSAL_STATUSES } from "../models/Proposal.js";
 import User from "../models/User.js";
+import SiteSetting from "../models/SiteSetting.js";
+import { siteSettingsSchema, SITE_SETTINGS_KEY } from "../lib/siteSettings.js";
 
 const router = express.Router();
 
@@ -94,12 +96,21 @@ const projectSchema = Joi.object({
   icon: Joi.string().required(),
   gradient: Joi.string().required(),
   featured: Joi.boolean().default(false),
+  // No defaults: an edit that leaves these out keeps the saved values.
+  published: Joi.boolean(),
+  sortOrder: Joi.number().integer().min(0).max(100000),
 });
 
 // GET /api/admin/projects
 router.get("/projects", async (req, res) => {
   try {
-    const projects = await Project.findAll({ order: [["id", "DESC"]] });
+    // Same order as the site, so Move up / Move down match what visitors see.
+    const projects = await Project.findAll({
+      order: [
+        ["sortOrder", "ASC"],
+        ["id", "ASC"],
+      ],
+    });
     res.json(projects);
   } catch (error) {
     console.error("Error fetching projects:", error);
@@ -113,6 +124,11 @@ router.post("/projects", async (req, res) => {
     const { error, value } = projectSchema.validate(req.body, { stripUnknown: true });
     if (error) {
       return res.status(400).json({ error: error.details[0].message });
+    }
+    // New projects go to the end of the list unless an order is given.
+    if (value.sortOrder === undefined) {
+      const last = (await Project.max("sortOrder")) || 0;
+      value.sortOrder = last + 10;
     }
     const project = await Project.create(value);
     res.status(201).json(project);
@@ -138,6 +154,57 @@ router.put("/projects/:id", async (req, res) => {
   } catch (error) {
     console.error("Error updating project:", error);
     res.status(500).json({ error: "Failed to update project" });
+  }
+});
+
+// PUT /api/admin/projects-order — body { ids: [3, 1, 2] } sets the site order.
+// Every project must be listed exactly once, so a stale list can't drop one.
+router.put("/projects-order", async (req, res) => {
+  const { error, value } = Joi.object({
+    ids: Joi.array().items(Joi.number().integer().positive()).unique().min(1).max(500).required(),
+  }).validate(req.body);
+  if (error) {
+    return res.status(400).json({ error: error.details[0].message });
+  }
+  try {
+    const existing = await Project.findAll({ attributes: ["id"] });
+    const known = new Set(existing.map((p) => p.id));
+    if (known.size !== value.ids.length || !value.ids.every((id) => known.has(id))) {
+      return res.status(409).json({ error: "The project list changed. Reload and try again." });
+    }
+    await Project.sequelize.transaction(async (transaction) => {
+      for (const [index, id] of value.ids.entries()) {
+        await Project.update({ sortOrder: (index + 1) * 10 }, { where: { id }, transaction });
+      }
+    });
+    const projects = await Project.findAll({
+      order: [
+        ["sortOrder", "ASC"],
+        ["id", "ASC"],
+      ],
+    });
+    res.json(projects);
+  } catch (err) {
+    console.error("Error reordering projects:", err);
+    res.status(500).json({ error: "Failed to save the project order" });
+  }
+});
+
+// PATCH /api/admin/projects/:id/published — body { published: true|false }
+router.patch("/projects/:id/published", async (req, res) => {
+  const { error, value } = Joi.object({ published: Joi.boolean().required() }).validate(req.body);
+  if (error) {
+    return res.status(400).json({ error: error.details[0].message });
+  }
+  try {
+    const [updated] = await Project.update(value, { where: { id: req.params.id } });
+    if (!updated) {
+      return res.status(404).json({ error: "Project not found" });
+    }
+    res.json(await Project.findByPk(req.params.id));
+  } catch (err) {
+    console.error("Error updating project visibility:", err);
+    res.status(500).json({ error: "Failed to update the project" });
   }
 });
 
@@ -315,6 +382,35 @@ router.get("/contacts", async (req, res) => {
   }
 });
 
+// PATCH /api/admin/contacts/read-all — marks every message read.
+router.patch("/contacts/read-all", async (req, res) => {
+  try {
+    const [count] = await ContactMessage.update({ isRead: true }, { where: { isRead: false } });
+    res.json({ updated: count });
+  } catch (err) {
+    console.error("Error marking messages read:", err);
+    res.status(500).json({ error: "Failed to mark messages read" });
+  }
+});
+
+// PATCH /api/admin/contacts/:id/read — body { isRead: true|false }
+router.patch("/contacts/:id/read", async (req, res) => {
+  const { error, value } = Joi.object({ isRead: Joi.boolean().required() }).validate(req.body);
+  if (error) {
+    return res.status(400).json({ error: error.details[0].message });
+  }
+  try {
+    const [updated] = await ContactMessage.update(value, { where: { id: req.params.id } });
+    if (!updated) {
+      return res.status(404).json({ error: "Contact message not found" });
+    }
+    res.json(await ContactMessage.findByPk(req.params.id));
+  } catch (err) {
+    console.error("Error updating message:", err);
+    res.status(500).json({ error: "Failed to update the message" });
+  }
+});
+
 // DELETE /api/admin/contacts/:id
 router.delete("/contacts/:id", async (req, res) => {
   try {
@@ -478,6 +574,75 @@ router.delete("/users/:id", async (req, res) => {
     console.error("Error deleting user:", error);
     res.status(500).json({ error: "Failed to delete user" });
   }
+});
+
+// Site settings
+// GET /api/admin/settings
+router.get("/settings", async (req, res) => {
+  try {
+    const row = await SiteSetting.findByPk(SITE_SETTINGS_KEY);
+    res.json(row?.value || {});
+  } catch (err) {
+    console.error("Error fetching site settings:", err);
+    res.status(500).json({ error: "Failed to fetch site settings" });
+  }
+});
+
+// PUT /api/admin/settings — replaces the saved settings
+router.put("/settings", async (req, res) => {
+  const { error, value } = siteSettingsSchema.validate(req.body, { stripUnknown: true });
+  if (error) {
+    return res.status(400).json({ error: error.details[0].message });
+  }
+  try {
+    await SiteSetting.upsert({ key: SITE_SETTINGS_KEY, value });
+    res.json(value);
+  } catch (err) {
+    console.error("Error saving site settings:", err);
+    res.status(500).json({ error: "Failed to save site settings" });
+  }
+});
+
+// POST /api/admin/upload-resume — PDF upload for the Download resume button.
+router.post("/upload-resume", (req, res) => {
+  uploadPdf.single("file")(req, res, async (err) => {
+    if (err) {
+      if (err instanceof multer.MulterError && err.code === "LIMIT_FILE_SIZE") {
+        return res.status(400).json({ error: "The PDF must be smaller than 10MB" });
+      }
+      return res.status(400).json({ error: err.message || "Upload failed" });
+    }
+    if (!req.file) {
+      return res.status(400).json({ error: "No PDF file provided" });
+    }
+    // Check the file's own bytes, not the browser's claim.
+    if (!isPdf(req.file.buffer)) {
+      return res.status(400).json({ error: "File is not a valid PDF" });
+    }
+
+    const filename = `resume-${generateFilename("application/pdf")}`;
+    try {
+      if (isSupabaseStorageConfigured()) {
+        const { error: uploadError } = await supabase.storage
+          .from(SUPABASE_STORAGE_BUCKET)
+          .upload(filename, req.file.buffer, { contentType: "application/pdf", upsert: false });
+        if (uploadError) {
+          console.error("Supabase Storage resume upload failed:", uploadError.message);
+          return res.status(502).json({ error: `File storage upload failed: ${uploadError.message}` });
+        }
+        const { data } = supabase.storage.from(SUPABASE_STORAGE_BUCKET).getPublicUrl(filename);
+        return res.status(201).json({ url: data.publicUrl, filename });
+      }
+
+      // Local-disk fallback (development only)
+      fs.writeFileSync(path.join(UPLOADS_DIR, filename), req.file.buffer);
+      const url = `${req.protocol}://${req.get("host")}/uploads/${filename}`;
+      return res.status(201).json({ url, filename });
+    } catch (storageErr) {
+      console.error("Resume upload failed:", storageErr);
+      return res.status(500).json({ error: "Upload failed. Please try again." });
+    }
+  });
 });
 
 export default router;

@@ -1,3 +1,4 @@
+import { useSiteSettings, telHref } from "../contexts/SiteSettingsContext";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaEnvelope, FaPhone, FaMapMarkerAlt, FaLinkedin, FaGithub, FaPaperPlane, FaWhatsapp, FaTelegram, FaCheckCircle, FaExclamationTriangle } from "react-icons/fa";
@@ -9,6 +10,7 @@ interface SubmitStatus {
 }
 
 const Contact = () => {
+  const { profile } = useSiteSettings();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -63,29 +65,29 @@ const Contact = () => {
     {
       icon: <FaEnvelope className="w-6 h-6" />,
       label: "Email Address",
-      value: "wpnayanray@gmail.com",
-      link: "mailto:wpnayanray@gmail.com",
+      value: profile.email,
+      link: `mailto:${profile.email}`,
       color: "from-blue-500 to-cyan-500"
     },
     {
       icon: <FaPhone className="w-6 h-6" />,
       label: "Phone Number",
-      value: "+8801981308611",
-      link: "tel:+8801981308611",
+      value: profile.phone,
+      link: telHref(profile.phone),
       color: "from-green-500 to-emerald-500"
     },
     {
       icon: <FaMapMarkerAlt className="w-6 h-6" />,
       label: "Location",
-      value: "Jashore, Bangladesh",
-      link: "https://maps.google.com/?q=Jashore,Bangladesh",
+      value: profile.location,
+      link: `https://maps.google.com/?q=${encodeURIComponent(profile.location)}`,
       color: "from-purple-500 to-pink-500"
     },
     {
       icon: <FaWhatsapp className="w-6 h-6" />,
       label: "WhatsApp",
-      value: "+8801981308611",
-      link: "https://wa.me/8801981308611",
+      value: profile.phone,
+      link: profile.whatsapp,
       color: "from-green-500 to-teal-500"
     }
   ];
@@ -94,25 +96,25 @@ const Contact = () => {
     {
       icon: <FaLinkedin className="w-5 h-5" />,
       label: "LinkedIn",
-      url: "https://www.linkedin.com/in/dev-nayanray",
+      url: profile.linkedin,
       color: "hover:bg-blue-600 hover:text-white"
     },
     {
       icon: <FaGithub className="w-5 h-5" />,
       label: "GitHub",
-      url: "https://github.com/dev-nayanray",
+      url: profile.github,
       color: "hover:bg-gray-800 hover:text-white"
     },
     {
       icon: <FaTelegram className="w-5 h-5" />,
       label: "Telegram",
-      url: "https://t.me/nayanray",
+      url: profile.telegram,
       color: "hover:bg-blue-500 hover:text-white"
     },
     {
       icon: <FaEnvelope className="w-5 h-5" />,
       label: "Email",
-      url: "mailto:wpnayanray@gmail.com",
+      url: `mailto:${profile.email}`,
       color: "hover:bg-red-500 hover:text-white"
     }
   ];

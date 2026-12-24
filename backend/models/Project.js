@@ -58,6 +58,18 @@ const Project = sequelize.define("Project", {
     type: DataTypes.BOOLEAN,
     defaultValue: false,
   },
+  // Hidden projects stay in the admin panel but not on the site.
+  published: {
+    type: DataTypes.BOOLEAN,
+    allowNull: false,
+    defaultValue: true,
+  },
+  // Lower numbers show first on the site; ties fall back to id order.
+  sortOrder: {
+    type: DataTypes.INTEGER,
+    allowNull: false,
+    defaultValue: 0,
+  },
 });
 
 export default Project;

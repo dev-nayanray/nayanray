@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { FACTS } from "../data/profile";
+import { useSiteSettings } from "../contexts/SiteSettingsContext";
 import {
   FaWordpress, FaReact, FaNodeJs, FaPhp, FaJs, FaHtml5, FaCss3Alt,
   FaGitAlt, FaDocker, FaAws, FaFigma,
@@ -47,9 +47,10 @@ const STAT_COLORS = [
   "from-amber-500 to-orange-600",
   "from-emerald-500 to-teal-600",
 ];
-const stats = FACTS.map((fact, i) => ({ number: fact.value, label: fact.label, color: STAT_COLORS[i % STAT_COLORS.length] }));
 
 const Brand = () => {
+  const { facts } = useSiteSettings();
+  const stats = facts.map((fact, i) => ({ number: fact.value, label: fact.label, color: STAT_COLORS[i % STAT_COLORS.length] }));
   return (
     <section
       id="brands"
