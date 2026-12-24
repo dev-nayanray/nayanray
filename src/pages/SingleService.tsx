@@ -1,4 +1,6 @@
 import { useParams, useNavigate, Link } from "react-router-dom";
+import { useProjects } from "../hooks/useContent";
+import { keyOf } from "../data/content";
 import { useSeo } from "../hooks/useSeo";
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
@@ -8,7 +10,7 @@ import {
   FaTelegram, FaRobot, FaCreditCard,
 } from "react-icons/fa";
 import api from "../services/api";
-import { realServices, realProjects, SERVICES } from "../data/services";
+import { realServices, SERVICES } from "../data/services";
 import ProposalForm from "../components/ProposalForm";
 
 interface Service {
@@ -17,14 +19,6 @@ interface Service {
   description: string;
   icon: string;
   features: string[];
-}
-
-interface RelatedProject {
-  id: number;
-  title: string;
-  images: string[];
-  category: string;
-  gradient: string;
 }
 
 const getIconComponent = (iconName: string) => {
@@ -63,7 +57,8 @@ const SingleService = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const [service, setService] = useState<Service | null>(null);
-  const [relatedProjects, setRelatedProjects] = useState<RelatedProject[]>([]);
+  const { projects } = useProjects();
+  const relatedProjects = projects.slice(0, 3);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -95,18 +90,6 @@ const SingleService = () => {
     };
     fetchService();
   }, [id]);
-
-  useEffect(() => {
-    const fetchRelatedProjects = async () => {
-      try {
-        const response = await api.get("/projects");
-        setRelatedProjects(realProjects(response.data as RelatedProject[]).filter((p) => p.images?.length).slice(0, 3));
-      } catch (err) {
-        console.error("Failed to fetch related projects:", err);
-      }
-    };
-    fetchRelatedProjects();
-  }, []);
 
   if (loading) {
     return (
@@ -217,7 +200,7 @@ const SingleService = () => {
             <div className="grid md:grid-cols-3 gap-6">
               {relatedProjects.map((project, index) => (
                 <motion.div
-                  key={project.id}
+                  key={keyOf(project)}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
@@ -236,7 +219,7 @@ const SingleService = () => {
                     </p>
                     <h3 className="font-semibold text-surface-900 dark:text-white mb-3">{project.title}</h3>
                     <Link
-                      to={`/projects/${project.id}`}
+                      to={`/projects/${keyOf(project)}`}
                       className="inline-flex items-center gap-2 text-sm font-medium text-brand-600 dark:text-brand-300 hover:text-brand-800 dark:hover:text-brand-200"
                     >
                       View project <FaExternalLinkAlt className="w-3 h-3" />

@@ -1,111 +1,37 @@
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { FaExternalLinkAlt, FaGithub, FaCode, FaMobile, FaShoppingCart, FaCube, FaChartLine, FaArrowLeft, FaCalendar, FaUser } from "react-icons/fa";
 import { motion } from "framer-motion";
-import { useState, useEffect } from "react";
-import api from "../services/api";
+import { useMemo } from "react";
+import { findByKey, keyOf } from "../data/content";
+import { PROFILE } from "../data/profile";
+import { usePosts, useProjects } from "../hooks/useContent";
 import { useSeo } from "../hooks/useSeo";
 import Premium from "../components/Premium";
 import ProjectGallery from "../components/ui/ProjectGallery";
-import { RETIRED_PROJECT_TITLES } from "../data/services";
-
-interface Project {
-  id: number;
-  title: string;
-  description: string;
-  images: string[];
-  liveLink: string;
-  githubLink: string;
-  technologies: string[];
-  category: string;
-  icon: string;
-  gradient: string;
-  featured: boolean;
-  createdAt: string;
-  updatedAt: string;
-}
-
-interface BlogPost {
-  id: number;
-  title: string;
-  date: string;
-  author: string;
-  excerpt: string;
-  image: string;
-  readTime: string;
-  category: string;
-  tags: string[];
-  createdAt: string;
-  updatedAt: string;
-}
 
 const SingleProject = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const [project, setProject] = useState<Project | null>(null);
-  const [relatedBlogPosts, setRelatedBlogPosts] = useState<BlogPost[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const { projects, settled } = useProjects();
+  const { posts } = usePosts();
+  const project = findByKey(projects, id);
+  const loading = !project && !settled;
+
+  const relatedBlogPosts = useMemo(() => {
+    if (!project) return [];
+    const tech = project.technologies.map((t) => t.toLowerCase());
+    const about = posts.filter((p) => project.slug && p.content?.includes(`/projects/${project.slug}"`));
+    const similar = posts.filter((p) => !about.includes(p) && p.tags?.some((tag) => tech.includes(tag.toLowerCase())));
+    return [...about, ...similar].slice(0, 3);
+  }, [project, posts]);
 
   useSeo({
     title: project ? `${project.title} — Project Case Study | Nayan Ray` : "Project — Nayan Ray",
     description: project?.description || "View this web development project case study by Nayan Ray.",
-    canonical: id ? `/projects/${id}` : "/projects",
-    keywords: project?.technologies || [],
+    canonical: project ? `/projects/${keyOf(project)}` : "/projects",
+    keywords: project?.technologies,
+    ogImage: project?.images[0] ? new URL(project.images[0], PROFILE.website).href : undefined,
   });
-
-  useEffect(() => {
-    const fetchProject = async () => {
-      if (!id) return;
-
-      try {
-        setLoading(true);
-        const response = await api.get(`/projects/${id}`);
-        if (RETIRED_PROJECT_TITLES.includes(String(response.data?.title ?? "").trim())) {
-          setError("Project not found");
-        } else {
-          setProject(response.data);
-        }
-      } catch (err) {
-        console.error("Failed to fetch project:", err);
-        setError("Project not found");
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchProject();
-  }, [id]);
-
-  useEffect(() => {
-    if (project) {
-      const fetchRelatedBlogPosts = async () => {
-        try {
-          const response = await api.get("/blog");
-          const allBlogPosts = response.data;
-
-          // Filter related blog posts based on category and technologies
-          const related = allBlogPosts.filter((post: BlogPost) => {
-            // Match by category
-            if (post.category.toLowerCase() === project.category.toLowerCase()) {
-              return true;
-            }
-            // Match by technologies/tags
-            return post.tags.some((tag: string) =>
-              project.technologies.some((tech: string) =>
-                tag.toLowerCase().includes(tech.toLowerCase()) ||
-                tech.toLowerCase().includes(tag.toLowerCase())
-              )
-            );
-          }).slice(0, 3); // Limit to 3 related blog posts
-          setRelatedBlogPosts(related);
-        } catch (err) {
-          console.error("Failed to fetch blog posts:", err);
-        }
-      };
-
-      fetchRelatedBlogPosts();
-    }
-  }, [project]);
 
   const getIconComponent = (iconName: string) => {
     switch (iconName) {
@@ -127,11 +53,11 @@ const SingleProject = () => {
     );
   }
 
-  if (error || !project) {
+  if (!project) {
     return (
       <div className="max-w-4xl mx-auto py-32 text-center px-4">
         <h2 className="text-3xl font-bold mb-4 text-surface-900 dark:text-white">Project Not Found</h2>
-        <p className="mb-8 text-surface-900/60 dark:text-white/50">{error || "The project you are looking for does not exist."}</p>
+        <p className="mb-8 text-surface-900/60 dark:text-white/50">The project you are looking for does not exist.</p>
         <button
           onClick={() => navigate(-1)}
           className="px-6 py-3 bg-brand-600 text-white rounded-lg hover:bg-brand-700 transition"
@@ -210,6 +136,7 @@ const SingleProject = () => {
             </div>
 
             <div className="flex gap-4">
+              {project.liveLink && project.liveLink !== "#" && (
               <motion.a
                 href={project.liveLink}
                 target="_blank"
@@ -220,7 +147,9 @@ const SingleProject = () => {
               >
                 <FaExternalLinkAlt /> Live Demo
               </motion.a>
+              )}
 
+              {project.githubLink && project.githubLink !== "#" && (
               <motion.a
                 href={project.githubLink}
                 target="_blank"
@@ -231,6 +160,7 @@ const SingleProject = () => {
               >
                 <FaGithub /> View Code
               </motion.a>
+              )}
             </div>
 
             {/* Related Blog Posts Section */}
@@ -240,7 +170,7 @@ const SingleProject = () => {
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {relatedBlogPosts.map((post, index) => (
                     <motion.div
-                      key={post.id}
+                      key={keyOf(post)}
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -250,7 +180,7 @@ const SingleProject = () => {
                         src={post.image}
                         alt={post.title}
                         loading="lazy"
-                        className="w-full h-32 object-cover"
+                        className="w-full aspect-[16/10] object-cover object-top"
                       />
                       <div className="p-4">
                         <h4 className="font-semibold text-lg mb-2 text-surface-900 dark:text-white">{post.title}</h4>
@@ -263,7 +193,7 @@ const SingleProject = () => {
                           {post.author}
                         </div>
                         <Link
-                          to={`/blog/${post.id}`}
+                          to={`/blog/${keyOf(post)}`}
                           className="inline-flex items-center gap-2 text-brand-600 dark:text-brand-300 hover:text-brand-800 dark:hover:text-brand-200 font-medium text-sm"
                         >
                           Read Article <FaExternalLinkAlt className="w-3 h-3" />

@@ -2,48 +2,14 @@ import React from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { FaCalendar, FaUser, FaClock, FaTags, FaArrowLeft, FaExternalLinkAlt, FaShare } from "react-icons/fa";
 import { motion } from "framer-motion";
-import { useState, useEffect } from "react";
-import api from "../services/api";
+import DOMPurify from "dompurify";
+import { useMemo } from "react";
+import { findByKey, keyOf } from "../data/content";
+import { PROFILE } from "../data/profile";
+import { usePosts, useProjects } from "../hooks/useContent";
 import { useSeo } from "../hooks/useSeo";
 import Premium from "../components/Premium";
 import BlogSidebar from "../components/BlogSidebar";
-
-// Define TypeScript interfaces
-interface BlogPost {
-  id: number;
-  title: string;
-  date: string;
-  author: string;
-  excerpt: string;
-  image: string;
-  readTime: string;
-  category: string;
-  tags: string[];
-  createdAt: string;
-  updatedAt: string;
-  content?: string;
-  metaTitle?: string;
-  metaDescription?: string;
-  slug?: string;
-  status?: string;
-  featured?: boolean;
-}
-
-interface Project {
-  id: number;
-  title: string;
-  description: string;
-  images: string[];
-  liveLink: string;
-  githubLink: string;
-  technologies: string[];
-  category: string;
-  icon: string;
-  gradient: string;
-  featured: boolean;
-  createdAt: string;
-  updatedAt: string;
-}
 
 // Error Boundary Component (Class Component)
 class ErrorBoundary extends React.Component<{ children: React.ReactNode }, { hasError: boolean }> {
@@ -121,94 +87,39 @@ const BlogPostSkeleton = () => (
 const SingleBlogPost = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const [post, setPost] = useState<BlogPost | null>(null);
-  const [relatedProjects, setRelatedProjects] = useState<Project[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const { posts, settled } = usePosts();
+  const { projects } = useProjects();
+  const post = findByKey(posts, id);
+  const loading = !post && !settled;
+
+  // The API already strips unsafe HTML. Cleaning it here too covers posts
+  // saved before that check existed.
+  const html = useMemo(() => (post?.content ? DOMPurify.sanitize(post.content) : ""), [post?.content]);
+
+  const relatedProjects = useMemo(() => {
+    if (!post) return [];
+    const body = post.content || "";
+    const tags = (post.tags || []).map((tag) => tag.toLowerCase());
+    const mentioned = projects.filter((p) => p.slug && body.includes(`/projects/${p.slug}"`));
+    const similar = projects.filter(
+      (p) => !mentioned.includes(p) && p.technologies.some((tech) => tags.includes(tech.toLowerCase())),
+    );
+    return [...mentioned, ...similar].slice(0, 2);
+  }, [post, projects]);
 
   // SEO — uses metaTitle/metaDescription from the blog post if available,
   // falls back to title/excerpt. Updates document head on every post change.
   useSeo({
     title: post?.metaTitle || post?.title || "Blog Post — Nayan Ray",
     description: post?.metaDescription || post?.excerpt || "Read this blog post on Nayan Ray's portfolio.",
-    canonical: id ? `/blog/${id}` : "/blog",
-    keywords: post?.tags || [],
+    canonical: post ? `/blog/${keyOf(post)}` : "/blog",
+    keywords: post?.tags,
+    ogImage: post ? new URL(post.image, PROFILE.website).href : undefined,
     ogType: "article",
   });
 
   // Safe tags array with fallback
   const tags = Array.isArray(post?.tags) ? post.tags : [];
-
-  useEffect(() => {
-    const fetchBlogPost = async () => {
-      if (!id) {
-        setError("Invalid blog post ID");
-        setLoading(false);
-        return;
-      }
-
-      try {
-        setLoading(true);
-        setError(null);
-        const response = await api.get(`/blog/${id}`);
-
-        // Ensure tags is always an array and validate response structure
-        const postData = {
-          ...response.data,
-          tags: Array.isArray(response.data.tags) ? response.data.tags : []
-        };
-
-        setPost(postData);
-      } catch (err) {
-        console.error("Failed to fetch blog post:", err);
-        setError("Blog post not found or failed to load");
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchBlogPost();
-  }, [id]);
-
-  useEffect(() => {
-    if (post) {
-      const fetchRelatedProjects = async () => {
-        try {
-          const response = await api.get("/projects");
-          const allProjects = response.data;
-
-          // Enhanced filtering with safety checks
-          const related = allProjects.filter((project: Project) => {
-            // Safe category comparison
-            const postCategory = post.category?.toLowerCase() || '';
-            const projectCategory = project.category?.toLowerCase() || '';
-
-            if (postCategory && projectCategory && projectCategory === postCategory) {
-              return true;
-            }
-
-            // Safe tag/technology matching
-            const projectTech = Array.isArray(project.technologies) ? project.technologies : [];
-            const postTags = Array.isArray(post.tags) ? post.tags : [];
-
-            return projectTech.some((tech: string) =>
-              postTags.some((tag: string) =>
-                tag?.toLowerCase().includes(tech?.toLowerCase()) ||
-                tech?.toLowerCase().includes(tag?.toLowerCase())
-              )
-            );
-          }).slice(0, 3);
-
-          setRelatedProjects(related);
-        } catch (err) {
-          console.error("Failed to fetch projects:", err);
-          setRelatedProjects([]); // Ensure it's always an array
-        }
-      };
-
-      fetchRelatedProjects();
-    }
-  }, [post]);
 
   // Loading state
   if (loading) {
@@ -216,7 +127,7 @@ const SingleBlogPost = () => {
   }
 
   // Error state
-  if (error || !post) {
+  if (!post) {
     return (
       <div className="max-w-4xl mx-auto py-20 px-4 text-center">
         <motion.div
@@ -231,7 +142,7 @@ const SingleBlogPost = () => {
           </div>
           <h2 className="text-3xl font-bold text-surface-900 dark:text-white mb-4">Blog Post Not Found</h2>
           <p className="text-lg text-surface-900/60 dark:text-white/50 mb-8 max-w-md mx-auto">
-            {error || "The blog post you're looking for doesn't exist or may have been moved."}
+            {"The blog post you're looking for doesn't exist or may have been moved."}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <motion.button
@@ -376,12 +287,12 @@ const SingleBlogPost = () => {
                   transition={{ delay: 0.6, duration: 0.6 }}
                   src={post.image}
                   alt={post.title}
-                  className="w-full rounded-2xl mb-12 object-cover max-h-96 shadow-xl"
+                  className="w-full rounded-2xl mb-12 aspect-[16/10] object-cover object-top shadow-xl"
                   loading="eager"
                 />
 
                 {/* Excerpt */}
-                <motion.div
+                {html && <motion.div
                   className="prose prose-lg max-w-none mb-12"
                   initial={{ y: 10, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
@@ -390,7 +301,7 @@ const SingleBlogPost = () => {
                   <p className="text-xl leading-relaxed bg-gradient-to-r from-surface-900 to-surface-900/70 dark:from-white dark:to-white/70 bg-clip-text text-transparent font-medium">
                     {post.excerpt}
                   </p>
-                </motion.div>
+                </motion.div>}
 
                 {/* Tags */}
                 {tags.length > 0 && (
@@ -412,38 +323,18 @@ const SingleBlogPost = () => {
                   </motion.div>
                 )}
 
-                {/* Article Content — renders post.content from the API.
-                    If the backend doesn't provide content (older seed data),
-                    falls back to the excerpt expanded into a readable intro
-                    instead of shipping Lorem ipsum placeholders. */}
+                {/* Article content */}
                 <motion.div
                   className="prose prose-lg max-w-none mb-12"
                   initial={{ y: 10, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
                   transition={{ delay: 0.9 }}
                 >
-                  {post.content ? (
-                    <div
-                      className="text-surface-900/70 dark:text-white/60 leading-relaxed"
-                      dangerouslySetInnerHTML={{ __html: post.content }}
-                    />
+                  {html ? (
+                    <div className="article-body" dangerouslySetInnerHTML={{ __html: html }} />
                   ) : (
-                    <>
-                      <h2 className="text-2xl font-bold text-surface-900 dark:text-white mb-4">
-                        Overview
-                      </h2>
-                      <p className="text-surface-900/70 dark:text-white/60 leading-relaxed mb-6">
-                        {post.excerpt}
-                      </p>
-                      <p className="text-surface-900/70 dark:text-white/60 leading-relaxed">
-                        This article is part of the {post.category} series. The full
-                        body content will be available once it's published in the
-                        admin panel. The excerpt above gives you a preview of what's
-                        covered — check back soon for the complete write-up, or
-                        reach out via the contact form if you'd like to discuss
-                        this topic in more detail.
-                      </p>
-                    </>
+                    // Older posts were saved with the whole article in the excerpt.
+                    <div className="article-body whitespace-pre-line">{post.excerpt}</div>
                   )}
                 </motion.div>
 
@@ -459,7 +350,7 @@ const SingleBlogPost = () => {
                     <div className="grid md:grid-cols-2 gap-6">
                       {relatedProjects.map((project, index) => (
                         <motion.div
-                          key={project.id}
+                          key={keyOf(project)}
                           initial={{ opacity: 0, y: 20 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -494,7 +385,7 @@ const SingleBlogPost = () => {
                               )}
                             </div>
                             <Link
-                              to={`/projects/${project.id}`}
+                              to={`/projects/${keyOf(project)}`}
                               className="inline-flex items-center gap-2 text-brand-600 dark:text-brand-300 hover:text-brand-800 dark:hover:text-brand-200 font-semibold text-sm group"
                             >
                               View Project
@@ -516,14 +407,14 @@ const SingleBlogPost = () => {
                 >
                   <div className="flex items-start gap-4">
                     <img
-                      src={post.image}
+                      src="/profile.jpg"
                       alt={post.author}
                       className="w-16 h-16 rounded-full object-cover flex-shrink-0"
                     />
                     <div>
                       <h4 className="font-semibold text-lg text-surface-900 dark:text-white mb-2">About {post.author}</h4>
                       <p className="text-surface-900/60 dark:text-white/50 text-sm leading-relaxed">
-                        {post.author} is a passionate developer and writer who loves sharing knowledge about technology, design, and innovation. With years of experience in the field, they strive to create meaningful content that helps others grow.
+                        {PROFILE.role} in {PROFILE.location}, building WooCommerce plugins, web apps and AI tools. These articles come from projects I have worked on.
                       </p>
                     </div>
                   </div>
@@ -538,7 +429,7 @@ const SingleBlogPost = () => {
               transition={{ delay: 0.4, duration: 0.6 }}
               className="lg:col-span-1"
             >
-              <BlogSidebar currentPostId={post.id} />
+              <BlogSidebar currentPostKey={keyOf(post)} />
             </motion.aside>
           </div>
         </div>

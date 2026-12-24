@@ -1,0 +1,277 @@
+[
+  {
+    "slug": "markhubs-store-manager-for-telegram",
+    "title": "Markhubs Store Manager for Telegram",
+    "description": "A free plugin on WordPress.org that connects a WooCommerce store to a Telegram bot. Customers browse products, place orders and track them inside Telegram, and the store owner gets a message for every new order. It has 25 bot commands, one-click webhook setup and support for WooCommerce High-Performance Order Storage.",
+    "images": [
+      "/work/markhubs-telegram-1.webp",
+      "/work/markhubs-telegram-2.webp"
+    ],
+    "liveLink": "https://wordpress.org/plugins/markhubs-store-manager-for-telegram/",
+    "githubLink": "https://github.com/dev-nayanray/markhubs-store-manager-for-telegram",
+    "technologies": [
+      "PHP",
+      "WordPress",
+      "WooCommerce",
+      "Telegram Bot API"
+    ],
+    "category": "WordPress Plugin",
+    "icon": "FaShoppingCart",
+    "gradient": "from-sky-500 to-blue-600",
+    "featured": true
+  },
+  {
+    "slug": "codsure",
+    "title": "CODSure",
+    "description": "Cash-on-delivery confirmation and fraud protection for WooCommerce. New COD orders are held until the buyer confirms with one tap or a WhatsApp message, and each order gets a 0–100 risk score from the store's own history. It is made of a WordPress plugin, a hosted service and a dashboard for staff.",
+    "images": [
+      "/work/codsure-1.webp",
+      "/work/codsure-2.webp"
+    ],
+    "liveLink": "",
+    "githubLink": "https://github.com/dev-nayanray/codsure",
+    "technologies": [
+      "Cloudflare Workers",
+      "Hono",
+      "D1",
+      "React",
+      "PHP"
+    ],
+    "category": "WooCommerce / SaaS",
+    "icon": "FaShoppingCart",
+    "gradient": "from-emerald-500 to-teal-600",
+    "featured": true
+  },
+  {
+    "slug": "ytauto-studio",
+    "title": "ytauto Studio",
+    "description": "A desktop app for Windows and Mac that takes a YouTube video from topic research to a scheduled upload. It writes and voices the script, builds the video, scores title and thumbnail options, and holds anything that fails its quality checks for a person to review.",
+    "images": [
+      "/work/ytauto-1.webp"
+    ],
+    "liveLink": "https://nayanray.com/ytauto/",
+    "githubLink": "",
+    "technologies": [
+      "Python",
+      "FFmpeg",
+      "LLM APIs",
+      "YouTube API"
+    ],
+    "category": "AI / Desktop App",
+    "icon": "FaCode",
+    "gradient": "from-fuchsia-500 to-violet-600",
+    "featured": true
+  },
+  {
+    "slug": "student-visa-management-system",
+    "title": "SVMS: Student Visa Management System",
+    "description": "A platform for student visa consultancies that follows each student from first enquiry through counseling, university application, documents and visa decision. Staff work in an admin panel with roles and audit logs, and students follow their case in an installable mobile app.",
+    "images": [
+      "/work/svms-1.webp"
+    ],
+    "liveLink": "https://svms-ten.vercel.app",
+    "githubLink": "https://github.com/dev-nayanray/svms",
+    "technologies": [
+      "Next.js",
+      "TypeScript",
+      "MongoDB",
+      "Prisma",
+      "Tailwind CSS"
+    ],
+    "category": "Web Application",
+    "icon": "FaChartLine",
+    "gradient": "from-amber-500 to-yellow-600",
+    "featured": true
+  },
+  {
+    "slug": "unisphere",
+    "title": "UniSphere",
+    "description": "University management and a virtual classroom behind one login. Teachers run classes, assignments and quizzes, and those grades flow into official results so marks are never typed twice. It also covers course registration, attendance, fees and transcripts. Built as a 7th-semester university project.",
+    "images": [
+      "/work/unisphere-1.webp",
+      "/work/unisphere-2.webp",
+      "/work/unisphere-3.webp"
+    ],
+    "liveLink": "",
+    "githubLink": "https://github.com/dev-nayanray/unisphere",
+    "technologies": [
+      "Laravel 12",
+      "React 19",
+      "MySQL",
+      "Tailwind CSS",
+      "Docker"
+    ],
+    "category": "Education",
+    "icon": "FaCode",
+    "gradient": "from-indigo-500 to-violet-600",
+    "featured": true
+  },
+  {
+    "slug": "davance-resolve",
+    "title": "Davance Resolve",
+    "description": "An AI-assisted production pipeline for DaVinci Resolve. Specialist agents plan the edit, color, sound and delivery, while a fixed workflow engine decides what runs next. The owner approves every critical step, and footage without a recorded licence never reaches a render. In active development.",
+    "images": [
+      "/work/davance-1.webp",
+      "/work/davance-2.webp",
+      "/work/davance-3.webp"
+    ],
+    "liveLink": "",
+    "githubLink": "https://github.com/dev-nayanray/davance-resolve",
+    "technologies": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Redis",
+      "Next.js"
+    ],
+    "category": "AI / Video Production",
+    "icon": "FaCube",
+    "gradient": "from-slate-600 to-blue-700",
+    "featured": true
+  },
+  {
+    "slug": "godevs-blocks",
+    "title": "GoDevs Blocks",
+    "description": "A library of 36 Gutenberg blocks and 41 ready-made patterns for WordPress, built on CSS design tokens. Styles for each page are compiled into one cached CSS file, and there is no jQuery.",
+    "images": [
+      "/work/goblocks-1.webp",
+      "/work/goblocks-2.webp",
+      "/work/goblocks-3.webp"
+    ],
+    "liveLink": "",
+    "githubLink": "https://github.com/dev-nayanray/goblocks",
+    "technologies": [
+      "TypeScript",
+      "React",
+      "PHP",
+      "Gutenberg"
+    ],
+    "category": "WordPress Plugin",
+    "icon": "FaCube",
+    "gradient": "from-violet-500 to-indigo-600",
+    "featured": false
+  },
+  {
+    "slug": "cartiva",
+    "title": "Cartiva",
+    "description": "A free WooCommerce block theme made entirely for the Site Editor, with no page builder and no jQuery. It includes live product search, four style variations, starter homepages for different kinds of shop and a distraction-free checkout.",
+    "images": [
+      "/work/cartiva-1.webp"
+    ],
+    "liveLink": "",
+    "githubLink": "https://github.com/dev-nayanray/cartiva",
+    "technologies": [
+      "PHP",
+      "WordPress",
+      "WooCommerce",
+      "JavaScript"
+    ],
+    "category": "WooCommerce Theme",
+    "icon": "FaShoppingCart",
+    "gradient": "from-blue-500 to-indigo-600",
+    "featured": false
+  },
+  {
+    "slug": "medicore",
+    "title": "MediCore",
+    "description": "A hospital management system written in plain PHP with its own small MVC core and no Composer packages. It covers patients, appointments, consultations, billing, pharmacy, laboratory, admissions and beds, with a role for each kind of staff and an audit trail.",
+    "images": [
+      "/work/medicore-1.webp"
+    ],
+    "liveLink": "",
+    "githubLink": "https://github.com/dev-nayanray/medicore",
+    "technologies": [
+      "PHP 8",
+      "MySQL",
+      "Tailwind CSS",
+      "Alpine.js",
+      "Chart.js"
+    ],
+    "category": "Healthcare",
+    "icon": "FaChartLine",
+    "gradient": "from-cyan-500 to-blue-600",
+    "featured": false
+  },
+  {
+    "slug": "z-crm",
+    "title": "Z-CRM",
+    "description": "One dashboard for website, WooCommerce and offline orders, with stock, purchases, payments, expenses and profit and loss. Stock is kept as a ledger of movements, and each order line stores the price and cost at the time of sale so old profit figures never change.",
+    "images": [
+      "/work/zcrm-1.webp"
+    ],
+    "liveLink": "",
+    "githubLink": "https://github.com/dev-nayanray/zcrm",
+    "technologies": [
+      "Next.js",
+      "TypeScript",
+      "Prisma",
+      "MongoDB",
+      "Tailwind CSS"
+    ],
+    "category": "Business Software",
+    "icon": "FaChartLine",
+    "gradient": "from-orange-500 to-rose-500",
+    "featured": false
+  },
+  {
+    "slug": "adnexus",
+    "title": "AdNexus",
+    "description": "A cost-per-action affiliate network with separate portals for affiliates, advertisers and admins. A dedicated tracking service handles clicks and postbacks, and background workers take care of retries, fraud scans and payout batches.",
+    "images": [
+      "/work/adnexus-1.webp"
+    ],
+    "liveLink": "https://adnexus-marketing-site.vercel.app",
+    "githubLink": "https://github.com/dev-nayanray/adnexus",
+    "technologies": [
+      "Next.js",
+      "NestJS",
+      "Fastify",
+      "BullMQ",
+      "TypeScript"
+    ],
+    "category": "Affiliate Platform",
+    "icon": "FaChartLine",
+    "gradient": "from-violet-600 to-fuchsia-600",
+    "featured": false
+  },
+  {
+    "slug": "clientflow",
+    "title": "ClientFlow",
+    "description": "A client acquisition tool for freelancers. It finds leads, drafts outreach emails that you approve before sending, and tracks each client on a kanban board through to projects and invoices.",
+    "images": [
+      "/work/clientflow-1.webp"
+    ],
+    "liveLink": "https://clientflow-beta.vercel.app",
+    "githubLink": "https://github.com/dev-nayanray/clientflow",
+    "technologies": [
+      "React",
+      "Vite",
+      "Supabase",
+      "Stripe"
+    ],
+    "category": "SaaS",
+    "icon": "FaCode",
+    "gradient": "from-indigo-500 to-pink-500",
+    "featured": false
+  },
+  {
+    "slug": "ailico",
+    "title": "Ailico",
+    "description": "An editorial site for AI tools, software reviews and practical guides. It is fully static, with no server or database, and an automated check covers internal links, metadata, structured data and leaked drafts before each release.",
+    "images": [
+      "/work/ailico-1.webp"
+    ],
+    "liveLink": "https://ailico.top",
+    "githubLink": "https://github.com/dev-nayanray/Ailico",
+    "technologies": [
+      "Astro",
+      "MDX",
+      "TypeScript",
+      "Cloudflare"
+    ],
+    "category": "Content Site",
+    "icon": "FaCode",
+    "gradient": "from-lime-500 to-emerald-600",
+    "featured": false
+  }
+]

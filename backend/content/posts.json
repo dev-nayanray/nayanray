@@ -1,0 +1,124 @@
+[
+  {
+    "slug": "score-cash-on-delivery-orders-for-fraud-risk",
+    "title": "How I Score Cash-on-Delivery Orders for Fraud Risk",
+    "date": "2026-12-24",
+    "author": "Nayan Ray",
+    "excerpt": "A refused parcel costs the store shipping both ways. Here is the scoring system I built into CODSure to spot risky orders before they ship.",
+    "content": "<p>With cash on delivery, the buyer risks nothing by placing an order. If they refuse the parcel at the door, the store has already paid the courier to send it and pays again to get it back.</p>\n<p>I built <a href=\"/projects/codsure\">CODSure</a> to deal with this in two steps: ask every buyer to confirm, and give each order a risk score so staff know which ones need a closer look.</p>\n<h2>Rules instead of machine learning</h2>\n<p>A single store doesn't have enough refused orders to train a useful model. It also needs an answer to \"why was this order flagged?\" that a shop assistant can read. So the score is a plain function: it adds points for each warning sign and records the reason next to them.</p>\n<table><thead><tr><th scope=\"col\">Signal</th><th scope=\"col\">Points</th></tr></thead><tbody>\n<tr><td>Phone, email or IP is on the store's blocklist</td><td>100, blocked</td></tr>\n<tr><td>Phone number is invalid</td><td>+30</td></tr>\n<tr><td>Phone number looks fake</td><td>+25</td></tr>\n<tr><td>This phone refused a delivery before</td><td>+25 each, up to 50</td></tr>\n<tr><td>More orders from this phone in the last 24 hours</td><td>+15 each, up to 30</td></tr>\n<tr><td>Junk address, such as \"asdf\"</td><td>up to +25</td></tr>\n<tr><td>Order is over three times the store's average</td><td>+10</td></tr>\n<tr><td>Earlier orders were delivered and paid</td><td>−10 each, up to −30</td></tr></tbody></table>\n<p>Below 30 is low risk, 30 to 59 is medium, and 60 or more is high.</p>\n<h2>Good history has to count too</h2>\n<p>The last row matters as much as the others. Without it, a loyal customer who places a large order looks more suspicious than a stranger. The credit only applies when that phone number has never refused a parcel, so a few successful orders can't hide a refusal.</p>\n<p>Being a new customer adds 5 points. That is enough to show up in the reasons, but not enough to change the outcome.</p>\n<h2>The store teaches the system</h2>\n<p>When a parcel comes back, staff mark the order as refused. The next order from that phone number starts with 25 points. History stays inside each store and is never shared with others. Phone numbers, emails and addresses are stored as keyed hashes, plus the last four digits of the phone so staff can recognise it.</p>\n<h2>What happens if the service is down</h2>\n<p>The plugin lets orders through as normal. Losing a sale because a fraud checker is offline would be worse than the problem it solves. I would make the same choice for any tool that sits between a customer and a checkout.</p>\n<h2>If you want to try this yourself</h2>\n<p>You can start without any software. Export your last few months of refused orders and look for repeated phone numbers. Confirming those by phone before shipping is the simplest version of this system. The full scoring code is in the <a href=\"https://github.com/dev-nayanray/codsure\">CODSure repository</a>.</p>",
+    "image": "/work/codsure-2.webp",
+    "readTime": "2 min read",
+    "category": "WooCommerce",
+    "tags": [
+      "WooCommerce",
+      "Fraud Prevention",
+      "Cloudflare Workers"
+    ],
+    "metaTitle": "How I Score Cash-on-Delivery Orders for Fraud Risk",
+    "metaDescription": "The rules behind CODSure: how a WooCommerce store can score cash-on-delivery orders from 0 to 100 using its own order history.",
+    "status": "published",
+    "featured": false
+  },
+  {
+    "slug": "ai-agents-that-ask-before-they-act",
+    "title": "AI Agents That Ask Before They Act",
+    "date": "2026-12-24",
+    "author": "Nayan Ray",
+    "excerpt": "Letting an AI model decide what happens next makes a system hard to trust. In Davance Resolve the model does the work, ordinary code controls the order, and a person approves the result.",
+    "content": "<p>Making a video in DaVinci Resolve takes many steps, and a mistake early on means redoing the ones after it. I'm building <a href=\"/projects/davance-resolve\">Davance Resolve</a> to hand much of that work to AI agents without handing over control.</p>\n<p>Three rules hold the design together.</p>\n<h2>1. The model never decides what runs next</h2>\n<p>It is tempting to give a model a list of tools and let it work out the order. That makes a good demo, but when it skips a step you can't say why.</p>\n<p>In Davance the order lives in a state machine written in ordinary Python. Every task is in one of 13 states, such as <code>QUEUED</code>, <code>RUNNING</code>, <code>WAITING_APPROVAL</code> or <code>BLOCKED</code>, and only the workflow engine can move it. An agent receives an input, returns a structured result and stops there.</p>\n<h2>2. A person approves the steps that matter</h2>\n<p>The editing plan, color grade, audio mix, rights review and final render each wait for the owner. The owner can approve, ask for changes with a comment, or reject.</p>\n<p>When something is changed, the results that depended on the old version are marked <code>SUPERSEDED</code>. That state solves a quiet problem: without it, you could approve an audio mix made for a cut that no longer exists.</p>\n<h2>3. Facts are measured, not generated</h2>\n<p>A language model will happily tell you a clip's loudness. The number may even look right. So agents aren't allowed to produce technical values at all. Loudness comes from an audio measurement tool, and frame rate and resolution come from FFprobe. If a fact can't be checked, the agent has to mark it as unknown.</p>\n<p>Licensing works the same way. Each file needs a recorded licence with proof before it can be used, and a file without one stops the project before the render.</p>\n<h2>The same idea in a smaller system</h2>\n<p>You don't need a video pipeline to use this. I followed the same pattern in a support chat for WooCommerce stores. The assistant can look up an order by itself, but a refund or cancellation only creates a draft, and a staff member approves it. The assistant's own store key is read-only, so even a successful trick in the chat can't move money.</p>\n<h2>A question to ask first</h2>\n<p>Before adding an AI feature, I now ask what happens if the model is wrong and nobody notices for a week. If the answer is \"a slightly worse draft\", let it run. If it involves money, customers or publishing, put a person in front of it.</p>",
+    "image": "/work/davance-1.webp",
+    "readTime": "2 min read",
+    "category": "AI",
+    "tags": [
+      "AI Agents",
+      "Python",
+      "FastAPI",
+      "Workflow"
+    ],
+    "metaTitle": "AI Agents That Ask Before They Act",
+    "metaDescription": "How I keep AI agents under control in Davance Resolve: a fixed state machine, owner approvals and measured facts instead of guesses.",
+    "status": "published",
+    "featured": false
+  },
+  {
+    "slug": "connecting-classroom-grades-to-official-results",
+    "title": "Connecting Classroom Grades to Official University Results",
+    "date": "2026-12-24",
+    "author": "Nayan Ray",
+    "excerpt": "Teachers often grade in one system and retype the marks in another. In UniSphere one gradebook feeds the official result, and the hard part was deciding what an empty cell means.",
+    "content": "<p>At many universities, teaching happens in one tool and results live in another. Someone copies marks between them at the end of the semester, and each copied number is a chance for a mistake.</p>\n<p><a href=\"/projects/unisphere\">UniSphere</a>, my 7th-semester project, puts both on one database. It is built with Laravel and React. The most useful part is a single service class that turns classroom work into a course result.</p>\n<h2>How a mark is calculated</h2>\n<p>Each course section has a grading scheme. The default is attendance 10, assignments 10, quizzes 10, midterm 20 and final exam 50, and a section can set its own.</p>\n<p>For each category, the service takes the average percentage of the student's graded work and multiplies it by the category's weight. The total is then matched to the UGC Bangladesh scale, where 80 and above is an A+ with a grade point of 4.00.</p>\n<h2>What does an empty cell mean?</h2>\n<p>The arithmetic is easy. The empty cells are not. A blank grade could mean four different things:</p>\n<ul><li>The work isn't due yet.</li><li>The student handed it in, but it hasn't been graded.</li><li>The student missed it.</li><li>The teacher excused the student.</li></ul>\n<p>Treating them all as zero makes everyone look like they are failing in week three. Ignoring them all rewards students who hand in nothing.</p>\n<p>So an empty cell counts as zero only when the work is past due and that section has chosen to treat missing work as zero. Excused work never counts. A teacher can also override the total, and the override is stored separately from the calculated mark.</p>\n<h2>Late work follows the policy automatically</h2>\n<p>Late penalties are applied inside the same calculation. The teacher enters the mark the work deserves, and the system applies the deduction. The original mark is kept, so a student who asks can see both numbers.</p>\n<h2>Syncing is not publishing</h2>\n<p>When a teacher syncs the gradebook, results are saved as unpublished drafts. Running it again updates the same rows instead of adding new ones, so it is safe to sync after every correction. Students see a result only once it is published.</p>\n<h2>What I would tell another student</h2>\n<p>Write down what a blank means before you write the formula. I spent more time on that question than on any screen in the project, and the rest of the gradebook became simple once it was answered. The code is on <a href=\"https://github.com/dev-nayanray/unisphere\">GitHub</a>.</p>",
+    "image": "/work/unisphere-2.webp",
+    "readTime": "2 min read",
+    "category": "Web Development",
+    "tags": [
+      "Laravel",
+      "React",
+      "Education"
+    ],
+    "metaTitle": "Connecting Classroom Grades to Official University Results",
+    "metaDescription": "How UniSphere turns assignments, quizzes and attendance into official university results in Laravel, without typing marks twice.",
+    "status": "published",
+    "featured": false
+  },
+  {
+    "slug": "one-css-file-per-page-for-gutenberg-blocks",
+    "title": "One CSS File per Page: How GoDevs Blocks Handles Styles",
+    "date": "2026-12-24",
+    "author": "Nayan Ray",
+    "excerpt": "Block plugins tend to load styles for every block on every page, or fill the HTML with inline styles. GoDevs Blocks builds one small CSS file for each page instead.",
+    "content": "<p>A Gutenberg block with real design controls needs CSS that depends on what the user picked. If someone sets 24 pixels of padding on phones and 64 on desktops, that has to end up somewhere.</p>\n<p>There are two common answers. Inline styles are simple, but they can't hold media queries and they repeat in the HTML every time. One big stylesheet loads rules for blocks the page doesn't use.</p>\n<p>For <a href=\"/projects/godevs-blocks\">GoDevs Blocks</a>, a plugin with 36 blocks, I chose a third option: compile the styles for each page into its own file.</p>\n<h2>What happens when you save a page</h2>\n<ol><li>The plugin collects the styles of each block in the post into one CSS string.</li><li>It takes an MD5 hash of that string.</li><li>If the hash matches the one stored for the post, nothing is written.</li><li>Otherwise it writes the file to the uploads folder and stores the new hash.</li></ol>\n<p>Fixing a typo doesn't touch the CSS file, because the styles haven't changed.</p>\n<h2>The hash is also the version number</h2>\n<p>The same hash is added to the stylesheet URL as its version. Browsers can cache the file for a long time, and the address changes only when the styles do. There is no cache to clear by hand after an edit.</p>\n<h2>Tokens keep the file small</h2>\n<p>Colors and spacing are CSS custom properties with a <code>--gb-</code> prefix. A block refers to the primary color by name instead of repeating a hex value. If you change that color in Global Styles, every block follows without each page being rebuilt.</p>\n<h2>When the server says no</h2>\n<p>Some hosts block direct file writing. The plugin first uses WordPress's own filesystem layer, then falls back to plain PHP. If neither suits a site, a setting switches the output from files to inline CSS. That is slower, but the page still looks right.</p>\n<h2>Skip the JavaScript too</h2>\n<p>Layout, text, heading, image, icon and separator blocks load no JavaScript on the front end. The accordion uses the browser's built-in <code>details</code> element. For a page made of text and images, the best script is none.</p>\n<h2>Is it worth it?</h2>\n<p>For a plugin with two or three blocks, no. Use a stylesheet per block and let WordPress load it when needed. Once users can set different values for each screen size, a compiled file is easier to cache and easier to debug, because you can open it and read it. The code is in the <a href=\"https://github.com/dev-nayanray/goblocks\">plugin repository</a>.</p>",
+    "image": "/work/goblocks-1.webp",
+    "readTime": "2 min read",
+    "category": "WordPress",
+    "tags": [
+      "WordPress",
+      "Gutenberg",
+      "CSS",
+      "Performance"
+    ],
+    "metaTitle": "One CSS File per Page: How GoDevs Blocks Handles Styles",
+    "metaDescription": "How the GoDevs Blocks WordPress plugin compiles block styles into one cached CSS file per page, using hashes and design tokens.",
+    "status": "published",
+    "featured": false
+  },
+  {
+    "slug": "live-product-search-without-jquery",
+    "title": "Live Product Search for WooCommerce Without jQuery",
+    "date": "2026-12-24",
+    "author": "Nayan Ray",
+    "excerpt": "Search suggestions don't need a plugin or a custom endpoint. Here is how the live search in my Cartiva theme works with the API WooCommerce already has.",
+    "content": "<p>Shoppers who use search usually know what they want. Showing products while they type saves them a page load. Most stores add a plugin for this, but WooCommerce already includes what you need.</p>\n<p>This is how I built it for <a href=\"/projects/cartiva\">Cartiva</a>, my free WooCommerce block theme.</p>\n<h2>Start with a form that works</h2>\n<p>The theme uses the normal WordPress search block. If JavaScript fails or is switched off, pressing Enter still opens the results page. The script only adds to that form and never replaces it.</p>\n<h2>Use the Store API</h2>\n<p>WooCommerce has a public endpoint for product data, so there is no server code to write or secure:</p>\n<pre><code>/wp-json/wc/store/v1/products?search=shirt&amp;per_page=6</code></pre>\n<p>It returns names, images and prices, and it only includes what a shopper could already see. When WooCommerce isn't active, Cartiva searches posts and pages through the core REST API instead.</p>\n<h2>Wait for a pause in typing</h2>\n<p>Sending a request for every letter wastes the server's time. Cartiva waits for at least two characters and a pause of 220 milliseconds. It also keeps the results of earlier searches in memory, so deleting a letter doesn't ask for the same list twice.</p>\n<h2>Prices arrive in minor units</h2>\n<p>This one is easy to miss. The Store API sends a price of 19.99 as <code>1999</code>, along with the number of decimal places. Divide by the right power of ten, then add the store's own separators and currency symbol. If you assume two decimals, currencies without them will be wrong by a factor of 100.</p>\n<h2>Highlight matches safely</h2>\n<p>Marking the matching letters is a common way to introduce a security hole. If you build the result as an HTML string that includes what the user typed, they can type HTML. Cartiva creates text nodes and <code>mark</code> elements instead and never uses <code>innerHTML</code>, so the text is always treated as text.</p>\n<h2>Make it work without a mouse</h2>\n<p>The input is marked up as a combobox and the results as a listbox. The number of results is announced through a live region, so someone using a screen reader knows the list has changed. Keyboard users can move through the suggestions without leaving the field.</p>\n<h2>Try it on your own theme</h2>\n<p>The whole feature is one plain JavaScript file. You can read it in the <a href=\"https://github.com/dev-nayanray/cartiva\">Cartiva repository</a>. If you copy only one idea, make it the working form underneath: the shopper can still search when everything else fails.</p>",
+    "image": "/work/cartiva-1.webp",
+    "readTime": "2 min read",
+    "category": "WooCommerce",
+    "tags": [
+      "WooCommerce",
+      "JavaScript",
+      "Accessibility"
+    ],
+    "metaTitle": "Live Product Search for WooCommerce Without jQuery",
+    "metaDescription": "Build live product search in WooCommerce with plain JavaScript and the Store API: debouncing, safe highlighting and keyboard support.",
+    "status": "published",
+    "featured": false
+  },
+  {
+    "slug": "why-order-lines-should-store-their-own-price",
+    "title": "Why Order Lines Should Store Their Own Price",
+    "date": "2026-12-24",
+    "author": "Nayan Ray",
+    "excerpt": "Change a product's price and last month's profit shouldn't move. Two database decisions in Z-CRM keep old numbers correct.",
+    "content": "<p>Here is a bug that hides well. A shop sells a shirt for 500 taka that cost 300. In March the supplier raises the cost to 380 and the owner updates the product. Someone then opens the January report, and the profit has dropped.</p>\n<p>Nothing happened in January. The report read the cost from the product, and the product had changed. I designed <a href=\"/projects/z-crm\">Z-CRM</a>, an order and accounting system for small businesses, so this can't happen.</p>\n<h2>Copy the facts at the moment of sale</h2>\n<p>Each order line in Z-CRM keeps its own copy of the details that matter:</p>\n<pre><code>model OrderItem {\nproductId   String\nproductName String  // snapshot\nsku         String  // snapshot\nquantity    Float\nunitPrice   Float   // snapshot selling price\nunitCost    Float   // snapshot purchase cost\n}</code></pre>\n<p>We are taught not to repeat data, so this can look wrong. But the two values mean different things. The product's price answers \"what does it cost today?\" The order line answers \"what did this customer pay?\" The second answer should never change.</p>\n<p>The link to the product is still there for questions such as \"which orders included this item?\"</p>\n<h2>Treat stock as a history, not a number</h2>\n<p>Stock has a similar problem. If it is only a number on the product, you can see that 14 are left, but not why it isn't 17.</p>\n<p>In Z-CRM every change is a row in a stock movement table. It records the type, such as a purchase, sale, return or damage, along with the quantity before, the change, the quantity after and who did it. When the count on the shelf is different, you can read back through the list and find the day it went wrong.</p>\n<p>Returns show why the type matters. An item returned in good condition goes back on sale. A damaged one is recorded separately, so it isn't sold by mistake.</p>\n<h2>Work out the payment status</h2>\n<p>The same thinking applies to payments. An order isn't marked as paid because someone chose \"Paid\" from a list. The status is calculated from the payment records each time, so part payments and refunds can't leave it out of date.</p>\n<h2>How to check your own system</h2>\n<p>Write down last month's profit. Change the cost of one product you sold last month, then run the report again. If the number moves, your order lines need their own copy. Add the columns now, because you can't recover the old prices later. Then put the product's cost back.</p>",
+    "image": "/work/zcrm-1.webp",
+    "readTime": "2 min read",
+    "category": "Web Development",
+    "tags": [
+      "Database Design",
+      "Prisma",
+      "E-commerce"
+    ],
+    "metaTitle": "Why Order Lines Should Store Their Own Price",
+    "metaDescription": "Two database design choices from Z-CRM, price snapshots and a stock ledger, that keep profit and inventory reports correct over time.",
+    "status": "published",
+    "featured": false
+  }
+]

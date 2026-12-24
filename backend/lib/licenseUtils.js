@@ -11,9 +11,12 @@ import crypto from "crypto";
 export function generateLicenseKey() {
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   const segment = (len) =>
-    Array.from({ length: len }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
+    Array.from({ length: len }, () => chars[crypto.randomInt(chars.length)]).join("");
   return `WTM-${segment(4)}-${segment(4)}-${segment(4)}-${segment(4)}`;
 }
+
+// License keys are credentials: show only the last 4 characters in logs.
+export const maskKey = (key) => `…${String(key).slice(-4)}`;
 
 // Generate a unique activation ID (used by the plugin activation flow)
 export function generateActivationId() {

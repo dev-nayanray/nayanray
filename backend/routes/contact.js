@@ -28,7 +28,7 @@ router.post("/", async (req, res) => {
 
     // Log only the record ID + timestamp — no PII.
     console.log(
-      `[contact] New message received (id=${newMessage.id}, subject="${newMessage.subject}")`
+      `[contact] New message received (id=${newMessage.id})`
     );
 
     res.status(201).json({

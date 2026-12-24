@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { FaCloudUploadAlt, FaTimes, FaLink, FaExclamationCircle } from 'react-icons/fa';
-import { uploadAPI } from '../../services/api';
+import { getErrorMessage, uploadAPI } from '../../services/api';
 
 interface ImageUploadProps {
   value: string;
@@ -36,7 +36,7 @@ const ImageUpload: React.FC<ImageUploadProps> = ({ value, onChange, label = 'Ima
       const { url } = await uploadAPI.uploadImage(file, setProgress);
       onChange(url);
     } catch (err: unknown) {
-      setError(err?.response?.data?.error || 'Upload failed. Please try again.');
+      setError(getErrorMessage(err, 'Upload failed. Please try again.'));
     } finally {
       setProgress(null);
     }

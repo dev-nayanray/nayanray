@@ -1,7 +1,8 @@
 import express from "express";
 import jwt from "jsonwebtoken";
 import Joi from "joi";
-import { sequelize } from "../models/index.js";
+import bcrypt from "bcryptjs";
+import { Op } from "sequelize";
 import User from "../models/User.js";
 
 const router = express.Router();
@@ -62,6 +63,14 @@ const cookieOptions = {
   path: "/",
 };
 
+// Browsers ignore a cross-site "clear cookie" unless secure/sameSite match
+// the original, so logout left the session cookie in place.
+const { maxAge: _maxAge, ...clearCookieOptions } = cookieOptions;
+
+// Compared against when the email is unknown, so response time doesn't
+// reveal which emails have accounts.
+const DUMMY_HASH = bcrypt.hashSync("no-such-user", 10);
+
 // POST /api/auth/login
 router.post("/login", async (req, res) => {
   try {
@@ -74,6 +83,7 @@ router.post("/login", async (req, res) => {
 
     const user = await User.findOne({ where: { email } });
     if (!user) {
+      await bcrypt.compare(password, DUMMY_HASH);
       return res.status(401).json({ error: "Invalid credentials" });
     }
 
@@ -126,10 +136,10 @@ router.get("/me", async (req, res) => {
 
     // jwt.verify returns a string | JwtPayload — cast to extract the id.
     // In plain JS we can't use `as`, so we access the property directly.
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const decoded = jwt.verify(token, process.env.JWT_SECRET, { algorithms: ["HS256"] });
     const userId = typeof decoded === "object" && decoded !== null ? decoded.id : null;
     if (!userId) {
-      res.clearCookie("adminToken", { path: "/" });
+      res.clearCookie("adminToken", clearCookieOptions);
       return res.status(401).json({ error: "Invalid token payload" });
     }
 
@@ -139,21 +149,21 @@ router.get("/me", async (req, res) => {
 
     if (!user) {
       // Token is valid but user was deleted — clear the cookie
-      res.clearCookie("adminToken", { path: "/" });
+      res.clearCookie("adminToken", clearCookieOptions);
       return res.status(401).json({ error: "User not found" });
     }
 
     res.json({ user });
   } catch (error) {
     // Invalid or expired token — clear the cookie
-    res.clearCookie("adminToken", { path: "/" });
+    res.clearCookie("adminToken", clearCookieOptions);
     return res.status(401).json({ error: "Invalid or expired session" });
   }
 });
 
 // POST /api/auth/logout — clear the JWT cookie
 router.post("/logout", (req, res) => {
-  res.clearCookie("adminToken", { path: "/" });
+  res.clearCookie("adminToken", clearCookieOptions);
   res.json({ message: "Logged out successfully" });
 });
 
@@ -187,7 +197,7 @@ router.post("/register", async (req, res) => {
     const { username, email, password } = value;
 
     const existingUser = await User.findOne({
-      where: { [sequelize.Op.or]: [{ email }, { username }] },
+      where: { [Op.or]: [{ email }, { username }] },
     });
 
     if (existingUser) {

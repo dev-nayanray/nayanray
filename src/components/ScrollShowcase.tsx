@@ -1,24 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { FaExternalLinkAlt, FaGithub, FaArrowDown } from "react-icons/fa";
-import api from "../services/api";
-import { realProjects } from "../data/services";
-
-interface ShowcaseProject {
-  id: number;
-  title: string;
-  description: string;
-  images: string[];
-  liveLink: string;
-  githubLink: string;
-  technologies: string[];
-  category: string;
-  gradient: string;
-  featured: boolean;
-}
+import { useProjects } from "../hooks/useContent";
+import { keyOf, type ProjectItem } from "../data/content";
 
 interface SlideProps {
-  project: ShowcaseProject;
+  project: ProjectItem;
   index: number;
   total: number;
   containerRef: React.RefObject<HTMLDivElement | null>;
@@ -110,7 +97,7 @@ const Slide: React.FC<SlideProps> = ({ project, index, total, containerRef }) =>
             </a>
           )}
           <a
-            href={`/projects/${project.id}`}
+            href={`/projects/${keyOf(project)}`}
             className="flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-white/70 transition-colors hover:text-white"
           >
             View Details →
@@ -127,21 +114,9 @@ const Slide: React.FC<SlideProps> = ({ project, index, total, containerRef }) =>
 
 const ScrollShowcase = () => {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [projects, setProjects] = useState<ShowcaseProject[]>([]);
+  const { projects: allProjects } = useProjects();
+  const projects = allProjects.slice(0, 6);
   const [activeIndex, setActiveIndex] = useState(0);
-
-  useEffect(() => {
-    const fetchProjects = async () => {
-      try {
-        const response = await api.get("/projects");
-        const withImages = realProjects(response.data as ShowcaseProject[]).filter((p) => p.images?.length > 0);
-        setProjects(withImages.slice(0, 6));
-      } catch (error) {
-        console.error("Failed to fetch showcase projects:", error);
-      }
-    };
-    fetchProjects();
-  }, []);
 
   useEffect(() => {
     const el = containerRef.current;
@@ -197,7 +172,7 @@ const ScrollShowcase = () => {
         >
           {projects.map((project, index) => (
             <Slide
-              key={project.id}
+              key={keyOf(project)}
               project={project}
               index={index}
               total={projects.length}
@@ -210,7 +185,7 @@ const ScrollShowcase = () => {
         <div className="pointer-events-none absolute inset-y-0 right-4 z-20 hidden flex-col items-center justify-center gap-3 sm:right-6 sm:flex">
           {projects.map((project, idx) => (
             <button
-              key={project.id}
+              key={keyOf(project)}
               type="button"
               onClick={() => scrollToIndex(idx)}
               aria-label={`Go to ${project.title}`}

@@ -1,8 +1,129 @@
+import { readFileSync } from "fs";
+import { Op } from "sequelize";
 import { sequelize } from "../models/index.js";
+import ContentRelease from "../models/ContentRelease.js";
 import Project from "../models/Project.js";
 import BlogPost from "../models/BlogPost.js";
 import Service from "../models/Service.js";
 import User from "../models/User.js";
+
+// The public site imports the same two files (src/data/content.ts), so it can
+// show this content while the API is asleep.
+const readContent = (name) =>
+  JSON.parse(readFileSync(new URL(`../content/${name}.json`, import.meta.url), "utf8"));
+
+// Image paths in the content files are relative to the public site.
+const SITE_URL = (process.env.SITE_URL || "https://nayanray.com").replace(/\/$/, "");
+const absolute = (path) => (path.startsWith("/") ? SITE_URL + path : path);
+
+// Services offered by Nayan Ray.
+const services = [
+  {
+    title: "WordPress Plugin Development",
+    description: "Custom WordPress plugins built from scratch — admin dashboards, shortcodes, REST API endpoints, WooCommerce extensions, and third-party API integrations.",
+    icon: "FaPlug",
+    features: ["Custom plugins from scratch", "WooCommerce extensions", "REST API integration", "Gutenberg blocks"]
+  },
+  {
+    title: "WordPress Theme Development",
+    description: "Hand-crafted, performance-first WordPress themes with clean code, full Elementor compatibility, and Core Web Vitals scores in the green.",
+    icon: "FaPaintBrush",
+    features: ["Custom theme from scratch", "Elementor & Astra compatible", "Child theme development", "Core Web Vitals optimized"]
+  },
+  {
+    title: "WooCommerce & E-commerce",
+    description: "Complete online store builds — product systems, payment gateways (bKash, Nagad, UddoktaPay, Stripe), inventory, and checkout optimization.",
+    icon: "FaShoppingCart",
+    features: ["Full store setup", "bKash / Nagad / Stripe", "HPOS compatible", "Checkout customization"]
+  },
+  {
+    title: "React & Web App Development",
+    description: "Modern single-page applications and dashboards with React, TypeScript, and Tailwind CSS — fast, responsive, and built to scale.",
+    icon: "FaCode",
+    features: ["React + TypeScript", "Interactive dashboards", "Charts & analytics", "API-driven apps"]
+  },
+  {
+    title: "Web Scraping & Automation",
+    description: "Python and PHP scrapers that collect, clean, and auto-publish data — with cron scheduling, dashboards, and polite rate limiting.",
+    icon: "FaSpider",
+    features: ["Python & PHP scrapers", "Auto-post via WP REST API", "Cron scheduling system", "Anti-block strategies"]
+  },
+  {
+    title: "Payment Gateway Integration",
+    description: "Integrate local and global payment methods into any app — bKash, Nagad, UddoktaPay, Stripe, and PayPal, with webhooks and reconciliation.",
+    icon: "FaCreditCard",
+    features: ["bKash & Nagad API", "UddoktaPay", "Stripe & PayPal", "Webhook handling"]
+  },
+  {
+    title: "Telegram Bot Development",
+    description: "Telegram bots for business — store managers, order notifications, customer support bots, and AI-powered assistants.",
+    icon: "FaTelegram",
+    features: ["Store & order bots", "AI customer support", "Webhook auto-setup", "Multi-language bots"]
+  },
+  {
+    title: "Speed & SEO Optimization",
+    description: "Make existing sites fast and findable — caching, image optimization, schema markup, and technical SEO fixes that move rankings.",
+    icon: "FaRocket",
+    features: ["Caching & CDN setup", "Core Web Vitals fixes", "Schema markup", "Technical SEO audit"]
+  }
+];
+
+// Rows created by earlier versions of this file. Nothing else is ever deleted.
+const DEMO_PROJECT_TITLES = [
+  "Portfolio Website", "E-commerce Website", "Loan Management System",
+  "3D Wardrobe Configurator", "Mobile Fitness App", "SaaS Dashboard",
+];
+const DEMO_POST_TITLES = [
+  "Designing a Modern Portfolio with React + Tailwind CSS",
+  "Optimizing Your Website for Lightning-Fast Performance",
+  "Building Scalable Frontend Systems with TypeScript",
+  "Modern State Management in React Applications",
+  "The Complete Guide to WordPress Theme Development",
+  "Mastering CSS Grid and Flexbox for Modern Layouts",
+];
+const DEMO_SERVICE_TITLES = [
+  "Web Development", "Mobile Development", "UI/UX Design", "E-commerce Solutions",
+];
+
+/* Replaces the demo content with real content, once per database. The
+ * ContentRelease row is written in the same transaction, so a restart never
+ * restores something that was later edited or deleted in the admin panel. */
+const RELEASE = "2026-12-real-content";
+
+const publishRealContent = () =>
+  sequelize.transaction(async (transaction) => {
+    const [, isNew] = await ContentRelease.findOrCreate({ where: { key: RELEASE }, transaction });
+    if (!isNew) return;
+
+    // A demo row that was edited to have a real link, or real body text, is kept.
+    const removedProjects = await Project.destroy({
+      where: { title: DEMO_PROJECT_TITLES, liveLink: { [Op.or]: [null, "", "#"] } },
+      transaction,
+    });
+    const removedPosts = await BlogPost.destroy({
+      where: { title: DEMO_POST_TITLES, content: { [Op.or]: [null, ""] } },
+      transaction,
+    });
+    await Service.destroy({ where: { title: DEMO_SERVICE_TITLES }, transaction });
+
+    const addMissing = async (Model, field, rows) => {
+      const existing = await Model.findAll({ attributes: [field], transaction });
+      const have = new Set(existing.map((row) => row[field]));
+      const missing = rows.filter((row) => !have.has(row[field]));
+      await Model.bulkCreate(missing, { transaction });
+      return missing.length;
+    };
+    const projects = readContent("projects").map((p) => ({ ...p, images: p.images.map(absolute) }));
+    const posts = readContent("posts").map((p) => ({ ...p, image: absolute(p.image) }));
+    const addedProjects = await addMissing(Project, "slug", projects);
+    const addedPosts = await addMissing(BlogPost, "slug", posts);
+    await addMissing(Service, "title", services);
+
+    console.log(
+      `[seed] Removed ${removedProjects} demo project(s) and ${removedPosts} demo post(s); ` +
+        `added ${addedProjects} project(s) and ${addedPosts} post(s).`
+    );
+  });
 
 const seedDatabase = async () => {
   try {
@@ -64,226 +185,7 @@ const seedDatabase = async () => {
       console.log("Users already exist, skipping admin seed");
     }
 
-    // Seed Projects
-    // Each project ships 2 demo images so the scroll gallery has something to
-    // show out of the box — swap these for real project screenshots via the
-    // admin panel.
-    const projects = [
-      {
-        title: "Portfolio Website",
-        description: "A modern portfolio built with React, TypeScript, and Tailwind CSS featuring smooth animations and responsive design.",
-        images: [
-          "https://images.unsplash.com/photo-1522204501860-5b2cb5300d40?auto=format&fit=crop&w=1200&q=60",
-          "https://images.unsplash.com/photo-1517433456452-f9633a875f6f?auto=format&fit=crop&w=1200&q=60"
-        ],
-        liveLink: "#",
-        githubLink: "#",
-        technologies: ["React", "TypeScript", "Tailwind CSS", "Framer Motion"],
-        category: "Web Development",
-        icon: "FaCode",
-        gradient: "from-blue-500 to-cyan-500",
-        featured: true
-      },
-      {
-        title: "E-commerce Website",
-        description: "Full-featured online store built with WooCommerce and WordPress, featuring product management and secure payments.",
-        images: [
-          "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=60",
-          "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=60"
-        ],
-        liveLink: "#",
-        githubLink: "#",
-        technologies: ["WordPress", "WooCommerce", "PHP", "JavaScript"],
-        category: "E-commerce",
-        icon: "FaShoppingCart",
-        gradient: "from-purple-500 to-pink-500",
-        featured: true
-      },
-      {
-        title: "Loan Management System",
-        description: "Custom PHP & MySQL application with responsive UI using Tailwind CSS for financial institutions.",
-        images: [
-          "https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=1200&q=60",
-          "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1200&q=60"
-        ],
-        liveLink: "#",
-        githubLink: "#",
-        technologies: ["PHP", "MySQL", "Tailwind CSS", "JavaScript"],
-        category: "Web Application",
-        icon: "FaChartLine",
-        gradient: "from-green-500 to-emerald-500"
-      },
-      {
-        title: "3D Wardrobe Configurator",
-        description: "Interactive 3D product configurator built with Three.js and WordPress for custom furniture.",
-        images: [
-          "https://images.unsplash.com/photo-1517433456452-f9633a875f6f?auto=format&fit=crop&w=1200&q=60",
-          "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=60"
-        ],
-        liveLink: "#",
-        githubLink: "#",
-        technologies: ["Three.js", "WordPress", "JavaScript", "WebGL"],
-        category: "3D Web",
-        icon: "FaCube",
-        gradient: "from-amber-500 to-orange-500"
-      }
-    ];
-
-    if ((await Project.count()) === 0) {
-      await Project.bulkCreate(projects);
-      console.log("Projects seeded successfully");
-    } else {
-      console.log("Projects already exist, skipping seed");
-    }
-
-    // Placeholder projects that never were real work. Remove them from
-    // databases seeded by an older version of this file.
-    const retiredProjectTitles = ["Mobile Fitness App", "SaaS Dashboard"];
-    const retired = await Project.destroy({ where: { title: retiredProjectTitles } });
-    if (retired > 0) console.log(`Removed ${retired} placeholder project(s)`);
-
-    // Seed Blog Posts
-    const blogPosts = [
-      {
-        title: "Designing a Modern Portfolio with React + Tailwind CSS",
-        date: "October 5, 2025",
-        author: "Nayan Ray",
-        excerpt: "Learn how to craft a visually appealing and high-performance portfolio using React, Vite, and Tailwind CSS with smooth animations and best practices.",
-        image: "https://images.unsplash.com/photo-1522204501860-5b2cb5300d40?auto=format&fit=crop&w=800&q=60",
-        readTime: "8 min read",
-        category: "Web Development",
-        tags: ["React", "Tailwind CSS", "Portfolio"]
-      },
-      {
-        title: "Optimizing Your Website for Lightning-Fast Performance",
-        date: "September 20, 2025",
-        author: "Nayan Ray",
-        excerpt: "Discover proven strategies to boost your site speed and improve SEO ranking using Vite, lazy loading, and image optimization techniques.",
-        image: "https://images.unsplash.com/photo-1517433456452-f9633a875f6f?auto=format&fit=crop&w=800&q=60",
-        readTime: "12 min read",
-        category: "Performance",
-        tags: ["SEO", "Optimization", "Core Web Vitals"]
-      },
-      {
-        title: "Building Scalable Frontend Systems with TypeScript",
-        date: "August 12, 2025",
-        author: "Nayan Ray",
-        excerpt: "TypeScript helps developers build reliable, maintainable codebases. Learn best practices and patterns for scalable React projects in enterprise applications.",
-        image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=60",
-        readTime: "10 min read",
-        category: "TypeScript",
-        tags: ["TypeScript", "React", "Best Practices"]
-      },
-      {
-        title: "Modern State Management in React Applications",
-        date: "July 28, 2025",
-        author: "Nayan Ray",
-        excerpt: "Exploring modern state management solutions from Context API to Zustand and their practical applications in real-world projects.",
-        image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=60",
-        readTime: "15 min read",
-        category: "React",
-        tags: ["React", "State Management", "Zustand"]
-      },
-      {
-        title: "The Complete Guide to WordPress Theme Development",
-        date: "June 15, 2025",
-        author: "Nayan Ray",
-        excerpt: "A comprehensive guide to building custom WordPress themes from scratch with modern development practices and security considerations.",
-        image: "https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=800&q=60",
-        readTime: "20 min read",
-        category: "WordPress",
-        tags: ["WordPress", "Theme Development", "PHP"]
-      },
-      {
-        title: "Mastering CSS Grid and Flexbox for Modern Layouts",
-        date: "May 8, 2025",
-        author: "Nayan Ray",
-        excerpt: "Deep dive into CSS Grid and Flexbox with practical examples and real-world use cases for creating responsive, modern web layouts.",
-        image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=60",
-        readTime: "14 min read",
-        category: "CSS",
-        tags: ["CSS", "Grid", "Flexbox", "Responsive"]
-      }
-    ];
-
-    if ((await BlogPost.count()) === 0) {
-      await BlogPost.bulkCreate(blogPosts);
-      console.log("Blog posts seeded successfully");
-    } else {
-      console.log("Blog posts already exist, skipping seed");
-    }
-
-    // Seed Services — real services offered by Nayan Ray, kept in
-    // sync with the skills/live projects listed on the site.
-    const services = [
-      {
-        title: "WordPress Plugin Development",
-        description: "Custom WordPress plugins built from scratch — admin dashboards, shortcodes, REST API endpoints, WooCommerce extensions, and third-party API integrations.",
-        icon: "FaPlug",
-        features: ["Custom plugins from scratch", "WooCommerce extensions", "REST API integration", "Gutenberg blocks"]
-      },
-      {
-        title: "WordPress Theme Development",
-        description: "Hand-crafted, performance-first WordPress themes with clean code, full Elementor compatibility, and Core Web Vitals scores in the green.",
-        icon: "FaPaintBrush",
-        features: ["Custom theme from scratch", "Elementor & Astra compatible", "Child theme development", "Core Web Vitals optimized"]
-      },
-      {
-        title: "WooCommerce & E-commerce",
-        description: "Complete online store builds — product systems, payment gateways (bKash, Nagad, UddoktaPay, Stripe), inventory, and checkout optimization.",
-        icon: "FaShoppingCart",
-        features: ["Full store setup", "bKash / Nagad / Stripe", "HPOS compatible", "Checkout customization"]
-      },
-      {
-        title: "React & Web App Development",
-        description: "Modern single-page applications and dashboards with React, TypeScript, and Tailwind CSS — fast, responsive, and built to scale.",
-        icon: "FaCode",
-        features: ["React + TypeScript", "Interactive dashboards", "Charts & analytics", "API-driven apps"]
-      },
-      {
-        title: "Web Scraping & Automation",
-        description: "Python and PHP scrapers that collect, clean, and auto-publish data — with cron scheduling, dashboards, and polite rate limiting.",
-        icon: "FaSpider",
-        features: ["Python & PHP scrapers", "Auto-post via WP REST API", "Cron scheduling system", "Anti-block strategies"]
-      },
-      {
-        title: "Payment Gateway Integration",
-        description: "Integrate local and global payment methods into any app — bKash, Nagad, UddoktaPay, Stripe, and PayPal, with webhooks and reconciliation.",
-        icon: "FaCreditCard",
-        features: ["bKash & Nagad API", "UddoktaPay", "Stripe & PayPal", "Webhook handling"]
-      },
-      {
-        title: "Telegram Bot Development",
-        description: "Telegram bots for business — store managers, order notifications, customer support bots, and AI-powered assistants.",
-        icon: "FaTelegram",
-        features: ["Store & order bots", "AI customer support", "Webhook auto-setup", "Multi-language bots"]
-      },
-      {
-        title: "Speed & SEO Optimization",
-        description: "Make existing sites fast and findable — caching, image optimization, schema markup, and technical SEO fixes that move rankings.",
-        icon: "FaRocket",
-        features: ["Caching & CDN setup", "Core Web Vitals fixes", "Schema markup", "Technical SEO audit"]
-      }
-    ];
-
-    // Services are synced (not skipped) so the live site always shows
-    // the real offering — stale seeded rows are removed, missing ones
-    // inserted. Titles edited later via the admin panel are preserved
-    // because we only destroy rows whose title matches an OLD seed title.
-    const knownSeedTitles = [
-      "Web Development", "Mobile Development", "UI/UX Design", "E-commerce Solutions",
-    ];
-    const existingServices = await Service.findAll();
-    const wantedTitles = new Set(services.map((s) => s.title));
-    for (const row of existingServices) {
-      // Only replace rows we know came from a previous seed; admin-created
-      // rows with custom titles are left untouched unless they collide.
-      if (knownSeedTitles.includes(row.title) || wantedTitles.has(row.title)) {
-        await row.destroy();
-      }
-    }
-    await Service.bulkCreate(services);
-    console.log("Services synced successfully");
+    await publishRealContent();
 
     console.log("Database seeded successfully!");
   } catch (error) {

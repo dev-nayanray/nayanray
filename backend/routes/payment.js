@@ -179,7 +179,11 @@ router.post("/confirm", async (req, res) => {
     }
 
     const meta = intent.metadata || {};
-    const entry = CATALOG[meta.item] || CATALOG["plan:business:yearly"];
+    // Any other payment on the same Stripe account must not earn a license.
+    const entry = CATALOG[meta.item];
+    if (!entry) {
+      return res.status(400).json({ error: "This payment is not for a licensed product." });
+    }
     const today = new Date().toISOString().slice(0, 10);
 
     // Retry on astronomically unlikely key collisions
